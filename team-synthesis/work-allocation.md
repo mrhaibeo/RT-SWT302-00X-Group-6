@@ -4,9 +4,9 @@ Ngày 07/12/2026. Danh sách theo ảnh; phân công là kế hoạch để nhó
 
 | Thành viên | Thư mục SLR | Nguồn phụ trách | Vai trò | Trạng thái |
 |---|---|---|---|---|
-| Duy Trần | `DuyTran/SLR/` | Semantic Scholar | Trưởng nhóm (theo ảnh) | Phân công cập nhật; nhóm xác nhận |
+| Duy Trần | `DuyTran/SLR/` | Semantic Scholar | Thành viên | Phân công cập nhật; nhóm xác nhận |
 | Nguyễn Minh Phúc | `NguyenMinhPhuc/SLR/` | ACM Digital Library | Thành viên | Phân công cập nhật; nhóm xác nhận |
-| Nguyễn Thái Hải | `NguyenThaiHai/SLR/` | OpenAlex | Thành viên (thư mục đã có) | Phân công cập nhật; nhóm xác nhận |
+| Nguyễn Thái Hải | `NguyenThaiHai/SLR/` | OpenAlex | Trưởng nhóm  | Phân công cập nhật; nhóm xác nhận |
 | Phạm Duy Hải | `PhamDuyHai/SLR/` | IEEE Xplore | Thành viên | Phân công cập nhật; nhóm xác nhận |
 | Tâm | `Tam/SLR/` | Google Scholar (bổ sung) + arXiv (kiêm nhiệm) | Thành viên (tên hiển thị, họ tên đầy đủ chưa xác nhận) | Theo bảng nguồn GV; cá nhân xác nhận |
 
