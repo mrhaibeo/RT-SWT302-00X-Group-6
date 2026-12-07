@@ -7,3 +7,10 @@ RQ: Trên 100 bài toán Java thuộc IBM CodeNet, khi ChatGPT và Claude sinh t
 ```
 
 Source-specific variants are in [search-log](../NguyenThaiHai/SLR/search-log.md). Source allocation and proposed IC/EC are in [ie_criteria](ie_criteria.md). The native searches have not been executed. All members must reuse this conceptual string; only syntax/field adaptation is permitted after group confirmation.
+
+## Member-specific logs (prepared, not executed)
+- [Duy Trần — Scopus](../DuyTran/SLR/search-log.md)
+- [Nguyễn Minh Phúc — IEEE Xplore](../NguyenMinhPhuc/SLR/search-log.md)
+- [Nguyễn Thái Hải — ACM Digital Library](../NguyenThaiHai/SLR/search-log.md)
+- [Phạm Duy Hải — Web of Science](../PhamDuyHai/SLR/search-log.md)
+- [Tâm — arXiv](../Tam/SLR/search-log.md)

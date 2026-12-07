@@ -38,3 +38,6 @@ These are prepared query variants, not verified successful native searches. Sear
 | Seed ID | Direction | Candidate DOI/title | Date | Decision | Reason |
 |---|---|---|---|---|---|
 No confirmed snowballing outcomes yet.
+
+## Team allocation update (07/12/2026)
+Five sources allocated in [work-allocation.md](../../team-synthesis/work-allocation.md). ACM DL remains the proposed primary source for Nguyen Thai Hai. Independent evidence reviewer: Pham Duy Hai. Shared terms unchanged; native search pending.

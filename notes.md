@@ -12,3 +12,8 @@
 |---|---|---|---|---|
 
 No experiment has been run.
+
+## 2026-12-07 — Member allocation
+- Keep existing NguyenThaiHai/SLR; add DuyTran, NguyenMinhPhuc, PhamDuyHai and Tam. No folder named 'Bạn'.
+- Source assignments and crosscheck rotation drafted, not confirmed execution. Need full names of Duy Trần/Tâm and lecturer IC/EC/source table.
+- No collaborator invitations sent; GitHub usernames/emails not provided.

@@ -1,18 +1,20 @@
 # Bước 1 — IC/EC và chia nguồn
 
-**Trạng thái: dự thảo v0.2, ngày 07/12/2026; chưa khóa chính thức.** Chưa có bảng IC/EC cố định và bảng chia nguồn đầy đủ của giảng viên. Phần dưới là đề xuất để nhóm duyệt; không thay thế bảng bắt buộc của GV.
+**Trạng thái: dự thảo v0.3, ngày 07/12/2026; chưa khóa chính thức.** Chưa có bảng IC/EC cố định và bảng chia nguồn đầy đủ của giảng viên. Phần dưới là đề xuất để nhóm duyệt; không thay thế bảng bắt buộc của GV.
 
 ## RQ chung
 Trên 100 bài toán Java thuộc IBM CodeNet, khi ChatGPT và Claude sinh test JUnit 5, prompt có phản hồi nhánh chưa phủ từ JaCoCo có branch coverage cao hơn prompt một lần không có phản hồi không?
 
 ## Phân công nguồn
-| Thành viên | Nguồn phụ trách | Trạng thái |
-|---|---|---|
-| Nguyen Thai Hai | ACM Digital Library | Đề xuất, chờ nhóm xác nhận |
-| Thành viên 2 (chưa xác nhận tên) | IEEE Xplore | Chưa phân công chính thức |
-| Thành viên 3 (chưa xác nhận tên) | Scopus | Chưa phân công chính thức; kiểm tra quyền truy cập |
+| Thành viên | Thư mục SLR | Nguồn chính | Vai trò | Trạng thái |
+|---|---|---|---|---|
+| Duy Trần | `DuyTran/SLR/` | Scopus | Trưởng nhóm (theo ảnh) | Phân công đề xuất; chờ xác nhận nguồn theo GV |
+| Nguyễn Minh Phúc | `NguyenMinhPhuc/SLR/` | IEEE Xplore | Thành viên | Phân công đề xuất; chờ xác nhận nguồn theo GV |
+| Nguyễn Thái Hải | `NguyenThaiHai/SLR/` | ACM Digital Library | Thành viên (thư mục đã có) | Phân công đề xuất; chờ xác nhận nguồn theo GV |
+| Phạm Duy Hải | `PhamDuyHai/SLR/` | Web of Science | Thành viên | Phân công đề xuất; chờ xác nhận nguồn theo GV |
+| Tâm | `Tam/SLR/` | arXiv | Thành viên (tên hiển thị, họ tên đầy đủ chưa xác nhận) | Phân công đề xuất; chờ xác nhận nguồn theo GV |
 
-Cần tối thiểu 3 cơ sở dữ liệu thực sự được tìm kiếm, mỗi người một nguồn theo bảng GV. Bảng nguồn của GV chưa được cung cấp; phân công trên chỉ là dự thảo, không phải xác nhận thành viên. Nếu có nhiều thành viên hơn, thêm nguồn theo bảng GV; nếu Scopus không truy cập được, xin xác nhận nguồn thay thế trước khi thay đổi protocol.
+Năm nguồn riêng biệt được đề xuất, trong đó ACM DL, IEEE Xplore, Scopus và Web of Science là các nguồn tra cứu học thuật; arXiv là kho preprint bổ sung. Cần thực sự chạy truy vấn trên tối thiểu ba cơ sở dữ liệu theo yêu cầu GV, không tính số nguồn đã phân công là số nguồn đã tìm. Scopus/Web of Science có thể yêu cầu quyền truy cập trường. Không tự đổi nguồn nếu chưa thống nhất. Tên Duy Trần và Tâm giữ theo ảnh; xác nhận họ tên đầy đủ trước khi chuẩn hóa tên thư mục. Không tạo thư mục mang tên 'Bạn'; giữ NguyenThaiHai/SLR đã có.
 
 ## Bảng IC/EC cố định của GV
 Chờ chép nguyên văn bảng do GV cung cấp. Không tự nhận các tiêu chí đề xuất dưới đây là tiêu chí cố định.
