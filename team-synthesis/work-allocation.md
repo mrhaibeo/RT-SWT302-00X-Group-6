@@ -4,10 +4,10 @@ Ngày 07/12/2026. Danh sách theo ảnh; phân công là kế hoạch để nhó
 
 | Thành viên | Thư mục SLR | Nguồn chính | Vai trò | Trạng thái |
 |---|---|---|---|---|
-| Duy Trần | `DuyTran/SLR/` | Scopus | Trưởng nhóm (theo ảnh) | Phân công đề xuất; chờ xác nhận nguồn theo GV |
+| Duy Trần | `DuyTran/SLR/` | Web of Science | Trưởng nhóm (theo ảnh) | Phân công đề xuất; chờ xác nhận nguồn theo GV |
 | Nguyễn Minh Phúc | `NguyenMinhPhuc/SLR/` | IEEE Xplore | Thành viên | Phân công đề xuất; chờ xác nhận nguồn theo GV |
 | Nguyễn Thái Hải | `NguyenThaiHai/SLR/` | ACM Digital Library | Thành viên (thư mục đã có) | Phân công đề xuất; chờ xác nhận nguồn theo GV |
-| Phạm Duy Hải | `PhamDuyHai/SLR/` | Web of Science | Thành viên | Phân công đề xuất; chờ xác nhận nguồn theo GV |
+| Phạm Duy Hải | `PhamDuyHai/SLR/` | Scopus | Thành viên | Phân công đề xuất; chờ xác nhận nguồn theo GV |
 | Tâm | `Tam/SLR/` | arXiv | Thành viên (tên hiển thị, họ tên đầy đủ chưa xác nhận) | Phân công đề xuất; chờ xác nhận nguồn theo GV |
 
 Năm nguồn riêng biệt được đề xuất, trong đó ACM DL, IEEE Xplore, Scopus và Web of Science là các nguồn tra cứu học thuật; arXiv là kho preprint bổ sung. Cần thực sự chạy truy vấn trên tối thiểu ba cơ sở dữ liệu theo yêu cầu GV, không tính số nguồn đã phân công là số nguồn đã tìm. Scopus/Web of Science có thể yêu cầu quyền truy cập trường. Không tự đổi nguồn nếu chưa thống nhất. Tên Duy Trần và Tâm giữ theo ảnh; xác nhận họ tên đầy đủ trước khi chuẩn hóa tên thư mục. Không tạo thư mục mang tên 'Bạn'; giữ NguyenThaiHai/SLR đã có.
