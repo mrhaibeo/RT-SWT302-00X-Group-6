@@ -1,6 +1,6 @@
 # Bước 1 — IC/EC và chia nguồn
 
-**Trạng thái: dự thảo v0.4, ngày 07/12/2026; chưa khóa chính thức.** Đã nhận bảng chia nguồn của giảng viên; chưa có bảng IC/EC cố định. Phần dưới là đề xuất để nhóm duyệt; không thay thế bảng bắt buộc của GV.
+**Trạng thái: dự thảo v0.5, ngày 07/12/2026; chưa khóa chính thức.** Đã nhận bảng chia nguồn của giảng viên; chưa có bảng IC/EC cố định. Phần dưới là đề xuất để nhóm duyệt; không thay thế bảng bắt buộc của GV.
 
 ## RQ chung
 Trên 100 bài toán Java thuộc IBM CodeNet, khi ChatGPT và Claude sinh test JUnit 5, prompt có phản hồi nhánh chưa phủ từ JaCoCo có branch coverage cao hơn prompt một lần không có phản hồi không?
@@ -8,10 +8,10 @@ Trên 100 bài toán Java thuộc IBM CodeNet, khi ChatGPT và Claude sinh test 
 ## Phân công nguồn
 | Thành viên | Thư mục SLR | Nguồn phụ trách | Vai trò | Trạng thái |
 |---|---|---|---|---|
-| Duy Trần | `DuyTran/SLR/` | OpenAlex | Thành viên  | Theo bảng nguồn GV; cá nhân xác nhận |
-| Nguyễn Minh Phúc | `NguyenMinhPhuc/SLR/` | IEEE Xplore | Thành viên | Theo bảng nguồn GV; cá nhân xác nhận |
-| Nguyễn Thái Hải | `NguyenThaiHai/SLR/` | ACM Digital Library | Trưởng nhóm  | Theo bảng nguồn GV; cá nhân xác nhận |
-| Phạm Duy Hải | `PhamDuyHai/SLR/` | Semantic Scholar | Thành viên | Theo bảng nguồn GV; cá nhân xác nhận |
+| Duy Trần | `DuyTran/SLR/` | Semantic Scholar | Thành viên  | Phân công cập nhật; nhóm xác nhận |
+| Nguyễn Minh Phúc | `NguyenMinhPhuc/SLR/` | ACM Digital Library | Thành viên | Phân công cập nhật; nhóm xác nhận |
+| Nguyễn Thái Hải | `NguyenThaiHai/SLR/` | OpenAlex | Trưởng nhóm  | Phân công cập nhật; nhóm xác nhận |
+| Phạm Duy Hải | `PhamDuyHai/SLR/` | IEEE Xplore | Thành viên | Phân công cập nhật; nhóm xác nhận |
 | Tâm | `Tam/SLR/` | Google Scholar (bổ sung) + arXiv (kiêm nhiệm) | Thành viên  | Theo bảng nguồn GV; cá nhân xác nhận |
 
 Theo bảng nguồn GV ngày 07/12/2026: IEEE Xplore, ACM Digital Library, OpenAlex (hoặc Scopus nếu trường có quyền truy cập), Semantic Scholar là bốn nguồn chính; Google Scholar bổ sung thủ công, không tính là CSDL chính; arXiv tùy chọn cho RQ LLM/AI, một người kiêm nhiệm. Nhóm chọn OpenAlex vì chưa xác nhận quyền Scopus; Tâm kiêm arXiv. Cần thực sự tìm trên ít nhất ba CSDL chính. Giữ lại dữ liệu thu thập trước đó với provenance gốc, không đổi nhãn nguồn. Phân công theo cá nhân cần được nhóm xác nhận. Vai trò trưởng nhóm đang không nhất quán giữa các file; không thay đổi vai trò trong lần cập nhật nguồn này.
@@ -33,3 +33,6 @@ Chờ chép nguyên văn bảng do GV cung cấp. Không tự nhận các tiêu 
 - SLR, dataset, công cụ và tài liệu nền: giữ riêng, không coi là primary study về hiệu quả feedback.
 - Ngôn ngữ, thời gian, loại công bố: chờ tiêu chí cố định của GV; chưa áp bộ lọc ngày hoặc loại công bố tùy ý.
 - Khóa tiêu chí sau khi nhóm đối chiếu bảng GV, xác nhận roster, nguồn và query chạy thử. Mọi thay đổi sau khóa phải có version và lý do.
+
+## Cập nhật phân công nguồn — 2026-12-07
+Phạm Duy Hải — IEEE Xplore; Nguyễn Thái Hải — OpenAlex; Nguyễn Minh Phúc — ACM Digital Library; Duy Trần — Semantic Scholar; Tâm — Google Scholar + arXiv (bổ sung). Hai nguồn ACM DL và Semantic Scholar được phân bổ lại để không trùng nguồn chính; giữ nguyên vai trò và công việc chuyên môn. Không thay đổi nguồn gốc tài liệu đã thu thập.

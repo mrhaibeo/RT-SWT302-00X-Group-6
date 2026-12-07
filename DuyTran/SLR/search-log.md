@@ -1,6 +1,6 @@
 # Search log — Duy Trần
 
-Assigned source per updated lecturer table: OpenAlex — https://openalex.org/
+Current assigned source: Semantic Scholar — https://www.semanticscholar.org/
 Status: not executed. Read [shared query](../../team-synthesis/search-string.md), [IC/EC](../../team-synthesis/ie_criteria.md), [protocol](../../team-synthesis/review-protocol.md).
 
 ## Common conceptual query
@@ -28,3 +28,6 @@ No actual searches or snowballing results recorded yet.
 
 ## Source amendment — 2026-12-07
 Previous plan: Scopus. New assignment: OpenAlex. No prior results are relabeled. Log any earlier searches with their real source and date.
+
+## Current source assignment — 2026-12-07 (protocol v0.5)
+Previous plan: OpenAlex. New assignment: Semantic Scholar — https://www.semanticscholar.org/. Use unchanged common P/I/O terms; verify native syntax and log exact submitted query, date, filters, counts and exports. Earlier query plans retained for audit; do not run them as current assignment. Existing records retain actual source and reviewer; do not relabel or transfer without evidence. No new search performed by this commit.

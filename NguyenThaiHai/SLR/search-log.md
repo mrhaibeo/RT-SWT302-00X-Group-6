@@ -1,6 +1,6 @@
 # Search log — Nguyen Thai Hai
 
-Status: preparation, not executed. Source assignment proposed: ACM Digital Library. The existing 20-item list is lecturer-provided seed material, not the output of the queries below.
+Status: preparation, not executed. Current assignment: OpenAlex — https://openalex.org/. Previous ACM DL plan retained below for audit. The existing 20-item list is lecturer-provided seed material, not the output of the queries below.
 
 ## Shared RQ
 Trên 100 bài toán Java thuộc IBM CodeNet, khi ChatGPT và Claude sinh test JUnit 5, prompt có phản hồi nhánh chưa phủ từ JaCoCo có branch coverage cao hơn prompt một lần không có phản hồi không?
@@ -32,7 +32,7 @@ These are prepared query variants, not verified successful native searches. Sear
 ## Execution log
 | Date/time | Reviewer | Database | Query/version | Filters/collection | Results | Export | Status |
 |---|---|---|---|---|---:|---|---|
-| Pending | Nguyen Thai Hai (proposed) | ACM DL | v0.2 | Pending | — | — | Not executed |
+| Pending | Nguyen Thai Hai | OpenAlex | v0.2 | Pending | — | — | Not executed |
 
 ## Snowballing
 | Seed ID | Direction | Candidate DOI/title | Date | Decision | Reason |
@@ -44,3 +44,6 @@ Five sources allocated in [work-allocation.md](../../team-synthesis/work-allocat
 
 ## Source allocation amendment — 2026-12-07
 ACM DL assignment unchanged. See team-synthesis/ie_criteria.md for corrected four primary sources and supplementary sources. Use actual search date and exact query; preliminary exports must not be represented as formal post-freeze searches.
+
+## Current source assignment — 2026-12-07 (protocol v0.5)
+Previous plan: ACM Digital Library. New assignment: OpenAlex — https://openalex.org/. Use unchanged common P/I/O terms; verify native syntax and log exact submitted query, date, filters, counts and exports. Earlier query plans retained for audit; do not run them as current assignment. Existing records retain actual source and reviewer; do not relabel or transfer without evidence. No new search performed by this commit.

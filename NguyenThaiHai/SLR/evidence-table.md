@@ -381,3 +381,5 @@ Nguồn nhập: ma trận SWT302 ngày 04/12/2026. Đây là bảng trích xuấ
 - **Nguồn:** https://conf.researchr.org/details/icst-2024/mutation-2024-papers/5/A-Study-of-Flaky-Failure-De-Duplication-to-Identify-Unreliably-Killed-Mutants
 - **Mức kiểm chứng:** Abstract
 - **Đọc toàn văn:** Chưa xác nhận đọc toàn văn
+
+Current assigned database (protocol v0.5): OpenAlex. Existing evidence retains original source and reviewer.

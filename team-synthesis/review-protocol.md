@@ -1,6 +1,6 @@
 # Review protocol — SP27-W5-05
 
-Version 0.4 | 07/12/2026 | DRAFT — chưa khóa (PL ngày 1)
+Version 0.5 | 07/12/2026 | DRAFT — chưa khóa (PL ngày 1)
 
 ## 1. Research question
 Trên 100 bài toán Java thuộc IBM CodeNet, khi ChatGPT và Claude sinh test JUnit 5, prompt có phản hồi nhánh chưa phủ từ JaCoCo có branch coverage cao hơn prompt một lần không có phản hồi không?
@@ -43,3 +43,7 @@ Export all records with source, seed and DOI; deduplicate before screening; appl
 | 0.3 | 2026-12-07 | Add five-member roster, individual SLR templates and proposed source/crosscheck assignments; search terms unchanged | Pending |
 
 | 0.4 | 2026-12-07 | Align sources with lecturer table; no P/I/O keyword changes; record chronology honestly | Pending |
+
+| 0.5 | 2026-12-07 | Reassign member databases; retain all four primary sources and common search terms | Group confirmation pending |
+
+Current assignment: Phạm Duy Hải — IEEE Xplore; Nguyễn Thái Hải — OpenAlex; Nguyễn Minh Phúc — ACM Digital Library; Duy Trần — Semantic Scholar; Tâm — Google Scholar + arXiv (bổ sung). No prior records or actual search timestamps relabeled.

@@ -5,10 +5,10 @@
 RQ: On 100 Java problems from IBM CodeNet, does prompting ChatGPT and Claude with JaCoCo uncovered-branch feedback yield higher branch coverage of JUnit 5 tests than a single-shot prompt without feedback?
 
 ## Repository map
-- `DuyTran/SLR/`: Duy Trần — OpenAlex, individual SLR RBL-1/2.
-- `NguyenMinhPhuc/SLR/`: Nguyễn Minh Phúc — IEEE Xplore (proposed), individual SLR RBL-1/2.
-- `NguyenThaiHai/SLR/`: Nguyễn Thái Hải — ACM Digital Library (proposed), individual SLR RBL-1/2.
-- `PhamDuyHai/SLR/`: Phạm Duy Hải — Semantic Scholar, individual SLR RBL-1/2.
+- `DuyTran/SLR/`: Duy Trần — Semantic Scholar, individual SLR RBL-1/2.
+- `NguyenMinhPhuc/SLR/`: Nguyễn Minh Phúc — ACM Digital Library (proposed), individual SLR RBL-1/2.
+- `NguyenThaiHai/SLR/`: Nguyễn Thái Hải — OpenAlex (proposed), individual SLR RBL-1/2.
+- `PhamDuyHai/SLR/`: Phạm Duy Hải — IEEE Xplore, individual SLR RBL-1/2.
 - `Tam/SLR/`: Tâm — Google Scholar (manual supplement), arXiv (optional supplement), individual SLR RBL-1/2.
 - `team-synthesis/`: team review, RQ validation and proposal (RBL-1/2/3).
 - `data/`, `scripts/`, `results/`, `figures/`: experiment (RBL-4).
