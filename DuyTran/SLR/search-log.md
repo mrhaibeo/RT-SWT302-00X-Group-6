@@ -28,7 +28,7 @@ JUnit Claude "uncovered branch"
 | Pending | "unit test generation" "large language model" "branch coverage" | Pending | — | SLR_SemanticScholar.csv | Not executed |
 | Pending | "unit testing" LLM "coverage feedback" | Pending | — | SLR_SemanticScholar.csv | Not executed |
 | Pending | "test case generation" ChatGPT "code coverage" | Pending | — | SLR_SemanticScholar.csv | Not executed |
-| Pending | JUnit Claude "uncovered branch" | Pending | — | — | Not executed |
+| Pending | JUnit Claude "uncovered branch" | Pending | — | SLR_SemanticScholar.csv | Not executed |
 | Pending | "unit test" "large language models" JaCoCo | Pending | — | SLR_SemanticScholar.csv   | Not executed |
 
 ## Snowballing
