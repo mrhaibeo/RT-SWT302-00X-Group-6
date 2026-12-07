@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SWT302 research security
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+*.pem
+*.key
+scripts/config.local.json
+target/
+*.class
+/data/raw/*
+!/data/raw/README.md
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.aux
+*.log
+*.out
+*.synctex.gz
