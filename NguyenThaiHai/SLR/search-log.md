@@ -1,10 +1,40 @@
-# Search log
-Initial seed: lecturer's 20-item bibliography, recovered from literature review matrix dated 2026-12-04. This is not an exhaustive database search.
+# Search log — Nguyen Thai Hai
 
-Proposed query: (LLM OR ChatGPT OR Claude) AND (unit test generation OR JUnit) AND (coverage OR feedback).
-Databases to search: ACM DL, IEEE Xplore, Scopus, Google Scholar, arXiv. Record date, exact query, retrieved count, DOI and screening decision.
+Status: preparation, not executed. Source assignment proposed: ACM Digital Library. The existing 20-item list is lecturer-provided seed material, not the output of the queries below.
+
+## Shared RQ
+Trên 100 bài toán Java thuộc IBM CodeNet, khi ChatGPT và Claude sinh test JUnit 5, prompt có phản hồi nhánh chưa phủ từ JaCoCo có branch coverage cao hơn prompt một lần không có phản hồi không?
+
+## Common query v0.2
+```text
+("unit test" OR "unit testing" OR "unit test generation" OR "test case generation" OR JUnit) AND ("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR Claude OR GPT OR "AI-generated tests") AND ("branch coverage" OR "code coverage" OR "test coverage" OR "coverage feedback" OR "uncovered branch" OR "uncovered branches" OR JaCoCo)
+```
+
+## Syntax adaptation plans (same P/I/O and synonyms)
+### ACM Digital Library
+https://dl.acm.org/search/advanced — select ACM Full-Text Collection (proposed), use query below in one search field (e.g. All fields) and inspect Edit Query syntax after submission. Save actual collection and executed syntax. Guidance: https://library-guides.ucl.ac.uk/ACM-Digital-Library/editing-searches
+```text
+("unit test" OR "unit testing" OR "unit test generation" OR "test case generation" OR JUnit) AND ("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR Claude OR GPT OR "AI-generated tests") AND ("branch coverage" OR "code coverage" OR "test coverage" OR "coverage feedback" OR "uncovered branch" OR "uncovered branches" OR JaCoCo)
+```
+### IEEE Xplore
+https://ieeexplore.ieee.org/search/advanced/command — Command Search, metadata default; confirm search scope. Guidance: https://ieeexplore.ieee.org/Xplorehelp/searching-ieee-xplore/search-examples
+```text
+("unit test" OR "unit testing" OR "unit test generation" OR "test case generation" OR JUnit) AND ("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR Claude OR GPT OR "AI-generated tests") AND ("branch coverage" OR "code coverage" OR "test coverage" OR "coverage feedback" OR "uncovered branch" OR "uncovered branches" OR JaCoCo)
+```
+### Scopus
+https://www.scopus.com/search/form.uri?display=advanced — Advanced Search, title/abstract/keywords. Guidance: https://www.elsevier.support/scopus/answer/how-can-i-best-use-the-advanced-search
+```text
+TITLE-ABS-KEY(("unit test" OR "unit testing" OR "unit test generation" OR "test case generation" OR JUnit)) AND TITLE-ABS-KEY(("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR Claude OR GPT OR "AI-generated tests")) AND TITLE-ABS-KEY(("branch coverage" OR "code coverage" OR "test coverage" OR "coverage feedback" OR "uncovered branch" OR "uncovered branches" OR JaCoCo))
+```
+
+These are prepared query variants, not verified successful native searches. Search field scopes may differ across databases; record this limitation. Do not change terms without shared approval.
+
+## Execution log
+| Date/time | Reviewer | Database | Query/version | Filters/collection | Results | Export | Status |
+|---|---|---|---|---|---:|---|---|
+| Pending | Nguyen Thai Hai (proposed) | ACM DL | v0.2 | Pending | — | — | Not executed |
 
 ## Snowballing
-| Seed | Direction | Candidate DOI/title | Date | Decision | Reason |
+| Seed ID | Direction | Candidate DOI/title | Date | Decision | Reason |
 |---|---|---|---|---|---|
-No snowballing outcomes confirmed yet.
+No confirmed snowballing outcomes yet.
