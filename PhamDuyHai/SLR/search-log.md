@@ -1,33 +1,42 @@
-# Search log — Phạm Duy Hải
+# Search log — IEEE Xplore
 
-Current assigned source: IEEE Xplore — https://ieeexplore.ieee.org/search/advanced/command
-Status: not executed. Read [shared query](../../team-synthesis/search-string.md), [IC/EC](../../team-synthesis/ie_criteria.md), [protocol](../../team-synthesis/review-protocol.md).
+- **Người phụ trách:** Phạm Duy Hải
+- **RQ:** SP27-W5-05 — JaCoCo uncovered-branch feedback in prompts for JUnit 5 test generation
+- **Nguồn:** IEEE Xplore (ieeexplore.ieee.org)
+- **Cách chạy (cả 2 lần):** Advanced Search → Command Search, dán nguyên string; trường All Metadata; không áp bộ lọc năm/loại tài liệu
 
-## Common conceptual query
-```text
-("unit test" OR "unit testing" OR "unit test generation" OR "test case generation" OR JUnit) AND ("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR Claude OR GPT OR "AI-generated tests") AND ("branch coverage" OR "code coverage" OR "test coverage" OR "coverage feedback" OR "uncovered branch" OR "uncovered branches" OR JaCoCo)
+## Lần 1 — String A (string gốc trên thẻ RQ) — 2026-12-07
+
 ```
-## Source-specific search plan (not yet validated)
-Use shared P/I/O terms. Verify the chosen interface/API syntax; if Boolean support differs, record exact subqueries and union/deduplication procedure. Do not claim successful execution until logged.
-
-Common conceptual query (not a claim of native syntax):
-```text
-("unit test" OR "unit testing" OR "unit test generation" OR "test case generation" OR JUnit) AND ("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR Claude OR GPT OR "AI-generated tests") AND ("branch coverage" OR "code coverage" OR "test coverage" OR "coverage feedback" OR "uncovered branch" OR "uncovered branches" OR JaCoCo)
+("unit test generation" OR "JUnit" OR "test case generation" OR "IBM CodeNet") AND ("large language model" OR LLM OR ChatGPT OR Claude OR "prompt strategy" OR "coverage feedback") AND ("branch coverage" OR "line coverage" OR JaCoCo)
 ```
 
-## Execution log
-| Date/time | Exact query | Collection/filters | Count | Export filename | Status |
-|---|---|---|---:|---|---|
-| Pending | Pending | Pending | — | — | Not executed |
+- Kết quả: **37** (Conferences 31, Journals 5, Early Access 1); export đủ 37 (file `export2026.12.07-03.23.14.csv`)
+- Đánh giá: 37 < ngưỡng ~50 → theo hướng dẫn Bước 2, nới string bằng cách thêm từ đồng nghĩa (giữ đủ 3 khối P/I/O)
 
-## Snowballing
-| Seed ID | Direction | Candidate DOI/title | Date | Decision | Reason |
-|---|---|---|---|---|---|
+## Lần 2 — String B (thêm đồng nghĩa) — 2026-12-07 ← **bản dùng chính thức**
 
-No actual searches or snowballing results recorded yet.
+```
+("unit test generation" OR "unit test" OR "unit testing" OR "test generation" OR "test case generation" OR "JUnit") AND ("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR GPT-4 OR Claude OR "coverage feedback") AND ("branch coverage" OR "line coverage" OR "code coverage" OR "test coverage" OR JaCoCo)
+```
 
-## Source amendment — 2026-12-07
-Previous plan: Web of Science. New assignment: Semantic Scholar. No prior results are relabeled. Log any earlier searches with their real source and date.
+- Thay đổi so với String A:
+  - P: thêm "unit test", "unit testing", "test generation"
+  - I: thêm "large language models", LLMs, GPT-4
+  - O: thêm "code coverage", "test coverage"
+- Kết quả: **129** (Conferences 111, Journals 15, Early Access 2, Magazines 1) — nằm trong khoảng vài chục–vài trăm → giữ nguyên, không siết
+- Export: 129 bản ghi (file `export2026.12.07-04.21.58.csv`)
+- Kiểm tra: cả 37 bài của String A đều nằm trong 129 bài của String B
+- Trùng trong file (DOI / tiêu đề): 0 → 129 record (R001–R129)
 
-## Current source assignment — 2026-12-07 (protocol v0.5)
-Previous plan: Semantic Scholar. New assignment: IEEE Xplore — https://ieeexplore.ieee.org/search/advanced/command. Use unchanged common P/I/O terms; verify native syntax and log exact submitted query, date, filters, counts and exports. Earlier query plans retained for audit; do not run them as current assignment. Existing records retain actual source and reviewer; do not relabel or transfer without evidence. No new search performed by this commit.
+## Kiểm 1 phút (String B)
+
+| Cột | Số ô trống | Ghi chú |
+|---|---|---|
+| doi | 0 (ban đầu 2) | 2 bài thiếu DOI trong file IEEE, điền tay từ trang ACM DL (2026-12-07): HITS (ASE 2024) → 10.1145/3691620.3695501; R120 "Coverage-based Strategies for the Automated Synthesis of Test Scenarios for Conversational Agents" (AST 2024) → 10.1145/3644032.3644456 |
+| abstract | 0 | |
+| year | 0 | Phân bố: 2022: 1, 2023: 1, 2024: 13, 2025: 68, 2026: 46 |
+
+## Ghi chú cho nhóm
+
+- Cần cả nhóm thống nhất dùng String B cho các nguồn khác (ACM DL, OpenAlex...) để cùng một string khái niệm.
