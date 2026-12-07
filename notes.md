@@ -17,3 +17,8 @@ No experiment has been run.
 - Keep existing NguyenThaiHai/SLR; add DuyTran, NguyenMinhPhuc, PhamDuyHai and Tam. No folder named 'Bạn'.
 - Source assignments and crosscheck rotation drafted, not confirmed execution. Need full names of Duy Trần/Tâm and lecturer IC/EC/source table.
 - No collaborator invitations sent; GitHub usernames/emails not provided.
+
+## 2026-12-07 — Lecturer source table received
+- Correct allocation: Phuc IEEE, Thai Hai ACM DL, Duy Tran OpenAlex, Pham Duy Hai Semantic Scholar, Tam Google Scholar plus arXiv supplement. OpenAlex selected because Scopus access is unconfirmed.
+- Prior draft sources superseded, not deleted from history. Preserve original provenance and timestamps. The user has shared an IEEE spreadsheet; actual query/date/count require validation before formal import. Protocol must be approved/committed before formal search; do not backdate.
+- Existing role labels conflict across team files; this commit adjusts sources only, not leadership.

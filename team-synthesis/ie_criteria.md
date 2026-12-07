@@ -1,20 +1,20 @@
 # Bước 1 — IC/EC và chia nguồn
 
-**Trạng thái: dự thảo v0.3, ngày 07/12/2026; chưa khóa chính thức.** Chưa có bảng IC/EC cố định và bảng chia nguồn đầy đủ của giảng viên. Phần dưới là đề xuất để nhóm duyệt; không thay thế bảng bắt buộc của GV.
+**Trạng thái: dự thảo v0.4, ngày 07/12/2026; chưa khóa chính thức.** Đã nhận bảng chia nguồn của giảng viên; chưa có bảng IC/EC cố định. Phần dưới là đề xuất để nhóm duyệt; không thay thế bảng bắt buộc của GV.
 
 ## RQ chung
 Trên 100 bài toán Java thuộc IBM CodeNet, khi ChatGPT và Claude sinh test JUnit 5, prompt có phản hồi nhánh chưa phủ từ JaCoCo có branch coverage cao hơn prompt một lần không có phản hồi không?
 
 ## Phân công nguồn
-| Thành viên | Thư mục SLR | Nguồn chính | Vai trò | Trạng thái |
+| Thành viên | Thư mục SLR | Nguồn phụ trách | Vai trò | Trạng thái |
 |---|---|---|---|---|
-| Duy Trần | `DuyTran/SLR/` | Web of Science | Thành viên  | Phân công đề xuất; chờ xác nhận nguồn theo GV |
-| Nguyễn Minh Phúc | `NguyenMinhPhuc/SLR/` | IEEE Xplore | Thành viên | Phân công đề xuất; chờ xác nhận nguồn theo GV |
-| Nguyễn Thái Hải | `NguyenThaiHai/SLR/` | ACM Digital Library | Trưởng nhóm  | Phân công đề xuất; chờ xác nhận nguồn theo GV |
-| Phạm Duy Hải | `PhamDuyHai/SLR/` | Scopus | Thành viên | Phân công đề xuất; chờ xác nhận nguồn theo GV |
-| Tâm | `Tam/SLR/` | arXiv | Thành viên  | Phân công đề xuất; chờ xác nhận nguồn theo GV |
+| Duy Trần | `DuyTran/SLR/` | OpenAlex | Thành viên  | Theo bảng nguồn GV; cá nhân xác nhận |
+| Nguyễn Minh Phúc | `NguyenMinhPhuc/SLR/` | IEEE Xplore | Thành viên | Theo bảng nguồn GV; cá nhân xác nhận |
+| Nguyễn Thái Hải | `NguyenThaiHai/SLR/` | ACM Digital Library | Trưởng nhóm  | Theo bảng nguồn GV; cá nhân xác nhận |
+| Phạm Duy Hải | `PhamDuyHai/SLR/` | Semantic Scholar | Thành viên | Theo bảng nguồn GV; cá nhân xác nhận |
+| Tâm | `Tam/SLR/` | Google Scholar (bổ sung) + arXiv (kiêm nhiệm) | Thành viên  | Theo bảng nguồn GV; cá nhân xác nhận |
 
-Năm nguồn riêng biệt được đề xuất, trong đó ACM DL, IEEE Xplore, Scopus và Web of Science là các nguồn tra cứu học thuật; arXiv là kho preprint bổ sung. Cần thực sự chạy truy vấn trên tối thiểu ba cơ sở dữ liệu theo yêu cầu GV, không tính số nguồn đã phân công là số nguồn đã tìm. Scopus/Web of Science có thể yêu cầu quyền truy cập trường. Không tự đổi nguồn nếu chưa thống nhất. Tên Duy Trần và Tâm giữ theo ảnh; xác nhận họ tên đầy đủ trước khi chuẩn hóa tên thư mục. Không tạo thư mục mang tên 'Bạn'; giữ NguyenThaiHai/SLR đã có.
+Theo bảng nguồn GV ngày 07/12/2026: IEEE Xplore, ACM Digital Library, OpenAlex (hoặc Scopus nếu trường có quyền truy cập), Semantic Scholar là bốn nguồn chính; Google Scholar bổ sung thủ công, không tính là CSDL chính; arXiv tùy chọn cho RQ LLM/AI, một người kiêm nhiệm. Nhóm chọn OpenAlex vì chưa xác nhận quyền Scopus; Tâm kiêm arXiv. Cần thực sự tìm trên ít nhất ba CSDL chính. Giữ lại dữ liệu thu thập trước đó với provenance gốc, không đổi nhãn nguồn. Phân công theo cá nhân cần được nhóm xác nhận. Vai trò trưởng nhóm đang không nhất quán giữa các file; không thay đổi vai trò trong lần cập nhật nguồn này.
 
 ## Bảng IC/EC cố định của GV
 Chờ chép nguyên văn bảng do GV cung cấp. Không tự nhận các tiêu chí đề xuất dưới đây là tiêu chí cố định.

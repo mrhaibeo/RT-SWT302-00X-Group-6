@@ -5,11 +5,11 @@
 RQ: On 100 Java problems from IBM CodeNet, does prompting ChatGPT and Claude with JaCoCo uncovered-branch feedback yield higher branch coverage of JUnit 5 tests than a single-shot prompt without feedback?
 
 ## Repository map
-- `DuyTran/SLR/`: Duy Trần — Scopus (proposed), individual SLR RBL-1/2.
+- `DuyTran/SLR/`: Duy Trần — OpenAlex, individual SLR RBL-1/2.
 - `NguyenMinhPhuc/SLR/`: Nguyễn Minh Phúc — IEEE Xplore (proposed), individual SLR RBL-1/2.
 - `NguyenThaiHai/SLR/`: Nguyễn Thái Hải — ACM Digital Library (proposed), individual SLR RBL-1/2.
-- `PhamDuyHai/SLR/`: Phạm Duy Hải — Web of Science (proposed), individual SLR RBL-1/2.
-- `Tam/SLR/`: Tâm — arXiv (proposed), individual SLR RBL-1/2.
+- `PhamDuyHai/SLR/`: Phạm Duy Hải — Semantic Scholar, individual SLR RBL-1/2.
+- `Tam/SLR/`: Tâm — Google Scholar (manual supplement), arXiv (optional supplement), individual SLR RBL-1/2.
 - `team-synthesis/`: team review, RQ validation and proposal (RBL-1/2/3).
 - `data/`, `scripts/`, `results/`, `figures/`: experiment (RBL-4).
 - `paper/`, `presentation/`: proposal and final scientific paper (RBL-3/5).
@@ -22,3 +22,6 @@ Research scaffold and draft evidence; full-text review, verified dataset and exp
 Private repository. Invite lecturer and verified teammates only. Store API keys in environment variables or Colab/Kaggle Secrets; never commit credentials, .env, or files over 100 MB. Preserve raw data and source/license metadata. Overleaf: email invitation or read-only link.
 
 Commit format: `[RBL-n] description`. Record actual work only. The `00X` portion of repository name still needs confirmation against official group code.
+
+## Source coverage
+Four primary databases (IEEE Xplore, ACM DL, OpenAlex, Semantic Scholar); at least three must actually be searched. Google Scholar and arXiv are supplementary. See team-synthesis/ie_criteria.md.

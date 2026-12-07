@@ -1,6 +1,6 @@
 # Evidence table — Phạm Duy Hải
 
-Source: Web of Science (proposed). No extracted studies yet. Fill from original papers, not generated assumptions.
+Assigned source: Semantic Scholar. No extracted studies yet. Fill from original papers, not generated assumptions.
 
 | ID | Research problem | Model | Dataset | Prompt | Feedback | Baseline | Metrics/results | Limitations | Gap/relevance | Page/section/table/figure | DOI/URL | Verification |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

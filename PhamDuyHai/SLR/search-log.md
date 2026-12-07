@@ -1,17 +1,19 @@
 # Search log — Phạm Duy Hải
 
-Assigned source (proposed): Web of Science — https://www.webofscience.com/
+Assigned source per updated lecturer table: Semantic Scholar — https://www.semanticscholar.org/
 Status: not executed. Read [shared query](../../team-synthesis/search-string.md), [IC/EC](../../team-synthesis/ie_criteria.md), [protocol](../../team-synthesis/review-protocol.md).
 
 ## Common conceptual query
 ```text
 ("unit test" OR "unit testing" OR "unit test generation" OR "test case generation" OR JUnit) AND ("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR Claude OR GPT OR "AI-generated tests") AND ("branch coverage" OR "code coverage" OR "test coverage" OR "coverage feedback" OR "uncovered branch" OR "uncovered branches" OR JaCoCo)
 ```
-## Prepared source-specific query
+## Source-specific search plan (not yet validated)
+Use shared P/I/O terms. Verify the chosen interface/API syntax; if Boolean support differs, record exact subqueries and union/deduplication procedure. Do not claim successful execution until logged.
+
+Common conceptual query (not a claim of native syntax):
 ```text
-TS=("unit test" OR "unit testing" OR "unit test generation" OR "test case generation" OR JUnit) AND TS=("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR Claude OR GPT OR "AI-generated tests") AND TS=("branch coverage" OR "code coverage" OR "test coverage" OR "coverage feedback" OR "uncovered branch" OR "uncovered branches" OR JaCoCo)
+("unit test" OR "unit testing" OR "unit test generation" OR "test case generation" OR JUnit) AND ("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR Claude OR GPT OR "AI-generated tests") AND ("branch coverage" OR "code coverage" OR "test coverage" OR "coverage feedback" OR "uncovered branch" OR "uncovered branches" OR JaCoCo)
 ```
-Verify syntax/field selection in native interface. Record actual submitted query before screening.
 
 ## Execution log
 | Date/time | Exact query | Collection/filters | Count | Export filename | Status |
@@ -23,3 +25,6 @@ Verify syntax/field selection in native interface. Record actual submitted query
 |---|---|---|---|---|---|
 
 No actual searches or snowballing results recorded yet.
+
+## Source amendment — 2026-12-07
+Previous plan: Web of Science. New assignment: Semantic Scholar. No prior results are relabeled. Log any earlier searches with their real source and date.
