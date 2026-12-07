@@ -1,0 +1,2 @@
+# SLR protocol — draft
+Define RQ and PICOS; run documented database queries; import lecturer seeds; deduplicate DOI/title/version; screen title/abstract independently; assess full text against criteria; extract AI model, dataset, prompt, feedback, metrics, results, limitations and exact page/section/table/figure; crosscheck between reviewers; reconcile and report PRISMA. Freeze protocol before final screening. No fabricated screening or reviewer decisions.

@@ -1,0 +1,2 @@
+# Inclusion/exclusion criteria — proposed
+Include studies relevant to LLM unit-test generation, coverage-guided test generation, Java/JUnit, coverage assessment, or benchmark methodology. Include primary studies with identifiable methods and accessible evidence; label surveys and datasets separately. Exclude duplicates, unrelated work, and unverifiable claims from quantitative synthesis. Link replication packages to their papers. Record reason for every decision; resolve disagreement with a second reviewer.
