@@ -1,42 +1,21 @@
-# Inclusion / Exclusion Criteria (IC/EC) — Group 6
+# Final Inclusion and Exclusion Criteria (IC/EC) — SP27-W5-05
 
-- Môn: SWT302 — RBL-1, Bước 1
-- Mã đề tài: SP27-W5-05
-- Đề tài: JaCoCo uncovered-branch feedback in prompts for JUnit 5 test generation
-- Phiên bản: v0.7 — 2026-12-08 (Asia/Ho_Chi_Minh)
-- Trạng thái: **DRAFT — đã chép bảng IC/EC cố định của GV; bốn dòng đặc thù chờ nhóm phê duyệt; chưa khóa.**
-- Phạm vi: tiêu chí thống nhất để sàng lọc tài liệu SLR, không phải điều kiện tuyển chọn 100 bài toán thực nghiệm.
+**Trạng thái:** Bản tổng hợp đề xuất để nhóm và PL xác nhận. Không hồi tố thay đổi tiêu chí đã khóa; nếu có sửa đổi, ghi phiên bản, ngày, lý do và quyết định của nhóm vào `search-log.md`, sau đó đánh giá lại nhất quán các bản ghi bị ảnh hưởng.
 
 ## 1. Research Question (RQ)
 
-**VI:** Trên 100 bài toán Java thuộc IBM CodeNet, khi ChatGPT và Claude sinh test JUnit 5, prompt có phản hồi nhánh chưa phủ từ JaCoCo có branch coverage cao hơn prompt một lần không có phản hồi không?
-
 **EN:** On 100 Java problems from IBM CodeNet, does prompting ChatGPT and Claude with JaCoCo uncovered-branch feedback yield higher branch coverage of JUnit 5 tests than a single-shot prompt without feedback?
 
-### PICOS
+**VI:** Trên 100 bài toán Java thuộc IBM CodeNet, khi ChatGPT và Claude sinh test JUnit 5, prompt có phản hồi nhánh chưa phủ từ JaCoCo có branch coverage cao hơn prompt một lần không có phản hồi không?
 
-| Khối | Định nghĩa trong RQ |
+| PICO | Nội dung RQ |
 |---|---|
-| P — Population | 100 bài toán Java, lời giải tham chiếu đúng, cùng tập con IBM CodeNet/TestForge cố định. |
-| I — Intervention | Prompt có phản hồi nhánh chưa phủ từ JaCoCo, tối đa 2 vòng phản hồi. |
-| C — Comparison | Single-shot prompt không feedback, cùng bài toán, mô hình và điều kiện ban đầu. |
-| O — Outcome | Branch coverage trên lời giải tham chiếu với test biên dịch được. |
-| S — Study design | 3 lần lặp/cấu hình, Wilcoxon signed-rank theo cặp và effect size; pilot 5–10 bài. |
+| P — Population | Sinh unit test JUnit 5 cho 100 bài toán Java từ IBM CodeNet. |
+| I — Intervention | ChatGPT và Claude với prompt được bổ sung phản hồi về nhánh chưa phủ từ JaCoCo. |
+| C — Comparison | Single-shot prompt không có feedback. |
+| O — Outcome | Branch coverage của unit test, đo bằng JaCoCo. |
 
-Phạm vi SLR chính theo IC-P là sinh unit test Java. Không bắt buộc đồng thời dùng CodeNet, JUnit 5, JaCoCo, ChatGPT và Claude trong mọi paper; các công cụ/benchmark tương đương được xem xét theo IC-I.
-
-## 2. Phân công nguồn
-| Thành viên | Thư mục SLR | Nguồn phụ trách | Vai trò | Trạng thái |
-|---|---|---|---|---|
-| Duy Trần | `DuyTran/SLR/` | Semantic Scholar | Thành viên  | Phân công cập nhật; nhóm xác nhận |
-| Nguyễn Minh Phúc | `NguyenMinhPhuc/SLR/` | ACM Digital Library | Thành viên | Phân công cập nhật; nhóm xác nhận |
-| Nguyễn Thái Hải | `NguyenThaiHai/SLR/` | OpenAlex | Trưởng nhóm  | Phân công cập nhật; nhóm xác nhận |
-| Phạm Duy Hải | `PhamDuyHai/SLR/` | IEEE Xplore | Thành viên | Phân công cập nhật; nhóm xác nhận |
-| Tâm | `Tam/SLR/` | Google Scholar (bổ sung) + arXiv (kiêm nhiệm) | Thành viên  | Theo bảng nguồn GV; cá nhân xác nhận |
-
-Theo bảng nguồn GV ngày 07/12/2026: IEEE Xplore, ACM Digital Library, OpenAlex (hoặc Scopus nếu trường có quyền truy cập), Semantic Scholar là bốn nguồn chính; Google Scholar bổ sung thủ công, không tính là CSDL chính; arXiv tùy chọn cho RQ LLM/AI, một người kiêm nhiệm. Nhóm chọn OpenAlex vì chưa xác nhận quyền Scopus; Tâm kiêm arXiv. Cần thực sự tìm trên ít nhất ba CSDL chính. Giữ lại dữ liệu thu thập trước đó với provenance gốc, không đổi nhãn nguồn. Phân công theo cá nhân cần được nhóm xác nhận. Vai trò trưởng nhóm đang không nhất quán giữa các file; không thay đổi vai trò trong lần cập nhật nguồn này.
-
-## 3. Bảng IC/EC cố định của giảng viên (không sửa)
+## 2. IC/EC cố định của môn (không sửa)
 
 | Mã | Ý nghĩa |
 |---|---|
@@ -44,113 +23,107 @@ Theo bảng nguồn GV ngày 07/12/2026: IEEE Xplore, ACM Digital Library, OpenA
 | IC-T | Đăng trên conference hoặc journal (không phải blog, thesis, preprint chưa đăng) |
 | IC-E | Có ít nhất 1 con số kết quả trong Table hoặc Figure |
 | EC-D | Trùng với paper đã có |
-| EC-A | Không tải được full-text sau khi đã thử đủ các cách ở bước 5 (ghi các cách đã thử vào `search-log.md`) |
+| EC-A | Không tải được full-text sau khi đã thử đủ các cách ở Bước 5 (ghi các cách đã thử vào `search-log.md`) |
 | EC-S | Dưới 4 trang (abstract, poster) |
 | EC-N | Không có thực nghiệm (vision paper, tutorial) |
 
-Nguồn: ảnh bảng IC/EC cố định của giảng viên do thành viên cung cấp ngày 08/12/2026. Giữ nguyên mã và ý nghĩa; không thay thế bằng tiêu chí tự đặt.
+**Hướng dẫn áp dụng:** Journal Early Access đã qua phản biện và có bằng chứng xuất bản chính thức có thể đạt IC-T; DOI hoặc bản arXiv đơn thuần không đủ chứng minh IC-T. Bài đúng 4 trang không dính EC-S. IC-E không bắt buộc số liệu là branch coverage, nhưng số liệu phải là kết quả thực nghiệm trong bảng hoặc hình, không chỉ là số lượng mẫu hay thông số cấu hình.
 
-## 4. Bốn dòng IC/EC điền theo RQ đã đăng ký — v0.7 (đề xuất chờ nhóm duyệt)
+## 3. IC/EC theo RQ (FINAL)
 
-| Mã | Nội dung áp dụng cho SP27-W5-05 | Lấy từ đâu / lý do |
+| Mã | Nội dung | Cơ sở |
 |---|---|---|
-| IC-Y | Paper công bố từ năm 2020 trở đi (bao gồm năm 2020). | GPT-3 ra đời năm 2020, là mốc đề xuất để khảo sát các nghiên cứu LLM sinh mã và sinh test hiện đại. |
-| IC-P | Nghiên cứu sinh unit test tự động từ mã nguồn Java, phương thức/lớp Java hoặc bài toán lập trình Java; dữ liệu là lời giải/mã nguồn Java, ví dụ IBM CodeNet, tập con TestForge hoặc benchmark Java tương đương. Nghiên cứu đa ngôn ngữ được xem xét nếu có đối tượng Java thuộc phạm vi này. | PICO.P: 100 bài toán Java từ IBM CodeNet, sinh JUnit 5 trên lời giải tham chiếu. |
-| IC-I | Sử dụng LLM và prompt để sinh hoặc cải tiến unit test cho Java (ví dụ ChatGPT/GPT, Claude hoặc LLM tương đương); gồm single-shot/no-feedback, coverage-guided feedback, phản hồi nhánh chưa phủ từ JaCoCo hoặc công cụ đo coverage tương đương, iterative refinement dựa trên coverage. | PICO.I: ChatGPT/Claude với prompt phản hồi nhánh chưa phủ JaCoCo; giữ các nghiên cứu baseline có liên quan để đối chiếu. |
-| EC-O | Loại nghiên cứu chỉ về debugging/bug fixing (sửa mã sản phẩm), code completion/code generation không nhằm sinh unit test, defect prediction, hoặc chỉ sinh test UI/system/end-to-end/performance mà không có sinh unit test Java. | Các task dễ nhầm với IC-P nhưng không trả lời RQ về sinh unit test Java bằng LLM. |
+| IC-Y | Xuất bản từ năm 2020 trở đi. Chọn mốc này vì GPT-3 ra đời năm 2020, là cột mốc phù hợp cho phạm vi LLM hiện đại. | Mốc công nghệ của I |
+| IC-P | Nghiên cứu tự động sinh unit test/test case ở mức đơn vị từ mã nguồn chương trình (hàm, method, class hoặc chương trình nhỏ), bao gồm sinh test mới, test prefix, assertion hoặc cải thiện test vừa sinh trong cùng quy trình. Ưu tiên Java/JUnit và IBM CodeNet hoặc bộ dữ liệu Java khác; chấp nhận ngôn ngữ khác nếu vẫn đáp ứng task sinh unit test từ mã nguồn. | PICO.P |
+| IC-I | Sử dụng LLM (ChatGPT/GPT, Claude, Gemini, Llama, DeepSeek, CodeLlama, StarCoder hoặc tương đương, kể cả LLM fine-tuned) làm thành phần chính trực tiếp sinh hoặc cải thiện test vừa sinh, test prefix hoặc assertion. Chấp nhận single-shot, iterative prompting, coverage-guided feedback, feedback lỗi biên dịch/kết quả chạy và các phương pháp LLM tương đương. Không bắt buộc sử dụng đồng thời ChatGPT và Claude, JaCoCo hay JUnit 5. | PICO.I; giữ baseline để phục vụ C |
+| EC-O | Task nằm ngoài phạm vi sinh unit test từ mã nguồn; cụ thể theo nhóm EC-O dưới đây. | Ranh giới PICO.P |
 
-IC-Y là mốc đề xuất của nhóm theo ví dụ GV, không phải năm tối thiểu cố định do GV quy định. IC-P và IC-I bám sát PICO đã đăng ký, không bắt buộc đúng cả hai mô hình, đúng JaCoCo và đúng IBM CodeNet trong mọi nghiên cứu tiền nhiệm. Các nghiên cứu chỉ về ngôn ngữ khác, dataset hoặc công cụ không đáp ứng IC-P/IC-I được dùng làm tài liệu nền riêng nếu hữu ích, không tính là paper included trong SLR chính. Không tự coi preprint chưa đăng là included.
+### Các nhóm EC-O
 
-### Cách đánh giá kết quả và đối chứng (hướng dẫn trích xuất, không phải mã IC/EC bổ sung)
+1. Fuzzing hoặc chỉ sinh input cho symbolic/concolic execution mà không có nghiên cứu sinh mã unit test phù hợp.
+2. Debugging, bug detection/localization, automated program repair: mục tiêu là tìm hoặc sửa lỗi mã nguồn thay vì sinh unit test.
+3. Test maintenance, test update, test evolution: chỉ sửa/cập nhật test cũ có sẵn khi mã nguồn thay đổi, không nghiên cứu sinh test mới.
+4. Integration testing, system testing, GUI testing, end-to-end testing, web/mobile UI testing hoặc kiểm thử hội thoại mà không nghiên cứu sinh unit test.
+5. Sinh mã nguồn chức năng, code completion, type inference và các task sinh mã không phải test.
 
-- Ghi rõ baseline/no-feedback, feedback, mô hình, benchmark, metric và số liệu tại Table/Figure.
-- IC-E yêu cầu ít nhất một con số kết quả trong Table hoặc Figure. Branch coverage là chỉ số trọng tâm của RQ; line coverage, mutation score, compile/pass rate được ghi riêng, không quy đổi thành branch coverage.
-- Thiếu đối chứng không phải một mã loại riêng của giảng viên. Không suy diễn tác động nhân quả; chỉ tổng hợp định lượng những so sánh có điều kiện đủ tương đương.
-- Không dùng IC-C, IC-O hoặc EC-C, EC-P, EC-I làm mã tiêu chí chính thức: chúng không nằm trong bảng GV yêu cầu.
+Nếu nghiên cứu kết hợp nhiều task nhưng có thành phần sinh unit test độc lập đáp ứng IC-P và IC-I, không loại chỉ vì có thêm task ngoài phạm vi; kiểm tra bằng chứng thực nghiệm của thành phần liên quan.
 
-## 5. Quy tắc quyết định và phân tầng bằng chứng
+## 4. Ranh giới thống nhất khi screening
 
-- Để vào SLR chính: đáp ứng IC-L, IC-T, IC-E, IC-Y, IC-P, IC-I và không vi phạm EC-D, EC-A, EC-S, EC-N, EC-O (sau khi nhóm khóa bốn dòng đặc thù).
-- Khi loại vì không đáp ứng một IC, ghi chính mã IC tương ứng cùng lý do không đạt; khi vi phạm EC, ghi mã EC. Có thể ghi nhiều lý do, chọn một lý do chính theo quy tắc đã thống nhất để đếm PRISMA một lần.
-- EC-D: chuẩn hóa DOI, đối chiếu tiêu đề/tác giả/phiên bản; giữ bản công bố phù hợp và tất cả nguồn phát hiện. Artifact đi kèm không đếm như paper độc lập.
-- EC-A: chỉ áp dụng sau khi đã thử đủ các cách ở bước 5 theo hướng dẫn GV và ghi các cách đã thử vào search-log.md. Chưa thử đủ hoặc chưa biết kết quả thì ghi Pending; không loại sớm.
-- IC-T: preprint chưa đăng, blog, thesis không vào tập included chính. Preprint có bản conference/journal thì đối chiếu bản đã đăng; tài liệu nền giữ riêng.
-- EC-S: kiểm tra độ dài bài thực tế; chưa biết số trang thì Pending, không đoán.
-- IC-E/EC-N: xác minh ở full-text; không suy ra có số liệu Table/Figure chỉ từ abstract.
-
-| Nhãn | Ý nghĩa |
+| Trường hợp | Quyết định theo tiêu chí tương ứng |
 |---|---|
-| PRIMARY | Paper đáp ứng toàn bộ IC/EC đã khóa; là ứng viên tập included chính sau kiểm tra toàn văn. |
-| DIRECT | Tập con PRIMARY có branch coverage và đối chứng phù hợp để trả lời RQ trực tiếp. |
-| BACKGROUND | Tài liệu nền có liên quan nhưng không đạt phạm vi SLR chính; ghi lý do không đạt, không đếm vào included. |
-| PENDING | Chưa đủ thông tin để kết luận. |
-| EXCLUDED | Không đáp ứng IC hoặc vi phạm EC; ghi mã và lý do. |
+| Sinh test Java/JUnit với ChatGPT hoặc Claude | Đạt IC-P và IC-I nếu LLM trực tiếp sinh test |
+| Sinh unit test Python/JS/C/Rust với LLM | Đạt IC-P và IC-I nếu task và vai trò LLM phù hợp; bằng chứng hỗ trợ, không phải kết quả trực tiếp trên Java |
+| Sử dụng dataset khác IBM CodeNet hoặc JUnit phiên bản khác | Không loại vì dataset/framework khác |
+| LLM chỉ sinh assertion hoặc test prefix | Đạt IC-P; kiểm tra IC-I và các tiêu chí khác |
+| LLM sinh test rồi sửa lỗi biên dịch, runtime hoặc bổ sung test để tăng coverage trong cùng quy trình | Đạt IC-P; đạt IC-I nếu LLM là thành phần chính |
+| Single-shot prompting không feedback | Có thể đạt IC-I; hữu ích làm baseline |
+| Công cụ truyền thống sinh test, LLM chỉ hỗ trợ không trực tiếp sinh test | Trượt IC-I; nếu vai trò chưa rõ: IC-I? |
+| Fuzzing có LLM và đo branch coverage nhưng không sinh mã unit test | EC-O |
+| Chỉ sửa test cũ khi source code thay đổi | EC-O |
+| Chỉ có line coverage hoặc pass rate trong Table/Figure | Đạt IC-E; không thay thế branch coverage |
+| Chỉ đăng preprint, xác minh chưa xuất bản conference/journal | Trượt IC-T |
+| Chưa rõ nơi xuất bản hoặc chưa rõ ngôn ngữ/task/mô hình | UNSURE theo mã chưa xác minh, nếu chưa có tiêu chí trượt rõ |
 
-Nhãn chỉ là hướng dẫn phân loại, không phải kết quả sàng lọc đã thực hiện. Các mã chính thức là 7 mã cố định và 4 mã đặc thù ở mục 3–4; không thêm mã tự đặt.
+Các quyết định trong bảng chỉ đánh giá tiêu chí nêu tại từng dòng; không đồng nghĩa với INCLUDE cuối cùng.
 
-## 6. Quy trình sàng lọc thống nhất
+## 5. Quy trình screening
 
-1. **Identification:** giữ nguyên bản xuất gốc theo từng nguồn; nhập vào `01_all_records.csv` với source, seed, DOI, title và mã record duy nhất. Không sửa nhãn provenance.
-2. **Deduplication:** chuẩn hóa DOI, kiểm tra tiêu đề và phiên bản; ghi rõ record trùng và study ID giữ lại.
-3. **Title/abstract:** áp dụng tiêu chí đã khóa; ghi Include/Exclude/Uncertain và mã lý do; chuyển các record đủ điều kiện hoặc chưa rõ sang kiểm tra toàn văn.
-4. **Full text:** đọc và đối chiếu phương pháp, dataset, mô hình, prompt, feedback, đối chứng, kết quả và locator (trang/mục/bảng/hình). Chỉ đưa nghiên cứu đủ điều kiện vào `03_final_included.csv`; không suy diễn từ abstract.
-5. **Crosscheck:** người kiểm tra độc lập đánh giá; ghi quyết định, bất đồng và cách giải quyết trong `crosscheck.md`. Không tự ghi đồng thuận nếu chưa review.
-6. **PRISMA và synthesis:** tổng hợp số đếm thật theo từng bước, tách background khỏi primary; không cộng trùng giữa nguồn hoặc giữa phiên bản.
+### Deduplication
 
-### Trường tối thiểu cần lưu khi sàng lọc
+EC-D xử lý trước vòng 1. Giữ một bản ghi đại diện cho cùng một công trình (ưu tiên bản xuất bản chính thức), lưu liên kết với bản trùng; không tính lại EC-D vào số loại của vòng 1 hoặc 2.
 
-| Trường | Giá trị / ý nghĩa |
+### Vòng 1 — Title + Abstract + Metadata
+
+Thứ tự: **IC-Y → IC-L → IC-T → EC-O → IC-P → IC-I**.
+
+- Ghi `v1_decision`, `v1_reason` trong hồ sơ screening; lưu quyết định của cả bài qua vòng và bài bị loại để đối chiếu PRISMA.
+- Xét EC-O trước IC-P để ghi đúng mã đối với các task ngoài phạm vi đã xác minh.
+- Không loại theo IC-E, EC-S, EC-N khi chưa đọc full-text.
+- INCLUDE và UNSURE chuyển sang vòng 2; EXCLUDE dừng screening.
+
+### Vòng 2 — Full-text
+
+Thứ tự: **IC-Y → IC-L → IC-T → EC-O → IC-P → IC-I → IC-E → EC-S → EC-N**.
+
+- Xét lại toàn bộ tiêu chí vòng 1 và kiểm tra các tiêu chí còn lại trên full-text.
+- Chỉ dùng EC-A nếu đã thử đủ cách lấy full-text ở Bước 5 và ghi nhật ký; không suy đoán tiêu chí chưa đọc được.
+- Ghi `v2_decision`, `v2_reason`, dẫn chứng (trang/mục/bảng/hình) và `near_rq` nếu INCLUDE.
+- Hồ sơ screening vòng 2 giữ cả quyết định loại và chưa rõ; `03_final_included.csv` chỉ chứa các bài INCLUDE cuối cùng.
+- UNSURE phải bổ sung bằng chứng và trao đổi với PL trước khi chốt; không tự chuyển thành EXCLUDE.
+
+## 6. Quy tắc ghi quyết định
+
+| Quyết định | Điều kiện | Reason |
+|---|---|---|
+| INCLUDE | Vòng 1: đạt các tiêu chí áp dụng ở vòng này. Vòng 2: đạt tất cả IC, không dính EC nào và đã xác minh full-text. | Để trống |
+| EXCLUDE | Có bằng chứng rõ ràng trượt một IC hoặc dính một EC. | Đúng một mã chính: mã trượt đầu tiên đã xác minh theo thứ tự quy định. |
+| UNSURE | Chưa đủ thông tin và chưa xác minh được tiêu chí nào trượt. | Mã chưa rõ kèm dấu hỏi, ví dụ IC-I?; lý do chi tiết trong notes. |
+
+Lý do phụ ghi trong notes, không cộng lại vào PRISMA. Tổng số theo mã loại chính phải bằng tổng số EXCLUDE tương ứng của từng vòng.
+
+## 7. Đánh giá mức độ sát RQ — `near_rq`
+
+Chỉ điền cho bài INCLUDE vòng 2. Ghi các yếu tố đã được xác minh, ví dụ `P I O`. Không dùng `near_rq` như tiêu chí loại bổ sung.
+
+| Ký hiệu | Điều kiện ghi nhận |
 |---|---|
-| record_id / study_id | Mã bản ghi / công trình duy nhất |
-| source / seed | Nguồn tìm thấy / bài gốc snowball nếu có |
-| stage | Title-abstract / Full text |
-| decision | Include / Exclude / Uncertain / Duplicate |
-| reason_code | Mã IC không đạt hoặc EC vi phạm theo mục 3–4 |
-| reason | Lý do cụ thể dựa trên nội dung bài |
-| evidence_locator | Trang, mục, bảng hoặc hình; nếu chưa có ghi Pending |
-| reviewer / crosschecker / date | Người sàng lọc, người kiểm tra độc lập, ngày thực tế |
-| evidence_category | PRIMARY / DIRECT / BACKGROUND / PENDING / EXCLUDED |
+| P | Có thực nghiệm sinh unit test trên Java; ghi rõ dataset và framework trong notes. |
+| I | LLM sinh unit test có vòng phản hồi coverage; ghi rõ feedback có chỉ ra nhánh chưa phủ hay không. |
+| C | Có so sánh với single-shot prompt không feedback; ghi rõ thiết lập baseline. |
+| O | Báo cáo kết quả branch coverage của unit test được sinh. |
 
-### Ví dụ hướng dẫn (giả định, không phải record thật)
+Các bằng chứng gần nhưng không trùng yếu tố (ngôn ngữ khác Java, feedback lỗi biên dịch/kết quả chạy không có coverage feedback, line coverage, statement coverage) ghi riêng trong notes; không đánh dấu P/I/O tương ứng chỉ dựa trên proxy.
 
-| Tình huống | Xử lý đề xuất |
-|---|---|
-| Java/JUnit, GPT, feedback coverage, so sánh no-feedback, báo cáo branch coverage | Ứng viên DIRECT; kiểm tra full text và tiêu chí GV. |
-| Python-only, LLM sinh unit test, chỉ báo line coverage | Không đạt IC-P; có thể giữ BACKGROUND riêng, không đếm vào included. |
-| Công cụ đo JaCoCo hoặc dataset CodeNet không có LLM sinh test | BACKGROUND nếu có ích cho RQ. |
-| LLM chỉ sinh test UI, không có unit test Java | EC-O; đồng thời không đạt IC-P. |
-| Tiêu đề phù hợp nhưng thiếu abstract/full text | PENDING; tìm toàn văn, không tự ghi included. |
-| Bản preprint và bản conference cùng công trình | EC-D; ưu tiên bản đã đăng phù hợp IC-T, giữ liên kết cả hai và một study ID. |
+### Phân nhóm bằng chứng (trong notes hoặc evidence table)
 
-## 7. Liên kết search string và kiểm soát phiên bản
+- **Direct:** có đủ P, I, C, O, với kết quả so sánh branch coverage trên Java. Nếu không sử dụng đúng IBM CodeNet, ChatGPT/Claude, JUnit 5 hoặc JaCoCo, ghi rõ khác biệt; không suy diễn thành kết quả trên 100 bài của nhóm.
+- **Partial:** có bằng chứng trực tiếp về ít nhất một yếu tố P/I/C/O nhưng chưa đủ cả bốn.
+- **Supporting:** đạt IC/EC nhưng chủ yếu cung cấp phương pháp hoặc kết quả gián tiếp, chẳng hạn sinh unit test ngôn ngữ khác và chỉ đo line coverage.
 
-- [Review protocol](review-protocol.md) và [shared search string](search-string.md) hiện vẫn lưu bộ từ khóa trước đó.
-- [IEEE Xplore search log](../PhamDuyHai/SLR/search-log.md) ngày 2026-12-07 ghi String A: 37 bản ghi; String B: 129 bản ghi và đề xuất dùng chung String B. Các số là số bản ghi tìm kiếm theo nhật ký, không phải số nghiên cứu đã chọn. Không tự xác nhận các số này là kết quả sàng lọc.
-- [OpenAlex search log](../NguyenThaiHai/SLR/search-log.md) còn ghi trạng thái chuẩn bị; cần đối chiếu với file xuất thực tế trước khi cập nhật nhật ký.
-- String B trong IEEE log thay đổi cả tập từ khóa (bổ sung và bỏ một số thuật ngữ), không chỉ cú pháp. Cần nhóm duyệt chung một phiên bản P/I/O và cập nhật đồng bộ protocol, shared search string, nhật ký nguồn trước khi khóa. Không sửa ngược lịch sử tìm kiếm.
-- Chưa coi tìm kiếm trước khi phê duyệt protocol là lần tìm kiếm chính thức sau khóa. Giữ timestamp thực và ghi rõ sơ bộ; nếu cần thì thực hiện lại sau khi duyệt.
+## 8. Nguyên tắc khóa tiêu chí
 
-## 8. Điều kiện khóa IC/EC
-
-- [x] Xác định RQ/PICOS và bốn dòng IC/EC đặc thù dự thảo.
-- [x] Ghi phân công nguồn theo bảng hiện tại trong repository.
-- [x] Soạn quy tắc sàng lọc, reason codes, phân tầng bằng chứng.
-- [x] Chép nguyên văn bảng IC/EC cố định của GV; chỉnh bốn dòng đúng mã IC-Y, IC-P, IC-I, EC-O.
-- [ ] Thống nhất String B hoặc phiên bản khác, cập nhật đồng bộ protocol và search log.
-- [ ] Các thành viên duyệt tiêu chí, thử sàng lọc cùng mẫu và giải quyết bất đồng.
-- [ ] Ghi ngày khóa, người duyệt và commit SHA thực tế trước sàng lọc chính thức.
-
-| Phiên bản | Ngày | Thay đổi | Phê duyệt |
-|---|---|---|---|
-| v0.5 | 2026-12-07 | Cập nhật phân công nguồn theo bảng hiện tại | Chưa khóa |
-| v0.6 | 2026-12-08 | Chi tiết hóa bản dự thảo trước khi có bảng GV | Chưa khóa |
-| v0.7 | 2026-12-08 | Chép nguyên văn 7 mã cố định, điền đúng 4 mã theo RQ; loại bỏ mã tự đặt và sửa quy tắc sàng lọc | Chờ nhóm phê duyệt |
-
-## 9. Nguồn nội bộ
-
-- [Phân công công việc](work-allocation.md).
-- [Review protocol](review-protocol.md).
-- [Search string dùng chung](search-string.md).
-- [IEEE Xplore search log](../PhamDuyHai/SLR/search-log.md).
-
-Không tuyên bố đã khóa IC/EC, đã sàng lọc hoặc có sự đồng thuận khi chưa có bằng chứng. Sau khi khóa, mọi sửa đổi phải ghi version, ngày, lý do và người duyệt.
+- Cả nhóm sử dụng cùng một phiên bản IC/EC. Không thay đổi tiêu chí dựa trên số bài được chọn hay kết quả mong muốn.
+- Nếu bản trước đã khóa, bản tổng hợp này chỉ được dùng sau khi PL và nhóm thống nhất quy trình sửa đổi; ghi ngày, lý do, nội dung thay đổi vào `search-log.md` và rà soát lại tất cả bản ghi chịu ảnh hưởng (đặc biệt các bài từng bị loại vì không phải Java).
+- Chỉ chốt INCLUDE khi đã xác minh tất cả tiêu chí; không đặt số lượng bài được chọn trước.
+- Số liệu từ nghiên cứu khác không phải kết quả thực nghiệm của RQ. Câu trả lời cho RQ cần thực nghiệm đối chứng trên 100 bài Java IBM CodeNet theo thiết kế đã đăng ký.
