@@ -39,4 +39,4 @@
 
 ## Ghi chú cho nhóm
 
-- Cần cả nhóm thống nhất dùng String B cho các nguồn khác (ACM DL, OpenAlex...) để cùng một string khái niệm.
+- 2026-12-07: đã hỏi giảng viên, giảng viên đồng ý dùng String B (String A bị giới hạn bởi một số từ khóa nên chỉ ra 37 kết quả).
