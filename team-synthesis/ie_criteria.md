@@ -1,129 +1,127 @@
 # Final Inclusion and Exclusion Criteria (IC/EC) — SP27-W5-05
 
-**Trạng thái:** Bản tổng hợp đề xuất để nhóm và PL xác nhận. Không hồi tố thay đổi tiêu chí đã khóa; nếu có sửa đổi, ghi phiên bản, ngày, lý do và quyết định của nhóm vào `search-log.md`, sau đó đánh giá lại nhất quán các bản ghi bị ảnh hưởng.
+**Status:** Proposed consolidated version for confirmation by the team and PL. Do not retroactively change locked criteria. If any revisions are made, record the version, date, reason, and team decision in `search-log.md`, then consistently reassess all affected records.
 
 ## 1. Research Question (RQ)
 
 **EN:** On 100 Java problems from IBM CodeNet, does prompting ChatGPT and Claude with JaCoCo uncovered-branch feedback yield higher branch coverage of JUnit 5 tests than a single-shot prompt without feedback?
 
-**VI:** Trên 100 bài toán Java thuộc IBM CodeNet, khi ChatGPT và Claude sinh test JUnit 5, prompt có phản hồi nhánh chưa phủ từ JaCoCo có branch coverage cao hơn prompt một lần không có phản hồi không?
-
-| PICO | Nội dung RQ |
+| PICO | RQ Description |
 |---|---|
-| P — Population | Sinh unit test JUnit 5 cho 100 bài toán Java từ IBM CodeNet. |
-| I — Intervention | ChatGPT và Claude với prompt được bổ sung phản hồi về nhánh chưa phủ từ JaCoCo. |
-| C — Comparison | Single-shot prompt không có feedback. |
-| O — Outcome | Branch coverage của unit test, đo bằng JaCoCo. |
+| P — Population | JUnit 5 unit test generation for 100 Java problems from IBM CodeNet. |
+| I — Intervention | ChatGPT and Claude using prompts supplemented with feedback on uncovered branches from JaCoCo. |
+| C — Comparison | Single-shot prompt without feedback. |
+| O — Outcome | Branch coverage of unit tests, measured using JaCoCo. |
 
-## 2. IC/EC cố định của môn (không sửa)
+## 2. Fixed Course IC/EC (Do Not Modify)
 
-| Mã | Ý nghĩa |
+| Code | Description |
 |---|---|
-| IC-L | Paper viết bằng tiếng Anh |
-| IC-T | Đăng trên conference hoặc journal (không phải blog, thesis, preprint chưa đăng) |
-| IC-E | Có ít nhất 1 con số kết quả trong Table hoặc Figure |
-| EC-D | Trùng với paper đã có |
-| EC-A | Không tải được full-text sau khi đã thử đủ các cách ở Bước 5 (ghi các cách đã thử vào `search-log.md`) |
-| EC-S | Dưới 4 trang (abstract, poster) |
-| EC-N | Không có thực nghiệm (vision paper, tutorial) |
+| IC-L | The paper is written in English. |
+| IC-T | The paper is published in a conference or journal (not a blog, thesis, or unpublished preprint). |
+| IC-E | At least one numerical result is reported in a table or figure. |
+| EC-D | The paper is a duplicate of an existing record. |
+| EC-A | The full text cannot be obtained after exhausting the retrieval methods specified in Step 5 (record the attempted methods in `search-log.md`). |
+| EC-S | The paper is fewer than four pages long (e.g., an abstract or poster). |
+| EC-N | The paper contains no experimental evaluation (e.g., a vision paper or tutorial). |
 
-**Hướng dẫn áp dụng:** Journal Early Access đã qua phản biện và có bằng chứng xuất bản chính thức có thể đạt IC-T; DOI hoặc bản arXiv đơn thuần không đủ chứng minh IC-T. Bài đúng 4 trang không dính EC-S. IC-E không bắt buộc số liệu là branch coverage, nhưng số liệu phải là kết quả thực nghiệm trong bảng hoặc hình, không chỉ là số lượng mẫu hay thông số cấu hình.
+**Application guidelines:** A peer-reviewed Journal Early Access article with evidence of official publication may satisfy IC-T. A DOI or an arXiv version alone is insufficient to establish IC-T. A paper that is exactly four pages long does not meet EC-S. IC-E does not require branch coverage results specifically; however, the numerical values must represent experimental results reported in a table or figure, rather than merely sample sizes or configuration parameters.
 
-## 3. IC/EC theo RQ (FINAL)
+## 3. RQ-Based IC/EC (FINAL)
 
-| Mã | Nội dung | Cơ sở |
+| Code | Description | Rationale |
 |---|---|---|
-| IC-Y | Xuất bản từ năm 2020 trở đi. Chọn mốc này vì GPT-3 ra đời năm 2020, là cột mốc phù hợp cho phạm vi LLM hiện đại. | Mốc công nghệ của I |
-| IC-P | Nghiên cứu tự động sinh unit test/test case ở mức đơn vị từ mã nguồn chương trình (hàm, method, class hoặc chương trình nhỏ), bao gồm sinh test mới, test prefix, assertion hoặc cải thiện test vừa sinh trong cùng quy trình. Ưu tiên Java/JUnit và IBM CodeNet hoặc bộ dữ liệu Java khác; chấp nhận ngôn ngữ khác nếu vẫn đáp ứng task sinh unit test từ mã nguồn. | PICO.P |
-| IC-I | Sử dụng LLM (ChatGPT/GPT, Claude, Gemini, Llama, DeepSeek, CodeLlama, StarCoder hoặc tương đương, kể cả LLM fine-tuned) làm thành phần chính trực tiếp sinh hoặc cải thiện test vừa sinh, test prefix hoặc assertion. Chấp nhận single-shot, iterative prompting, coverage-guided feedback, feedback lỗi biên dịch/kết quả chạy và các phương pháp LLM tương đương. Không bắt buộc sử dụng đồng thời ChatGPT và Claude, JaCoCo hay JUnit 5. | PICO.I; giữ baseline để phục vụ C |
-| EC-O | Task nằm ngoài phạm vi sinh unit test từ mã nguồn; cụ thể theo nhóm EC-O dưới đây. | Ranh giới PICO.P |
+| IC-Y | Published in 2020 or later. This cutoff is selected because GPT-3 was introduced in 2020, marking a relevant milestone for the scope of modern LLMs. | Technological milestone for I |
+| IC-P | The study investigates automated generation of unit tests or unit-level test cases from program source code (functions, methods, classes, or small programs), including generation of new tests, test prefixes, assertions, or improvement of newly generated tests within the same workflow. Java/JUnit and IBM CodeNet or other Java datasets are preferred. Other programming languages are accepted if the task still involves unit test generation from source code. | PICO.P |
+| IC-I | The study uses an LLM (ChatGPT/GPT, Claude, Gemini, Llama, DeepSeek, CodeLlama, StarCoder, or equivalent models, including fine-tuned LLMs) as a core component that directly generates or improves newly generated tests, test prefixes, or assertions. Single-shot prompting, iterative prompting, coverage-guided feedback, feedback from compilation errors or execution results, and equivalent LLM-based approaches are accepted. The study is not required to use both ChatGPT and Claude, JaCoCo, or JUnit 5. | PICO.I; retains baselines for C |
+| EC-O | The task falls outside the scope of unit test generation from source code, as specified in the EC-O categories below. | PICO.P scope boundary |
 
-### Các nhóm EC-O
+### EC-O Categories
 
-1. Fuzzing hoặc chỉ sinh input cho symbolic/concolic execution mà không có nghiên cứu sinh mã unit test phù hợp.
-2. Debugging, bug detection/localization, automated program repair: mục tiêu là tìm hoặc sửa lỗi mã nguồn thay vì sinh unit test.
-3. Test maintenance, test update, test evolution: chỉ sửa/cập nhật test cũ có sẵn khi mã nguồn thay đổi, không nghiên cứu sinh test mới.
-4. Integration testing, system testing, GUI testing, end-to-end testing, web/mobile UI testing hoặc kiểm thử hội thoại mà không nghiên cứu sinh unit test.
-5. Sinh mã nguồn chức năng, code completion, type inference và các task sinh mã không phải test.
+1. Fuzzing or input-only generation for symbolic or concolic execution, without a relevant investigation of unit test code generation.
+2. Debugging, bug detection/localization, or automated program repair: the objective is to identify or fix defects in source code rather than generate unit tests.
+3. Test maintenance, test update, or test evolution: the study only modifies or updates existing tests when the source code changes, without investigating new test generation.
+4. Integration testing, system testing, GUI testing, end-to-end testing, web/mobile UI testing, or conversational testing without an investigation of unit test generation.
+5. Functional source code generation, code completion, type inference, and other code generation tasks unrelated to test generation.
 
-Nếu nghiên cứu kết hợp nhiều task nhưng có thành phần sinh unit test độc lập đáp ứng IC-P và IC-I, không loại chỉ vì có thêm task ngoài phạm vi; kiểm tra bằng chứng thực nghiệm của thành phần liên quan.
+If a study combines multiple tasks but contains an independent unit test generation component that satisfies IC-P and IC-I, do not exclude it solely because it also includes out-of-scope tasks. Examine the experimental evidence for the relevant component.
 
-## 4. Ranh giới thống nhất khi screening
+## 4. Consistent Screening Boundaries
 
-| Trường hợp | Quyết định theo tiêu chí tương ứng |
+| Scenario | Decision Under the Corresponding Criteria |
 |---|---|
-| Sinh test Java/JUnit với ChatGPT hoặc Claude | Đạt IC-P và IC-I nếu LLM trực tiếp sinh test |
-| Sinh unit test Python/JS/C/Rust với LLM | Đạt IC-P và IC-I nếu task và vai trò LLM phù hợp; bằng chứng hỗ trợ, không phải kết quả trực tiếp trên Java |
-| Sử dụng dataset khác IBM CodeNet hoặc JUnit phiên bản khác | Không loại vì dataset/framework khác |
-| LLM chỉ sinh assertion hoặc test prefix | Đạt IC-P; kiểm tra IC-I và các tiêu chí khác |
-| LLM sinh test rồi sửa lỗi biên dịch, runtime hoặc bổ sung test để tăng coverage trong cùng quy trình | Đạt IC-P; đạt IC-I nếu LLM là thành phần chính |
-| Single-shot prompting không feedback | Có thể đạt IC-I; hữu ích làm baseline |
-| Công cụ truyền thống sinh test, LLM chỉ hỗ trợ không trực tiếp sinh test | Trượt IC-I; nếu vai trò chưa rõ: IC-I? |
-| Fuzzing có LLM và đo branch coverage nhưng không sinh mã unit test | EC-O |
-| Chỉ sửa test cũ khi source code thay đổi | EC-O |
-| Chỉ có line coverage hoặc pass rate trong Table/Figure | Đạt IC-E; không thay thế branch coverage |
-| Chỉ đăng preprint, xác minh chưa xuất bản conference/journal | Trượt IC-T |
-| Chưa rõ nơi xuất bản hoặc chưa rõ ngôn ngữ/task/mô hình | UNSURE theo mã chưa xác minh, nếu chưa có tiêu chí trượt rõ |
+| Java/JUnit test generation using ChatGPT or Claude | Satisfies IC-P and IC-I if the LLM directly generates tests. |
+| Unit test generation for Python/JS/C/Rust using an LLM | Satisfies IC-P and IC-I if the task and the role of the LLM meet the criteria; provides supporting evidence rather than direct results on Java. |
+| Use of a dataset other than IBM CodeNet or a different version of JUnit | Do not exclude based on a different dataset or framework. |
+| The LLM generates only assertions or test prefixes | Satisfies IC-P; assess IC-I and the remaining criteria. |
+| The LLM generates tests and then fixes compilation or runtime errors, or adds tests to improve coverage within the same workflow | Satisfies IC-P; satisfies IC-I if the LLM is a core component. |
+| Single-shot prompting without feedback | May satisfy IC-I; useful as a baseline. |
+| A traditional tool generates tests while the LLM only provides assistance and does not directly generate tests | Fails IC-I; if the role is unclear, use IC-I?. |
+| LLM-based fuzzing that measures branch coverage but does not generate unit test code | EC-O |
+| Only modifying existing tests when source code changes | EC-O |
+| Only line coverage or pass rate is reported in a table or figure | Satisfies IC-E; does not substitute for branch coverage. |
+| Published only as a preprint and confirmed not to have been published in a conference or journal | Fails IC-T. |
+| Publication venue, language, task, or model is unclear | Mark as UNSURE using the unverified criterion code, provided no criterion has clearly failed. |
 
-Các quyết định trong bảng chỉ đánh giá tiêu chí nêu tại từng dòng; không đồng nghĩa với INCLUDE cuối cùng.
+The decisions in this table assess only the criteria specified in each row; they do not imply a final INCLUDE decision.
 
-## 5. Quy trình screening
+## 5. Screening Procedure
 
 ### Deduplication
 
-EC-D xử lý trước vòng 1. Giữ một bản ghi đại diện cho cùng một công trình (ưu tiên bản xuất bản chính thức), lưu liên kết với bản trùng; không tính lại EC-D vào số loại của vòng 1 hoặc 2.
+Apply EC-D before Round 1. Retain one representative record for the same study (preferably the officially published version) and record the links to its duplicates. Do not count EC-D again among the exclusions in Round 1 or Round 2.
 
-### Vòng 1 — Title + Abstract + Metadata
+### Round 1 — Title + Abstract + Metadata
 
-Thứ tự: **IC-Y → IC-L → IC-T → EC-O → IC-P → IC-I**.
+Order: **IC-Y → IC-L → IC-T → EC-O → IC-P → IC-I**.
 
-- Ghi `v1_decision`, `v1_reason` trong hồ sơ screening; lưu quyết định của cả bài qua vòng và bài bị loại để đối chiếu PRISMA.
-- Xét EC-O trước IC-P để ghi đúng mã đối với các task ngoài phạm vi đã xác minh.
-- Không loại theo IC-E, EC-S, EC-N khi chưa đọc full-text.
-- INCLUDE và UNSURE chuyển sang vòng 2; EXCLUDE dừng screening.
+- Record `v1_decision` and `v1_reason` in the screening records. Retain the decisions for both included and excluded papers for PRISMA reconciliation.
+- Assess EC-O before IC-P to assign the correct code to confirmed out-of-scope tasks.
+- Do not exclude papers based on IC-E, EC-S, or EC-N before reviewing the full text.
+- INCLUDE and UNSURE records proceed to Round 2; EXCLUDE records do not proceed further in screening.
 
-### Vòng 2 — Full-text
+### Round 2 — Full-text
 
-Thứ tự: **IC-Y → IC-L → IC-T → EC-O → IC-P → IC-I → IC-E → EC-S → EC-N**.
+Order: **IC-Y → IC-L → IC-T → EC-O → IC-P → IC-I → IC-E → EC-S → EC-N**.
 
-- Xét lại toàn bộ tiêu chí vòng 1 và kiểm tra các tiêu chí còn lại trên full-text.
-- Chỉ dùng EC-A nếu đã thử đủ cách lấy full-text ở Bước 5 và ghi nhật ký; không suy đoán tiêu chí chưa đọc được.
-- Ghi `v2_decision`, `v2_reason`, dẫn chứng (trang/mục/bảng/hình) và `near_rq` nếu INCLUDE.
-- Hồ sơ screening vòng 2 giữ cả quyết định loại và chưa rõ; `03_final_included.csv` chỉ chứa các bài INCLUDE cuối cùng.
-- UNSURE phải bổ sung bằng chứng và trao đổi với PL trước khi chốt; không tự chuyển thành EXCLUDE.
+- Reassess all Round 1 criteria and evaluate the remaining criteria using the full text.
+- Apply EC-A only after exhausting the full-text retrieval methods specified in Step 5 and documenting the attempts in the log. Do not make assumptions about criteria that could not be assessed.
+- Record `v2_decision`, `v2_reason`, evidence (page/section/table/figure), and `near_rq` if the decision is INCLUDE.
+- `03_final_included.csv` contains all records that entered Round 2 (Round-1 INCLUDE + UNSURE), including those later excluded or still uncertain. The final included set is the rows with `v2_decision = INCLUDE`.
+- For UNSURE records, obtain additional evidence and consult the PL before finalizing the decision. Do not automatically change UNSURE to EXCLUDE.
 
-## 6. Quy tắc ghi quyết định
+## 6. Decision Recording Rules
 
-| Quyết định | Điều kiện | Reason |
+| Decision | Conditions | Reason |
 |---|---|---|
-| INCLUDE | Vòng 1: đạt các tiêu chí áp dụng ở vòng này. Vòng 2: đạt tất cả IC, không dính EC nào và đã xác minh full-text. | Để trống |
-| EXCLUDE | Có bằng chứng rõ ràng trượt một IC hoặc dính một EC. | Đúng một mã chính: mã trượt đầu tiên đã xác minh theo thứ tự quy định. |
-| UNSURE | Chưa đủ thông tin và chưa xác minh được tiêu chí nào trượt. | Mã chưa rõ kèm dấu hỏi, ví dụ IC-I?; lý do chi tiết trong notes. |
+| INCLUDE | Round 1: satisfies all criteria applicable to this round. Round 2: satisfies all inclusion criteria, meets no exclusion criteria, and has been verified through full-text review. | Leave blank. |
+| EXCLUDE | Clear evidence confirms that the paper fails an inclusion criterion or meets an exclusion criterion. | Record exactly one primary code: the first confirmed failing or applicable exclusion criterion in the specified order. |
+| UNSURE | Insufficient information is available, and no failing criterion has been confirmed. | Record the unverified criterion code followed by a question mark, e.g., IC-I?. Provide the detailed explanation in notes. |
 
-Lý do phụ ghi trong notes, không cộng lại vào PRISMA. Tổng số theo mã loại chính phải bằng tổng số EXCLUDE tương ứng của từng vòng.
+Record secondary reasons in notes without counting them again in PRISMA. The total count across primary exclusion codes must equal the corresponding number of EXCLUDE records in each round.
 
-## 7. Đánh giá mức độ sát RQ — `near_rq`
+## 7. Assessment of Relevance to the RQ — `near_rq`
 
-Chỉ điền cho bài INCLUDE vòng 2. Ghi các yếu tố đã được xác minh, ví dụ `P I O`. Không dùng `near_rq` như tiêu chí loại bổ sung.
+Complete this field only for papers with an INCLUDE decision in Round 2. Record the verified PICO elements, for example, `P I O`. Do not use `near_rq` as an additional exclusion criterion.
 
-| Ký hiệu | Điều kiện ghi nhận |
+| Symbol | Conditions for Recording |
 |---|---|
-| P | Có thực nghiệm sinh unit test trên Java; ghi rõ dataset và framework trong notes. |
-| I | LLM sinh unit test có vòng phản hồi coverage; ghi rõ feedback có chỉ ra nhánh chưa phủ hay không. |
-| C | Có so sánh với single-shot prompt không feedback; ghi rõ thiết lập baseline. |
-| O | Báo cáo kết quả branch coverage của unit test được sinh. |
+| P | Experimental evaluation of unit test generation in Java; specify the dataset and framework in notes. |
+| I | LLM-based unit test generation with a coverage feedback loop; specify whether the feedback identifies uncovered branches. |
+| C | Comparison against a single-shot prompt without feedback; specify the baseline configuration. |
+| O | Reported branch coverage results for the generated unit tests. |
 
-Các bằng chứng gần nhưng không trùng yếu tố (ngôn ngữ khác Java, feedback lỗi biên dịch/kết quả chạy không có coverage feedback, line coverage, statement coverage) ghi riêng trong notes; không đánh dấu P/I/O tương ứng chỉ dựa trên proxy.
+Record related but non-equivalent evidence separately in notes (e.g., programming languages other than Java, compilation or execution feedback without coverage feedback, line coverage, and statement coverage). Do not mark the corresponding P/I/O elements solely on the basis of proxy evidence.
 
-### Phân nhóm bằng chứng (trong notes hoặc evidence table)
+### Evidence Classification (in Notes or the Evidence Table)
 
-- **Direct:** có đủ P, I, C, O, với kết quả so sánh branch coverage trên Java. Nếu không sử dụng đúng IBM CodeNet, ChatGPT/Claude, JUnit 5 hoặc JaCoCo, ghi rõ khác biệt; không suy diễn thành kết quả trên 100 bài của nhóm.
-- **Partial:** có bằng chứng trực tiếp về ít nhất một yếu tố P/I/C/O nhưng chưa đủ cả bốn.
-- **Supporting:** đạt IC/EC nhưng chủ yếu cung cấp phương pháp hoặc kết quả gián tiếp, chẳng hạn sinh unit test ngôn ngữ khác và chỉ đo line coverage.
+- **Direct:** Covers all four PICO elements (P, I, C, and O), with comparative branch coverage results on Java. If the study does not use the exact IBM CodeNet dataset, ChatGPT/Claude, JUnit 5, or JaCoCo, document the differences. Do not extrapolate the findings as results for the team's 100 problems.
+- **Partial:** Provides direct evidence for at least one PICO element (P/I/C/O), but does not cover all four.
+- **Supporting:** Satisfies the IC/EC but primarily provides methods or indirect results, such as unit test generation for a different programming language with only line coverage measurements.
 
-## 8. Nguyên tắc khóa tiêu chí
+## 8. Criteria Locking Principles
 
-- Cả nhóm sử dụng cùng một phiên bản IC/EC. Không thay đổi tiêu chí dựa trên số bài được chọn hay kết quả mong muốn.
-- Nếu bản trước đã khóa, bản tổng hợp này chỉ được dùng sau khi PL và nhóm thống nhất quy trình sửa đổi; ghi ngày, lý do, nội dung thay đổi vào `search-log.md` và rà soát lại tất cả bản ghi chịu ảnh hưởng (đặc biệt các bài từng bị loại vì không phải Java).
-- Chỉ chốt INCLUDE khi đã xác minh tất cả tiêu chí; không đặt số lượng bài được chọn trước.
-- Số liệu từ nghiên cứu khác không phải kết quả thực nghiệm của RQ. Câu trả lời cho RQ cần thực nghiệm đối chứng trên 100 bài Java IBM CodeNet theo thiết kế đã đăng ký.
+- All team members must use the same IC/EC version. Do not change the criteria based on the number of selected papers or desired outcomes.
+- If the previous version has already been locked, this consolidated version may be used only after the PL and the team agree on the revision procedure. Record the date, reason, and details of the changes in `search-log.md` and reassess all affected records.
+- Finalize an INCLUDE decision only after verifying all criteria. Do not set a predetermined number of papers to include.
+- Numerical results from other studies are not experimental results of the team's RQ. Answering the RQ requires a controlled experiment on 100 Java problems from IBM CodeNet, following the registered research design.
