@@ -1,6 +1,6 @@
 # prisma-flow.md – IEEE Xplore, SP27-W5-05 (Phạm Duy Hải)
 
-Every number is a count on the CSV files (updated 2026-12-10).
+Every number is a count on `01_all_records.csv`, `02_after_screening_v1.xlsx` and `03_final_included.xlsx` (updated 2026-12-11).
 
 ```
 PHỄU CHÍNH (chốt trước, số không đổi)
@@ -22,9 +22,9 @@ Seed = R049 CogPath (P I C O): lùi 36 lướt / 11 thêm, tiến 0 (chưa có b
         ↓
 [Loại V1 (N = 3): IC-T = 3] → [Full-text đọc (N = 8)] → [Loại V2 (N = 1): IC-I = 1]
         ↓
-[Included từ snowballing (N = 7)]          ← dòng INCLUDE, source = snowball-back
+[Included từ snowballing (N = 7)]                 ← dòng INCLUDE, source = snowball-back
 
-TỔNG: Final included = 49 + 7 = 56                    ← số dòng INCLUDE trong 03
+TỔNG: Final included = 49 + 7 = 56                ← số dòng INCLUDE trong 03
 ```
 
 Kiểm: 129 − 0 = 129 · 129 − 68 = 61 · 61 − 12 = 49 | 11 − 3 = 8 · 8 − 1 = 7 · 49 + 7 = 56

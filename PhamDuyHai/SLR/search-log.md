@@ -51,7 +51,7 @@ No other change was made: no year filter, no document-type filter, no extra sour
 | abstract | 0 | 0 | |
 | year | 0 | 0 | 2022: 1, 2023: 1, 2024: 13, 2025: 68, 2026: 46 (all ≥ 2020) |
 
-## 4. Round 1 – title + abstract + metadata (`02_after_screening_v1.csv`)
+## 4. Round 1 – title + abstract + metadata (`02_after_screening_v1.xlsx`)
 
 - Order: IC-Y → IC-L → IC-T → EC-O → IC-P → IC-I.
 - Records screened: 129.
@@ -71,7 +71,7 @@ No other change was made: no year filter, no document-type filter, no extra sour
 - UNSURE codes: IC-P? 8, IC-I? 6, EC-O? 2, IC-T? 1.
 - Records entering Round 2: 44 + 17 = 61.
 
-## 5. Round 2 – full text (`03_final_included.csv`)
+## 5. Round 2 – full text (`03_final_included.xlsx`)
 
 - Order: IC-Y → IC-L → IC-T → EC-O → IC-P → IC-I → IC-E → EC-S → EC-N.
 - Records: 61. Full text read: 57; full text not obtained (EC-A): 4.
@@ -137,9 +137,9 @@ The full text of these records could not be obtained with the methods below, so 
 |---|---|---|
 | Identified (String B) | 129 | export file |
 | Duplicates removed (EC-D) | 0 | |
-| Screened in Round 1 | 129 | rows of `02_after_screening_v1.csv` |
+| Screened in Round 1 | 129 | rows of `02_after_screening_v1.xlsx` |
 | Excluded in Round 1 | 68 (EC-O 49, IC-P 17, IC-I 2) | EXCLUDE in `v1_decision` |
-| Sought for full text (Round 2) | 61 | rows of `03_final_included.csv` |
+| Sought for full text (Round 2) | 61 | rows of `03_final_included.xlsx` |
 | Full text not obtained (EC-A) | 4 | EXCLUDE with code EC-A in `v2_decision` |
 | Full text assessed | 57 | |
 | Excluded after full-text reading | 8 (IC-P 3, IC-E 2, IC-I 2, EC-O 1) | EXCLUDE in `v2_decision`, codes other than EC-A |
@@ -184,7 +184,7 @@ How the 36 references were handled:
 | R139 | [28] | CoverUp (FSE 2025) |
 | R140 | [32] | LSPRAG (ICSE 2026) |
 
-Rows: `01_all_records.csv` (source = snowball-back, seed = DOI of R049) and `02_after_screening_v1.csv`. Papers already screened in the withdrawn round (ChatTester, ChatUniTest, YATE, SymPrompt, AthenaTest, CodaMosa) keep their metadata, abstracts and assessments under the new record_id. Every snowball record now has an abstract (R132, R136, R139, R140 were added by hand on 2026-12-10).
+Rows: `01_all_records.csv` (source = snowball-back, seed = DOI of R049) and `02_after_screening_v1.xlsx`. Papers already screened in the withdrawn round (ChatTester, ChatUniTest, YATE, SymPrompt, AthenaTest, CodaMosa) keep their metadata, abstracts and assessments under the new record_id. Every snowball record now has an abstract (R132, R136, R139, R140 were added by hand on 2026-12-10).
 
 ### Round 1 (same IC/EC, title + abstract + metadata)
 
