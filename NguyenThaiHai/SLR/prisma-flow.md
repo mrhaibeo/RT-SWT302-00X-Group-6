@@ -1,2 +1,16 @@
-# Preliminary PRISMA flow
-20 lecturer seed records; P11/P18 duplicate version identified; 19 records pending screening/full-text decisions. P10 replication package is not an independent paper. Final included count pending; do not treat 19 as final. Additional database search and snowballing not yet recorded.
+# Individual PRISMA — Nguyen Thai Hai / OpenAlex (provisional, 2026-12-11)
+
+| Stage | OpenAlex | Snowballing | Total |
+|---|---:|---:|---:|
+| Raw records retained in 01 | 136 | 61 | 197 |
+| Duplicates in 01 | 5 | 0 | 5 |
+| Round 1 screened | 131 | 61 | 192 |
+| Round 1 INCLUDE | 49 | 21 | 70 |
+| Round 1 EXCLUDE | 27 | 4 | 31 |
+| Round 1 UNSURE | 55 | 36 | 91 |
+| Round 2 entered | 104 | 57 | 161 |
+| Round 2 INCLUDE | 27 | 17 | 44 |
+| Round 2 EXCLUDE | 7 | 24 | 31 |
+| Round 2 UNSURE | 70 | 16 | 86 |
+
+215 titles skimmed (44+149+21+1); workbook reports 28 duplicate and 126 irrelevant titles removed before adding 61 candidates. SB034/SB041 are already omitted; do not double count. R038 second seed is an exception reported in workbook as requested by lecturer, not independently confirmed. 86 UNSURE and independent crosscheck pending. Not locked. Lecturer seed inventory is separate.
