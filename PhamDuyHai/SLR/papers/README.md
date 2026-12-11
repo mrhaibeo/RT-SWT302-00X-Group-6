@@ -1,2 +1,2 @@
 # Papers — Phạm Duy Hải
-Store accessible PDFs only after verifying redistribution permission. Record version, DOI, URL, access, locator and license in manifest.csv. No PDFs collected by this member yet.
+56 included papers (v2_decision = INCLUDE in 03_final_included.xlsx).
