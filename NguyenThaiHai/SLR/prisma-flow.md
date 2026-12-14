@@ -15,7 +15,5 @@
 
 215 titles skimmed (44+149+21+1); workbook reports 28 duplicate and 126 irrelevant titles removed before adding 61 candidates. SB034/SB041 are already omitted; do not double count. R038 second seed is an exception reported in workbook as requested by lecturer, not independently confirmed. 86 UNSURE and independent crosscheck pending. Not locked. Lecturer seed inventory is separate.
 
-## PRISMA flow diagram 
 
-![PRISMA flow — OpenAlex and snowballing, Nguyen Thai Hai](prisma-flow.png)
 
