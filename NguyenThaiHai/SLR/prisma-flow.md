@@ -14,3 +14,9 @@
 | Round 2 UNSURE | 70 | 16 | 86 |
 
 215 titles skimmed (44+149+21+1); workbook reports 28 duplicate and 126 irrelevant titles removed before adding 61 candidates. SB034/SB041 are already omitted; do not double count. R038 second seed is an exception reported in workbook as requested by lecturer, not independently confirmed. 86 UNSURE and independent crosscheck pending. Not locked. Lecturer seed inventory is separate.
+
+## PRISMA flow diagram (English)
+
+![PRISMA flow — OpenAlex and snowballing, Nguyen Thai Hai](prisma-flow.png)
+
+The PNG was prepared on 2026-12-14 using the structure of Pham Duy Hai's individual PRISMA diagram. Exclusion counts were checked against `02_after_screening_v1.csv` and `03_final_included.csv`. The 86 UNSURE records are shown separately; 44 is the current INCLUDE count, not a locked final total. No screening decisions were changed.
