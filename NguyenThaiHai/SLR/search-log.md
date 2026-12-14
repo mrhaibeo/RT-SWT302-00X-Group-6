@@ -148,9 +148,6 @@ R023, R062, R078 and R120 moved from UNSURE to INCLUDE. All 26 records that move
 
 ### Cross-check against the IEEE Xplore records
 
-Of the 86 UNSURE records, **19** also appear in [Phạm Duy Hải’s list](../../PhamDuyHai/SLR/01_all_records.csv). Eighteen matched by DOI, using a DOI URL where the DOI cell was empty. R016 matched by title and IEEE document number 10819096. The two reviewers use separate ID sequences.
-
-The [IEEE evidence table](../../PhamDuyHai/SLR/evidence-table.md) gives page, figure or table references for 15 of these records. The [IEEE search log](../../PhamDuyHai/SLR/search-log.md) records two further PDFs obtained and two unsuccessful retrievals. These are leads for independent review. All 19 retain their decisions in file 03.
 
 <details>
 <summary>19 matched records, DOI links and locations to check</summary>
