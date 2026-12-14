@@ -2,9 +2,6 @@
 
 **Registered RQ (proposed to be kept conditionally):** *On 100 Java problems from IBM CodeNet, does prompting ChatGPT and Claude with JaCoCo uncovered-branch feedback yield higher branch coverage of JUnit 5 tests than a single-shot prompt without feedback?*
 
-**Status:** Provisional individual review, 2026-12-14. Based on [evidence-table.md](evidence-table.md), [rq-check.md](rq-check.md), [03_final_included.csv](03_final_included.csv), and [prisma-flow.md](prisma-flow.md). Structure adapted from [Phạm Duy Hải's RQ validation](../../PhamDuyHai/SLR/rq-validation.md), not its paper IDs, counts or conclusions. No additional independent full-text verification is claimed in this presentation update.
-
-![RQ validation summary — Nguyen Thai Hai, OpenAlex](rq-validation.png)
 
 ## Summary
 
