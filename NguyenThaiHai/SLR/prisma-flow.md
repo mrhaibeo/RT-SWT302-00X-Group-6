@@ -19,4 +19,3 @@
 
 ![PRISMA flow — OpenAlex and snowballing, Nguyen Thai Hai](prisma-flow.png)
 
-The PNG was prepared on 2026-12-14 using the structure of Pham Duy Hai's individual PRISMA diagram. Exclusion counts were checked against `02_after_screening_v1.csv` and `03_final_included.csv`. The 86 UNSURE records are shown separately; 44 is the current INCLUDE count, not a locked final total. No screening decisions were changed.
