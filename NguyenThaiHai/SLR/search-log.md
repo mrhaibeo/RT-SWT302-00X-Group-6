@@ -31,7 +31,6 @@ The CSV records the source, query and retrieval time. It leaves the search field
 | Date | Change | Reason and effect |
 |---|---|---|
 | 2026-12-07 | The assignment changed from ACM Digital Library to OpenAlex. | The team reassigned sources. The OpenAlex export supplies the 136 search records. The earlier ACM plan contributed no rows. |
-| 2026-12-08 | The [review protocol](../../team-synthesis/review-protocol.md) documented String B as a proposed common revision. | [Phạm Duy Hải’s IEEE Xplore search](../../PhamDuyHai/SLR/search-log.md) broadened String A after a low initial yield. There is no recorded OpenAlex run or approval for a switch to B. |
 | 2026-12-10 to 2026-12-11 | One round of backward and forward snowballing added 61 records. | Each addition retains its seed DOI and direction. The OpenAlex export and its search string stayed unchanged. |
 
 **String B** is shown here for comparison with the team protocol. Only String A contributes OpenAlex search records.
