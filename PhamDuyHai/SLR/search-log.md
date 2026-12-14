@@ -227,3 +227,9 @@ R049 (CogPath, DOI 10.1109/SCAM71261.2026.00009): the author version of the SCAM
 ### 2026-12-10 22:20 – snowballing restarted from R049 (see section 8)
 
 ### 2026-12-10 22:35 – full texts of R136, R139, R140 read; snowballing finished: 7 included; final included 56
+
+### 2026-12-14 – papers/ completed with the full texts of excluded records; evidence table and gap analysis added
+
+- Lecturer's checklist for the proposal input: the papers downloaded in Round 2 and snowballing are kept, not only the included ones. `papers/` now holds **65 PDFs**: 56 INCLUDE + 9 records excluded after full-text reading (R018, R036, R040 IC-P; R019, R033 IC-E; R034, R081, R136 IC-I; R045 EC-O). The 4 EC-A records (R010, R057, R073, R101) have no PDF. `papers/README.md` lists all 69 records sought for full text with their file name, decision and code. Counts unchanged: 57 + 8 full texts assessed, 56 included.
+- Step 9: `evidence-table.md` (one row per included paper, 56 rows; page numbers refer to the PDFs in `papers/`).
+- Gap analysis and closest-paper alignment: `rq-validation.md` §3 and §5 (closest paper R135; gaps GAP-T and GAP-D; RQ kept, novelty label new).
