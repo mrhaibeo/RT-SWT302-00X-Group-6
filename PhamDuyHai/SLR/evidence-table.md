@@ -15,7 +15,7 @@
 6. **Results:** numbers copied from a Table/Figure, with its number and page. Priority: branch coverage > line coverage > pass rate/other. Each number is given next to the comparison it is measured against. Units are % (percentage) or pp (percentage points). Nothing is computed by us except where marked "(our calc.)".
 7. **Code:** the URL given in the paper (GitHub/Zenodo). If the paper gives none, the cell is N/A.
 8. **Limitations:** taken from the paper's Threats to Validity or limitations section, shortened. N/A if the paper has none.
-9. **Near RQ:** copied from `near_rq` in `03_final_included.csv`, not re-judged. If cross-checking changes it, both files are corrected together. ⚑ = the paper matches ≥ 3 PICO elements, so it is a candidate counter-evidence paper, to be checked in RBL-2.
+9. **Near RQ:** copied from `near_rq` in `03_final_included.csv`, not re-judged. If cross-checking changes it, both files are corrected together. A letter means the paper **touches** that PICO element (same topic), not that it matches the RQ exactly. ⚑ = it touches ≥ 3 elements, so it is a candidate closest paper. The exact match with the RQ is checked in "Research gap" below.
 10. **Reliability:** answer the 4 questions after reading the full text: (1) clear design (what is compared with what, and how many runs)? (2) dataset and its size stated? (3) baseline or control? (4) metric defined, with how it is measured? 3–4 "yes" = High, 2 = Medium, 0–1 = Low. A question the paper does not answer counts as "no". This column is not used to exclude papers.
 
 ## Evidence table
@@ -142,22 +142,20 @@
 
 ## Research gap (from this table)
 
-Scope: this gap is stated for the 56 included papers only, not for all literature.
+The full gap table, gap statements, benefit sentence and closest-paper alignment table are in `rq-validation.md` (§3 and §5). Summary:
 
-How the 56 papers match the RQ's PICO (`near_rq` in `03_final_included.csv`): P (Java/JUnit setting) 30, I (coverage feedback to the LLM) 12, C (compared with a prompt/approach without that feedback) 14, O (branch coverage) 32; all four only R049 and R135; none of the four: R015, R020, R023, R025, R039, R041, R047, R059, R117, R138.
+- **Gap 1: GAP-T (element I).** 4 of the 56 papers (R012 p.10, R032 p.8, R037 p.10, R134 p.16) state that they tried only one or very few LLMs, so results may not generalise to other models. In the 5 papers that compare with and without coverage feedback (R029, R046, R049, R135, R139), that comparison is run on one LLM only. Papers that try several LLMs (R004, R022, R027, R031, R130) do not compare uncovered line/branch feedback with a single-shot prompt per model; e.g. R027 runs GPT-4 Turbo and Claude 3.5 Sonnet on Java, but compares multi-stage repair with simple self-repair (Table I, p.4) and reports the single-shot (raw) result only as an average over all models and languages (Table II, p.4). No paper in the table compares the effect of coverage feedback on two different LLMs (within the literature found).
+- **Second gap: GAP-D (element P).** 8 papers state that results are limited to the chosen dataset (R005, R012, R039, R046, R049, R071, R118, R130). The two Java papers that compare coverage feedback with a single-shot prompt (R049, R135) use only Defects4J with JUnit 4.13.2; R027 uses another Java dataset (ProjectTest) but compares with simple self-repair, not with a single-shot prompt for Java.
+- **Topic match vs exact match.** Only R049 and R135 touch all four elements (P I C O). Checked against the RQ itself, both match only C and O:
 
-1. **Dataset gap.** None of the 56 PDFs mentions IBM CodeNet (text search of all 56 files). Java studies use Defects4J, Apache Commons projects, SF110, HumanEval-Java, Methods2Test or their own projects.
-2. **Comparison gap.** Papers that put coverage feedback next to the same LLM without it exist, but not in our setting:
-   - R139 CoverUp: branch coverage 49.2% vs 19.0% for "CoverUp (ablated)", a single prompt with no coverage information (Table 1, p.17) — Python, GPT-4o, not JaCoCo.
-   - R029: branch 55.4% → 83.3% when the Coverage.py iteration is added (Table I, p.5) — Python, fine-tuned DeepSeek-7B.
-   - R046: line coverage 58.37% → 62.56% from Loop 1 to Loop 2 with coverage feedback (Table 3, p.11) — C++, DeepSeek-Coder 33B, no branch coverage.
-   - R068: single prompt ≈55% vs ≈80% branch coverage for the iterative approaches (p.5) — Python, the feedback is about mutants, not coverage.
-   - R049 and R135 (all four PICO): Java, but Defects4J and JUnit 4, and the LLMs are mainly Qwen/Llama; R135 reports Claude 3.5 Haiku and GPT-4o Mini only with feedback.
-   So no included paper tests **ChatGPT and Claude, with vs without JaCoCo uncovered-branch feedback, on JUnit 5 tests for the same Java problems**.
-3. **Model gap.** Claude models generate tests in only a few papers (R002, R006, R017, R027, R032, R099, R135; R052 uses Claude only to rate readability), mostly in JavaScript, Python or as one model among many. The closest is R027: Claude 3.5 Sonnet raw generation vs multi-stage self-repair, but its feedback is the error type of failing tests and the paper does not say which coverage information reaches the LLM. None gives Claude uncovered-branch feedback and compares it with a single-shot prompt.
-4. **Metric gap.** Several papers report only line/statement or "overall" coverage (e.g., R023, R039, R046, R071, R131, R140), so branch coverage — the RQ's outcome — is often missing.
+| Element | RQ | R049 CogPath | R135 Panta (closest) |
+|---|---|---|---|
+| P | 100 Java problems from IBM CodeNet, JUnit 5 | Partial: Defects4J, JUnit 4.13.2 (p.5–6) | Partial: Defects4J, JUnit 4.13.2 (p.6) |
+| I | JaCoCo uncovered-branch feedback to ChatGPT and Claude | Partial: missed branches from JaCoCo, mixed with slicing and constraint hints; Qwen3-Coder-30B (p.3, p.6) | Partial: uncovered lines/branches only (Panta_cov), but the comparison is run with Llama 3.3 70B only (p.8) |
+| C | Single-shot prompt without feedback | Same: Vanilla Prompt (p.6) | Same: single pass without feedback (p.8) |
+| O | Branch coverage | Same (Table II, p.7) | Same (Table 3, p.8) |
 
-This gap is what the team's RQ (SP27-W5-05) addresses. The numbers above are the papers' own results on their own datasets.
+- **Closest paper: R135 Panta.** Its baseline is a single pass without feedback (24.87% branch coverage), and Panta_cov adds only the locations of uncovered lines and branches (50.08%) (Table 3, p.8). It differs from the RQ in I (Llama 3.3 70B only) and P (Defects4J, JUnit 4). Two elements differ (I: GAP-T, P: GAP-D), both with evidence, so the RQ is labelled **new**; C and O are the same as R135. The RQ is kept.
 
 ## Notes for the RQ (not part of the table)
 
