@@ -1,31 +1,20 @@
-| Hạng mục | Thông tin |
-|---|---|
-| Nhóm | SP27-W5-05 |
-| Tác giả SLR | Trần Đỗ Thái Duy |
-| Reviewer được phân công | Nguyễn Minh Phúc |
-| Nguồn nghiên cứu | Semantic Scholar và snowballing |
-| Ngày lập bản rà soát | 2026-12-16 |
-| Trạng thái | **Major revision required — Pending reviewer/PL confirmation** |
+Crosscheck — Chấm chéo hồ sơ RBL 1 & RBL 2 của Trần Đỗ Thái Duy
+SP27-W5-05 · Semantic Scholar + snowballing · Reviewer được phân công: Nguyễn Minh Phúc · 2026-12-16.
 
+Bản rà soát hỗ trợ reviewer, đối chiếu 100 hồ sơ theo danh mục README và kiểm chứng chọn lọc 15/89 PDF. Đường dẫn tương đối từ DuyTran/SLR/. Chưa xác nhận phiên bản IC/EC đã khóa; chưa có xác nhận cá nhân của reviewer hoặc PL. Không thay đổi quyết định screening gốc.
 
-Phạm vi và phương pháp
-Bản rà soát hỗ trợ reviewer đối chiếu tính nhất quán của hồ sơ screening, PRISMA, evidence table và mức độ phù hợp với RQ. Phạm vi gồm 100 hồ sơ theo danh mục README và kiểm chứng chọn lọc 15 PDF được cung cấp. Các đường dẫn tương đối tính từ DuyTran/SLR/.
+1. Tổng hợp trạng thái hoàn thành RBL 1 & RBL 2
 
-Việc đối chiếu sử dụng DOI, tiêu đề, ID hồ sơ và vị trí bằng chứng trong tài liệu. IC/EC được cung cấp là bản đề xuất, chưa xác nhận phiên bản đã khóa. Báo cáo không thay đổi quyết định screening gốc và chưa đại diện cho xác nhận cá nhân của reviewer hoặc PL.
+| Hạng mục | Yêu cầu hoàn thành | Hiện trạng hồ sơ Trần Đỗ Thái Duy | Đánh giá |
+|---|---|---|---|
+| **RBL 1 — Search log thật** | Nhật ký thực thi, truy vấn, ngày giờ, bộ lọc, số lượng và provenance | Có truy vấn và ngày tìm kiếm; CSV nguồn có 100 record. Thiếu giao diện, bộ lọc, cách xử lý metadata thiếu và nhật ký retrieval cho 11 EC-A. | **Đạt một phần** |
+| **RBL 1 — PRISMA** | Số liệu khớp hồ sơ screening | 51 INCLUDE từ search và 13 từ snowballing; CSV 01 chỉ có 63 record, CSV 02 có 99, danh mục README có 100 hồ sơ V2. Search log và PRISMA khác số lượng snowballing. | **Cần chỉnh sửa** |
+| **RBL 1 — Evidence & tiêu chí đã duyệt** | Evidence đầy đủ, IC/EC thống nhất | 64 INCLUDE; 13 bài snowballing mới có screening notes, chưa chấm Reliability. P4 được báo cáo 25/64; phiên bản IC/EC đã khóa chưa xác nhận. | **Đạt một phần / Provisional** |
+| **RBL 2 — Kiểm chứng RQ & Gap** | RQ evidence map và validation được nhóm duyệt | Có phân tích TestART, Panta và counterevidence; 15 khác biệt near_rq được tác giả ghi nhận. Cần xác minh comparator và phân biệt hiệu quả feedback với toàn workflow. | **Cần hoàn thiện / Chờ nhóm duyệt** |   
+2. Bảng đối chiếu độc lập (Independent Review — 100 hồ sơ theo README)
+ID theo papers/README.md; Evidence ID ghi riêng. Mapping theo thứ tự INCLUDE còn tạm thời, cần xác nhận bằng DOI hoặc tiêu đề. Phạm vi gồm 64 INCLUDE và 36 EXCLUDE theo danh mục, không phải tập V2 đã hòa giải với CSV 02.
 
-| Hạng mục | Kết quả rà soát |
-|---|---|
-| Hồ sơ theo README | 100 |
-| PDF được kiểm chứng chọn lọc | 15 |
-| Hồ sơ chưa kiểm chứng PDF | 74 |
-| Hồ sơ EC-A thiếu nhật ký truy cập | 11 |
-| Bài INCLUDE trong CSV 03 | 64 |
-| Kết luận | Cần chỉnh sửa và xác minh bổ sung trước khi phê duyệt |
-
-Quy ước verdict: “Khớp chọn lọc” chỉ xác nhận nội dung đã đối chiếu; “Cần sửa” chỉ ra vấn đề cụ thể; “Chưa xác minh” không đồng nghĩa với sai; các quyết định có điều kiện cần được tác giả và PL xác nhận.
-
-3. Bảng đối chiếu độc lập (Independent Review)
-ID sử dụng theo papers/README.md; Evidence ID được ghi riêng để tránh nhầm hệ thống định danh. Mapping hiện tại vẫn cần xác nhận bằng DOI hoặc tiêu đề
+Quy ước verdict: Khớp chọn lọc chỉ xác nhận nội dung đã đối chiếu; cần sửa chỉ ra vấn đề cụ thể; chưa xác minh không đồng nghĩa với sai. Có 15 PDF được kiểm tra chọn lọc, 74 PDF chưa được kiểm chứng và 11 hồ sơ EC-A không có PDF.
 
 | Record ID | Claim | Evidence locator | Reviewer | Verdict | Correction | Date |
 |---|---|---|---|---|---|---|
@@ -130,21 +119,30 @@ ID sử dụng theo papers/README.md; Evidence ID được ghi riêng để trá
 | R142 | V2 (README): **INCLUDE**; R142_Liao_2025_NavigatingLabyrinth.pdf; Evidence ID S13; Near RQ: P O; Reliability: Not rated | papers/README.md; evidence-table.md S13; DOI 10.1109/ASE63991.2025.00063; 03_final_included.csv record 64 (header excluded); [PDF](papers/R142_Liao_2025_NavigatingLabyrinth.pdf) | Nguyễn Minh Phúc (dự kiến) | **Chưa xác minh PDF** | Đã đối chiếu danh mục. Cần xác minh full-text, IC/EC, số liệu, Near RQ và Reliability. | 2026-12-16 |
 | R144 | V2 (README): **EXCLUDE**; EC-O; R144_Liu_2025_EvaluatingRegression.pdf | papers/README.md; [PDF](papers/R144_Liu_2025_EvaluatingRegression.pdf) | Nguyễn Minh Phúc (dự kiến) | **Chưa xác minh PDF** | Đã đối chiếu danh mục. Cần xác minh full-text, IC/EC, số liệu, Near RQ và Reliability. | 2026-12-16 |
 
-4. Đối chiếu nội bộ (Self-check)
-4.1. Tính toàn vẹn dữ liệu CSV
-CSV đọc bằng parser: nguồn 100; 01 có 63 (21 search, 8 backward, 34 forward); 02 có 99 (69/8/22); 03 có 64 (51/5/8). 01 thiếu so với PRISMA 144 và search-log 146; yêu cầu export lại. 03 có 64/64 khóa DOI hoặc title khớp 02.
-4.2. Trạng thái screening
-02 có 85 INCLUDE, 14 UNSURE V1; 03 có 62 INCLUDE, 2 UNSURE V1 và 64 INCLUDE V2. UNSURE V1 lịch sử không tự động là lỗi V2.
-4.3. Tính nhất quán PRISMA
-PRISMA main: 100 − 31 = 69 sought; 3 EC-A; 66 assessed; 15 excluded after assessment; 51 included. Sửa nhãn full-text read 69. Snowball: log 46/15/31/18/13, PRISMA 44/14/30/17/13; cần đối chiếu workbook gốc. README ghi 38 qua V1 main, mâu thuẫn 69.
-4.4. Khả năng truy xuất hồ sơ
-README liệt kê 100 hồ sơ V2 (gồm cả EC-A), khác 99 trong CSV 02; không coi danh mục là tập V2 đã hòa giải. Bảng trên dùng ID README; mapping evidence theo thứ tự INCLUDE chỉ là tạm thời, phải kiểm chứng DOI/title trước khi commit.
-4.5. Chất lượng evidence và Near RQ
-13 snowball evidence từ notes, chưa chấm Reliability; P4 báo cáo 25/64, thiếu 7 để đạt 32/64; CANDOR §6.2 cung cấp một trường hợp bổ sung. 15 near_rq khác nhau theo tác giả; cần đồng bộ sau xác minh.
-4.6. Khả năng tái lập tìm kiếm
-Search-log thiếu giao diện, filters, cách xử lý DOI/abstract thiếu và phương pháp retrieval EC-A. Không xác nhận 11 EC-A là hợp lệ khi chưa có log.
-4.7. Diễn giải RQ và research gap
-RQ: Panta xác nhận single-pass comparator; TestART cần xác minh budget C. Panta_cov không vượt Panta_basic có ý nghĩa thống kê; không suy hiệu quả nhân quả riêng feedback từ full pipeline. Chỉ kết luận contextual replication/extension có điều kiện, không khẳng định novelty toàn nhóm.
-4.8. Giới hạn kiểm chứng
-Giới hạn: chưa kiểm tra mọi ô, chưa tái chấm Reliability từng câu, chưa xác minh publication bên ngoài, chưa có workbook screening đầy đủ, protocol đã khóa hoặc team-synthesis. Các locator PDF là trang bản đọc; cần kiểm tra trực quan bảng trước khi ký.
+3. Đối chiếu nội bộ đã thực hiện (Self-check)
+3.1. Tính nhất quán dữ liệu và PRISMA
+- CSV nguồn: 100 record. CSV 01: 63 (21 search, 8 backward, 34 forward); CSV 02: 99 (69/8/22); CSV 03: 64 (51/5/8). CSV 01 thiếu so với PRISMA (144) và search log (146); cần export lại. CSV 03 có 64/64 khóa DOI hoặc title khớp CSV 02.
+- CSV 02 có 85 INCLUDE và 14 UNSURE V1; CSV 03 có 62 INCLUDE và 2 UNSURE V1, toàn bộ 64 INCLUDE V2. UNSURE lịch sử không tự động là lỗi V2.
+- Phễu chính: 100 − 31 = 69 sought; 3 EC-A; 66 assessed; 15 excluded after assessment; 51 included. Sửa nhãn full-text read 69.
+- Snowballing: search log 46/15/31/18/13; PRISMA 44/14/30/17/13. Cần đối chiếu workbook gốc. README ghi 38 qua V1 main, mâu thuẫn 69.
+- README liệt kê 100 hồ sơ V2, khác 99 trong CSV 02. Mapping Evidence ID và ID README cần kiểm chứng DOI/title trước khi xác nhận.
+3.2. Kiểm tra điều kiện hoàn thành RBL 1
+- Search log thiếu giao diện, filters, cách xử lý DOI/abstract thiếu và phương pháp retrieval EC-A. Chưa xác nhận 11 EC-A hợp lệ khi thiếu log.
+- Evidence: 13 bài snowballing mới có notes, chưa chấm Reliability; P4 báo cáo 25/64, thiếu 7 để đạt 32/64; CANDOR §6.2 cung cấp một trường hợp bổ sung. Cần xác nhận IC/EC đã khóa và kiểm tra các quyết định biên theo bảng Independent Review.
+3.3. Kiểm tra điều kiện hoàn thành RBL 2
+- Tác giả ghi nhận 15 khác biệt near_rq; cần đồng bộ sau xác minh.
+- Panta: có comparator single-pass theo bản rà soát trước; TestART cần xác minh số request của baseline C. Panta_cov không vượt Panta_basic có ý nghĩa thống kê; không suy hiệu quả nhân quả riêng feedback từ full pipeline.
+- Chỉ kết luận contextual replication/extension có điều kiện, không khẳng định novelty toàn nhóm khi chưa có team-synthesis và xác nhận PL.
+3.4. Giới hạn kiểm chứng
+Chưa kiểm tra mọi ô, chưa tái chấm Reliability từng câu, chưa xác minh publication bên ngoài, chưa có workbook screening đầy đủ, protocol đã khóa hoặc team-synthesis. Locator PDF là trang bản đọc; cần kiểm tra trực quan bảng trước khi ký. Các nhận xét từng record kế thừa bản rà soát trước, không phải một đợt tái kiểm chứng mới.
+4. Danh sách việc cần sửa / bổ sung (Action Items)
 
+| Hạng mục | Vấn đề phát hiện | Hành động khắc phục | Mức độ ưu tiên |
+|---|---|---|---|
+| `01_all_records.csv`, `02_after_screening_v1.csv`, `papers/README.md` | Chênh lệch số lượng và ID | Export lại từ workbook gốc; đối chiếu DOI/title, xác nhận mapping và trạng thái từng vòng | **Cao (RBL 1)** |
+| `prisma-flow.md`, `search-log.md` | Chênh lệch snowballing; nhầm sought/read | Hòa giải số lượng từng giai đoạn, tách EC-A khỏi full-text assessed, cập nhật README | **Cao (RBL 1)** |
+| `search-log.md` | Thiếu thông tin tái lập và retrieval | Bổ sung giao diện, bộ lọc, xử lý metadata thiếu, các cách truy cập đã thử cho 11 EC-A | **Cao (RBL 1)** |
+| IC/EC và screening | Chưa xác nhận phiên bản khóa, một số quyết định biên chưa xác minh | Xác nhận với PL; rà IC-T, IC-I, IC-P, EC-S theo bảng review; không hồi tố tùy ý | **Cao (RBL 1)** |
+| `evidence-table.md`, `papers/` | 13 bài snowballing chưa trích xuất đầy đủ; P4 thiếu dữ liệu | Đọc PDF, bổ sung locator, limitations và Reliability; kiểm tra các ô chưa xác minh | **Cao (RBL 1)** |
+| `rq-check.md`, `evidence-table.md` | 15 khác biệt near_rq | Đối chiếu từng yếu tố PICO, đặc biệt baseline C và loại feedback | **Cao (RBL 2)** |
+| `rq-validation.md` | Diễn giải replication và hiệu quả feedback cần làm rõ | Phân biệt workflow với feedback riêng; bổ sung counterevidence và xin nhóm/PL duyệt | **Cao (RBL 2)** |  
