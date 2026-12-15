@@ -366,3 +366,25 @@ Sheet `5_Nhat_ky_B7_B8` of the OpenAlex workbook (`OpenAlex_03_final_included_va
 - The 44 included IDs match [papers/manifest.csv](papers/manifest.csv). The [independent crosscheck](crosscheck.md) for R038, R064 and SB056 remains open.
 - AI-assisted checks used ChatGPT for CSV reconciliation, DOI and title matching, and targeted source searches by title or DOI. The checks asked whether the cited versions and numerical results could be located. Sections 6 and 8 record the retrieval outcomes and source links. No screening decision changed, and no new database or snowball run was added.
 - The 86 pending decisions comprise 37 IC-T?, 35 IC-E?, 7 IC-P?, 6 IC-I? and 1 IC-L?. Changes to these decisions require a corresponding update to the screening files and PRISMA counts.
+
+### 2026-12-15 – Targeted source checks for the individual research gap
+
+ChatGPT assisted with targeted web searches, comparison of original tables and methods, arithmetic and drafting. The question was whether a study already compares one prompt with JaCoCo-guided JUnit generation on fixed CodeNet solutions for both target models, and whether its design can distinguish feedback from additional generation. This was a supplementary check for RBL-2 after the planned search window. The original database export, selection decisions, snowballing and PRISMA counts remain unchanged.
+
+Selected queries, in addition to title and DOI lookups for the cited studies, were
+
+- `"CodeNet" "JUnit" "JaCoCo" LLM Java branch coverage test generation feedback single-shot Claude GPT iterative experimental studies prompt 2026 results`
+- `Java automated test generation iterative prompting unit tests feedback branch coverage "uncovered" no feedback same budget JUnit one-shot Llama ChatGPT Claude comparison ablation 2026 feedback generation`
+- `"TestForge: Benchmarking LLM-Based Test Case Generation" 10.1109/SANER67736.2026.00014 Marco Vieira IEEE test code dataset`
+- `"YATE: The Role of Test Repair" DOI "2026" 2507.18316 site:conf.researchr.org OR site:dblp.org OR site:arxiv.org OR site:dl.acm.org`
+- `Inozemtseva Holmes Coverage Is Not Strongly Correlated with Test Suite Effectiveness Java control size paper 2014 pdf`
+
+| Source examined | Disposition and reason |
+|---|---|
+| Existing INCLUDE studies | The [source excerpts](rq-check.md#22-evidence-for-the-gap-statements) support the task and model limitations. The [comparison notes](rq-check.md#14-priority-counterevidence-nine-include-with-3-broad-flags) distinguish single prompts, repair and iterative coverage. R038's inconsistent baseline label and R064's unverified Table 5 attribution remain visible. |
+| [Gu et al., Panta, Table 3](https://arxiv.org/pdf/2503.13580v2#page=8) and [CogPath](https://doi.org/10.1109/SCAM71261.2026.00009) | Panta is external comparison evidence from [Phạm Duy Hải’s review](../../PhamDuyHai/SLR/evidence-table.md), R135. It reports both basic iteration and a coverage variant. CogPath is R049 there and R065 here. R065 remains UNSURE (IC-E?) for team reconciliation. |
+| [SANER TestForge benchmark](https://conf.researchr.org/details/saner-2026/saner-2026-papers/38/TestForge-A-Benchmarking-Framework-for-LLM-Based-Test-Case-Generation) and [CodeNet](https://arxiv.org/pdf/2105.12655v2#page=6) | Background on previous JUnit generation and sampling. The exact 100 problem and submission IDs remain to be checked. [R134](https://arxiv.org/abs/2503.14713) is a distinct TestForge agent paper and stays UNSURE (IC-T?). |
+| [YATE, Table 6](https://arxiv.org/pdf/2507.18316v1#page=8) | Candidate counterexample for coverage augmentation. R007 retains its recorded EXCLUDE decision (IC-T). |
+| [Inozemtseva and Holmes, ICSE 2014](https://www.cs.ubc.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf#page=1), [JaCoCo counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html) and [report schema](https://github.com/jacoco/jacoco/blob/master/org.jacoco.report/src/org/jacoco/report/xml/report.dtd#L59-L78) | Methodological background only. The article predates the search window. The documentation defines the metric and the information available by source line. |
+
+The [revised synthesis](rq-validation.md#5-gaps-and-the-rq-that-fills-them) gives differences in percentage points calculated from the published percentages. The [analysis plan](rq-check.md#24-estimates-and-interpretation) is proposed work. Independent human verification and the pilot remain pending. No new inclusion, reviewer approval or experimental result is recorded.

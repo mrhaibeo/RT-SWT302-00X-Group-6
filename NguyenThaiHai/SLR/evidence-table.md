@@ -121,29 +121,34 @@ Current provisional distribution: 38 High, 6 Medium, 0 Low. The companion eviden
 
 ## Research gap (from this table)
 
-See [individual RQ check](rq-check.md) for the full comparison, repeated limitations and feasibility. The 44 existing broad flags give P=24, I=12, C=12, O=28; these are topic-level tags, not exact matches.
+**Synthesis updated 15 December 2026.** The [full argument](rq-validation.md#5-gaps-and-the-rq-that-fills-them) draws on the 44 included studies. The [evidence notes](rq-check.md#22-evidence-for-the-gap-statements) distinguish author-reported limitations from our interpretation. The original extraction and screening decisions remain unchanged.
 
-- **GAP-D (P):** R038 §V.D, R001 §5.4, R028 §V, R056, SB022 §6 and SB056 §6.2 identify dataset/domain limits. This supports evaluating the fixed CodeNet subset as contextual replication/extension; it is not evidence that nobody has used CodeNet.
-- **GAP-T (I):** R001 §5.4, R010 §III.C, R064 §5, SB055 and SB056 §6.2 identify model dependence. R096 and R103 already investigate multiple model configurations, so model comparison alone is not novelty. Need verify the exact JaCoCo-only × two-model comparison.
-- **GAP-C:** R038 combines JaCoCo, PIT and repair; R064's LLM-only ablation removes multiple components; SB015 directly compares blind and coverage-guided iteration. This motivates isolation of feedback from extra calls but is a candidate gap, not proof of recurring author-stated limitation.
-- **GAP-M:** Coverage is a structural metric, not proof of correct assertions/fault detection. R004, R014, R078, R109 and SB056 identify related limitations. Keep branch coverage as the registered primary outcome.
+Under the existing broad tags, 24 records have P, 12 have I, 12 have C and 28 have O. Sixteen have both P and O. Three of those also have I (R038, R103 and SB056). R038 alone has all four. These tags identify candidates for comparison. Exact alignment requires examining the prompts, execution feedback and opportunity to make additional requests.
 
-| Element | Exact registered RQ | R038 (closest broad match) | R064 | SB056 |
+| Gap | Evidence | Consequence for the RQ |
+|---|---|---|
+| GAP-D · Task and dataset | R001, R028, R038, R056, SB022 and SB056 report limits on sample scope or transfer. The SANER TestForge benchmark already uses CodeNet. | Estimate the workflow difference on the same 100 accepted Java implementations. Limit generalisation to comparable tasks. |
+| GAP-T · Model dependence | R001, R010, R064, SB055 and SB056 discuss dependence on model choice. R096 compares GPT and Claude configurations. | Measure the gain over each model’s own baseline, then compare those gains on paired problems. |
+| GAP-C · Comparator | R038 combines branch feedback with mutation and repair. R064 removes several components at once. SB015 includes an iterative control. | Comparing guided generation with one call answers a workflow question. An additional matched control would address the value of the feedback itself. |
+| GAP-M · Outcome | R004, R014, R078, R109 and SB056 describe limits of execution checks, coverage or mutation measures. | Keep JaCoCo branch coverage as the primary outcome. Report test validity and avoid inferring the number of faults detected. |
+
+| Element | Registered design | R038 · LLM-Test | R064 · CoverUp | SB056 · CANDOR |
 |---|---|---|---|---|
-| P | 100 IBM CodeNet Java problems, JUnit 5 | Partial: 4 Java projects; exact JUnit version not established | Different: Python | Partial: HumanEvalJava and LeetCodeJava, JUnit 5 |
-| I | ChatGPT and Claude; JaCoCo uncovered-branch feedback | Partial: GPT-4, JaCoCo plus PIT mutants and repair | Partial: GPT-4o, SlipCover, Python | Partial: multi-agent, JaCoCo uncovered lines (§3.2); not the specified intervention |
-| C | Single-shot no feedback | Match in design: zero-shot GPT-4 | Related LLM-only no continued chats, removes several components | Not established: LLM-Empirical has test-fixing component (§4.2) |
-| O | Branch coverage | Match: Table 2 | Match: Fig.16 | Match: Table 1 |
+| P | 100 CodeNet problems, fixed Java submissions, JUnit 5 | Four Java projects, JUnit version unspecified | Python | HumanEvalJava and LeetCodeJava, JUnit 5 |
+| I | ChatGPT and Claude with JaCoCo branch counts by line | GPT-4, JaCoCo, PIT survivors and repair | GPT-4 family and SlipCover | Multi-agent planning with uncovered lines (§3.2) |
+| C | One request without feedback | Zero-shot GPT-4, call budget unclear (§IV.B) | LLM-only ablation without continued chats | LLM-Empirical includes test fixing (§4.2) |
+| O | Branch coverage | Table 2 | Table 1 and Fig. 16 | Table 1 |
 
-R038 reports 81.5% vs 74.4% branch coverage (Table 2, printed p.56), a broad PICO counterexample. The paper does not establish the isolated effect of JaCoCo-only feedback. Under current broad tagging R038 is P I C O; exact RQ differs in P/I. Do not claim an entirely new RQ or change the team's official classification on this basis. Consult PL/GV and merged evidence table; keep RQ conditional as controlled contextual replication/extension. Pham Duy Hai's Panta/CogPath evidence belongs to his own source list and is not inserted as extra OpenAlex rows; it must be compared during team synthesis.
+R038 reports 81.5% versus 74.4% branch coverage in [Table 2, printed p. 56](https://www.eduresearchjournal.com/index.php/ijitrs/article/download/642/616/3468#page=5). Its 7.1 percentage point difference includes several changes to generation. The provisional broad classification remains replication. A paired comparison across fixed implementations and model versions is the proposed extension, subject to group review.
 
 ## Notes for the RQ (not part of the table)
 
-- R064 full ablation and R062 training-data synthesis cannot be read as the same controlled intervention. SB015 blind iteration narrowly exceeds guided iteration in the pilot, so a negative/null result is informative.
-- R103 shows a simple method-level approach can outperform coverage-guided tooling; Plain-M is not a verified single-shot baseline.
-- R004, R010, R023 and SB002 have possible C-tag changes; R062's I/C needs qualification. Review together with the assigned reviewer and update both `03_final_included.csv` and this table only after agreement. Current near_rq remains unchanged.
-- R007/YATE is an excluded preprint candidate, not one of the 44 INCLUDE rows. Retain for counterevidence checking under RBL-2.
-- All figures are authors' experimental results, not experimental results on the team's 100 problems. No group-level sign-off or novelty lock is claimed.
+- **R064.** In [arXiv v4, §4.6](https://arxiv.org/pdf/2403.16218v4#page=19), Fig. 17 shows individual ablations. The workbook's attribution of −1.6 points to Table 5 could not be verified in this version. It is excluded from the synthesis. R062 concerns training-data synthesis and requires a separate interpretation.
+- **SB015.** In [Table 1](https://arxiv.org/pdf/2604.01799v2#page=5) the guided-minus-blind differences are −0.03, +0.02 and +2.58 points for Qwen, CodeLlama and Llama respectively. The Qwen result alone would obscure variation across models.
+- **R103.** [Fig. 1 and the accompanying text](https://arxiv.org/pdf/2601.09695v2#page=4) allow up to five repair rounds for the plain method. Treat that comparison separately from single-shot prompting.
+- **Screening.** R004, R010, R023 and SB002 have possible C-tag changes. R062's I/C needs qualification. Keep the existing tags pending review and synchronise any agreed changes with [Round 2](03_final_included.csv).
+- **Counterevidence.** R007 (YATE) remains excluded. The [IEEE review](../../PhamDuyHai/SLR/evidence-table.md) lists Panta as R135 and CogPath as R049. CogPath is R065 (UNSURE) in this review. Reconcile studies by DOI and version before merging. No additional records enter the 44.
+- All observed results come from previous studies. The [paired analysis](rq-check.md#24-estimates-and-interpretation) is a proposal for the registered experiment.
 
 ## Verification and discrepancy log (2026-12-14)
 
