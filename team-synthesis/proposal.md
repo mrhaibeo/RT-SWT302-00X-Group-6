@@ -6,8 +6,8 @@
 | English title | Evaluating JaCoCo Uncovered-Branch Feedback for LLM-Based JUnit 5 Test Generation on IBM CodeNet |
 | Group | Group 6 — SWT302 — SP27-W5-05 |
 | Thành viên | Nguyễn Thái Hải; Trần Đỗ Thái Duy; Nguyễn Minh Phúc; Phạm Duy Hải; Trần Bình Tâm |
-| Giảng viên hướng dẫn | Chờ nhóm xác nhận họ tên chính thức |
-| Version/date | v0.1 working draft — 15/12/2026 ICT |
+| Giảng viên hướng dẫn | Lê Thị Quỳnh Chi |
+| Version/date | v0.2 working draft — 15/12/2026 ICT |
 | Xung đột lợi ích | Chưa có khai báo của từng thành viên; xác nhận trước khi nộp |
 | Trạng thái | Bản làm việc AI-assisted: tổ chức lại dữ kiện và kế hoạch đã ghi trong GitHub; chưa được nhóm hoặc GV duyệt. Không ký cam kết AI thay thành viên. Template yêu cầu tác giả tự chịu trách nhiệm nội dung và không dùng AI tạo nội dung nghiên cứu; nhóm phải tự viết/xác minh các mục và thống nhất cách sử dụng bản này với GV. |
 
@@ -22,7 +22,7 @@
 
 ## §2. Problem statement — căn cứ để nhóm tự viết
 
-Nguồn trực tiếp: [RQ validation §3–5](rq-validation.md), [merged evidence](evidence-table-merged.md), [PRISMA team](prisma-team.md). Bảng tổng có 123 working IDs từ 194 extraction rows, 238 INCLUDE occurrences, chưa phải tập nghiên cứu cuối cùng.
+Nguồn trực tiếp: [RQ validation §3–5](rq-validation.md), [merged evidence](evidence-table-merged.md), [PRISMA team](prisma-team.md). Bảng tổng có 143 working IDs từ 238 INCLUDE evidence rows sau khi loại 95 dòng trùng, chưa phải tập nghiên cứu cuối cùng.
 
 | Căn cứ | Số liệu và giới hạn đã ghi trong RQ validation |
 |---|---|
@@ -30,9 +30,9 @@ Nguồn trực tiếp: [RQ validation §3–5](rq-validation.md), [merged eviden
 | Panta [2] | 130 lớp Defects4J, Llama 3.3 70B; Table 3: single pass 24.87%, coverage-guided 50.08%, blind/basic iteration 50.64%. Feedback không chắc tốt hơn lặp không feedback. |
 | CogPath [3] | 130 lớp Defects4J, Qwen3-Coder-30B-A3B; Table II: 14.90% → 44.41%; có cả slicing/constraint hints. |
 | LegaTest [4] | Table 4: DeepSeek 49.38% → 67.75%; GPT-5-mini 62.74% → 72.90% với tối ưu GA. Chỉ GPT-5-mini có raw zero-shot baseline theo Table 7; không suy ra tác động riêng của JaCoCo. |
-| HITS [5], PALM [6], Claude prompt cost study [7] | Các nguồn độc lập ghi giới hạn chuyển kết quả giữa model (HITS p.10, PALM p.10, Claude study p.8). RQ validation §5.1 ghi tối thiểu 23/123 ID có giới hạn liên quan model, chưa phải tỷ lệ toàn bộ literature. |
+| HITS [5], PALM [6], Claude prompt cost study [7] | Các nguồn độc lập ghi giới hạn chuyển kết quả giữa model (HITS p.10, PALM p.10, Claude study p.8). RQ validation §5.1 ghi tối thiểu 23 nghiên cứu có giới hạn liên quan model trong snapshot 123 ID trước khi gộp Phúc; chưa đánh giá lại toàn bộ 143 ID. |
 
-**Gap G1 (GAP-T, intervention):** trong phạm vi nguồn nhóm đã kiểm, chưa xác minh được nghiên cứu đo mức thay đổi branch coverage riêng cho cả ChatGPT và Claude từ single-shot sang workflow sử dụng JaCoCo missed-branch counts trên cùng IBM CodeNet Java/JUnit 5. Đây là replication theo 4/4 PICO rộng, với contextual/two-model extension; không tuyên bố phương pháp mới hay first-ever.
+**Gap G1 (GAP-T, intervention):** trong phạm vi nguồn nhóm đã kiểm, chưa xác minh được nghiên cứu đo mức thay đổi branch coverage riêng cho cả ChatGPT và Claude từ single-shot sang workflow sử dụng JaCoCo missed-branch counts trên cùng IBM CodeNet Java/JUnit 5. **Nhãn tính mới: EXTENSION (mở rộng thực nghiệm có kiểm soát trên hai mô hình và bối cảnh CodeNet).** Theo quy tắc 4/4 PICO rộng, đây đồng thời là contextual replication; cần cô Lê Thị Quỳnh Chi xác nhận nhãn cuối. Không tuyên bố phương pháp mới hay first-ever.
 
 **Lợi ích cần nhóm thống nhất:** người phát triển/tester cần biết có đáng thêm lượt gọi LLM và chạy coverage hay không. Nếu gain có ý nghĩa thực tiễn, ưu tiên workflow guided cho model được chứng minh; nếu nhỏ/âm hoặc không rõ, không khuyến cáo thêm lượt gọi chỉ dựa vào coverage. Branch coverage không chứng minh test bắt lỗi.
 
@@ -48,7 +48,7 @@ Nguồn trực tiếp: [RQ validation §3–5](rq-validation.md), [merged eviden
 | Static/path-aware prompting | HITS (M015, cả 5); CogPath (M082, Phạm Duy Hải) | Chia đường đi/cắt lát, có thể cải thiện coverage; không đồng nhất với feedback-only. |
 | Iterative coverage-guided unit test generation | TestART (M019, Duy/Phúc/Tâm), CoverUp (M035, PDH/NTH/Tâm), TELPA (M115, Phúc) | Khác tool, ngôn ngữ và thành phần repair; CoverUp trên Python, TELPA có Java và Python. |
 | Feedback and model comparison | Panta (M094, PDH/Duy); LegaTest (M117, Phúc); LLM-Test (M093, NTH) | Các baseline chưa đồng nhất, cần đo hai model với chính baseline của chúng. |
-| Benchmark and automated evaluation | CodeNet [8]; TestForge (Phúc B08, chưa adjudicate); CANDOR (M043, NTH/Duy) | Chọn lời giải cố định, tự động JaCoCo; không ngoại suy kết quả project-based. |
+| Benchmark and automated evaluation | CodeNet [8]; TestForge (M124, Phúc P05; chưa adjudicate); CANDOR (M043, NTH/Duy) | Chọn lời giải cố định, tự động JaCoCo; không ngoại suy kết quả project-based. |
 
 ### 3.1 Bảng khác biệt với công trình gần nhất
 
@@ -175,9 +175,9 @@ Phân công dưới đây là đề xuất dựa trên [work-allocation](work-al
 ## Approval gate / checklist (RBL-3)
 
 - [x] Named evidence sources, seven design elements, RQ, closest comparison, threats and timeline outline.
-- [ ] Five members confirm current evidence/PRISMA, resolve conflicting decisions and RQ validation.
+- [ ] Five members confirm 143 working IDs and current evidence/PRISMA, resolve conflicting decisions and RQ validation.
 - [ ] Actual dataset downloaded, verified 5–10 pilot, δ and sensitivity, power rationale, exact model IDs and API smoke logs, prompt full text, tool versions and final budgets.
-- [ ] Names/mentor/COI confirmed, hypotheses and analysis rules reconciled with RQ validation, final Vietnamese and English texts authored/checked by team.
+- [ ] Names/COI confirmed; mentor Lê Thị Quỳnh Chi recorded, hypotheses and analysis rules reconciled with RQ validation, final Vietnamese and English texts authored/checked by team.
 - [ ] English Word matches official template, IEEE references verified, authentic AI disclosure and signatures; slide PPTX/PDF and rehearsal.
 - [ ] Lecturer approval before main experiment; tag approved commit proposal-v1 only after approval. RQ/metric/threshold/dataset/model family/prompt changes require amendment as instructed; reduction N below 80% requires amendment, otherwise deviation + report; minor version consult GV; script formatting fixes log in notes.md. Never backdate.
 
