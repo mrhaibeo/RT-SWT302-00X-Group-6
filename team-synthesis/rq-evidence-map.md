@@ -51,7 +51,7 @@ Step 3 keeps M019, M028, M030, M040, M043, M052, M082, M089, M093, M094, M109 an
 
 None of the five measures the feedback gain for a Claude model, which is gap G1 in `rq-validation.md`. Under the course rule (4/4 = replication, 3/4 = extension), these five are the studies the RQ repeats with differences; `rq-validation.md` labels the RQ an extension of TestART and LLM-Test.
 
-**Counter-evidence candidates: the 25 papers with at least three of P, I, C and O** (`review-protocol.md` §8). The member whose row is used (✓) checks the candidate against the full text. R = database search, S/SB = snowballing. Sources: PDH IEEE Xplore, DT Semantic Scholar, NTH OpenAlex, Phúc ACM DL, Tâm Google Scholar and arXiv.
+**Counter-evidence candidates: the 27 papers with at least three of P, I, C and O** — the table below lists the 25 from the 123-ID snapshot; M125 and M136 (added 15 Dec from Phúc's table) are described at the top of this file (`review-protocol.md` §8). The member whose row is used (✓) checks the candidate against the full text. R = database search, S/SB = snowballing. Sources: PDH IEEE Xplore, DT Semantic Scholar, NTH OpenAlex, Phúc ACM DL, Tâm Google Scholar and arXiv.
 
 | ID | Paper | Gần RQ | Tin cậy | Claude in the study | Found by (✓ = checks) |
 |---|---|---|---|---|---|
@@ -81,6 +81,6 @@ None of the five measures the feedback gain for a Claude model, which is gap G1 
 | M115 | TELPA (2025), ACM TOSEM | I C O | not scored | — | Phúc R024 ✓ |
 | M117 | LLMs + genetic algorithm (2026), ACM TOSEM | P I C O | not scored | — | Phúc R013 ✓ |
 
-Claude appears in 5 of the 25 candidates (M028, M070, M073, M085, M094), and none of them measures the coverage-feedback gain for Claude.
+Claude appears in 5 of the 27 candidates (M028, M070, M073, M085, M094), and none of them measures the coverage-feedback gain for Claude. The two added candidates do not use Claude: M136 BugWhisper (GPT-4.1, CodeLlama, DeepSeek, Qwen; Table 7, p. 21) and M125 kS-LLM (C and Python programs).
 
 **Codes still to settle in the crosscheck.** M028 (DT: P O), M064 (DT: P O), M107 (DT: O) and M109 (NTH: P O) drop below three elements under the other member's code. M099 keeps three elements (PDH and DT: P C O; NTH: P O). M015 HITS reaches three under Phúc's code (P C O) but not under the other four members' (P O). None of the 25 is among the four papers flagged in the IC/EC re-check of `evidence-table-merged.md`.

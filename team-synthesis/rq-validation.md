@@ -312,7 +312,9 @@ Under [protocol §8](review-protocol.md), a four-tag study triggers the replicat
 
 **Proposal §2 — gap statement**
 
-> Within the 123 merged studies, at least 23 flag limits on transferring results across models, including PALM, whose authors write “Our study relies exclusively on a single LLM” ([M056 p. 10](../PhamDuyHai/SLR/papers/R037_Chu_2025_PALM.pdf#page=10)). In the evidence reviewed, we could not verify a study reporting, for both ChatGPT and Claude on the same IBM CodeNet Java problems, how JUnit 5 branch coverage changes from one request to a workflow guided by JaCoCo missed-branch feedback.
+> Within the 123 merged studies of the 15 December snapshot (before the 20 IDs M124–M143 added from Phúc's table), at least 23 flag limits on transferring results across models, including PALM, whose authors write “Our study relies exclusively on a single LLM” ([M056 p. 10](../PhamDuyHai/SLR/papers/R037_Chu_2025_PALM.pdf#page=10)). In the evidence reviewed, we could not verify a study reporting, for both ChatGPT and Claude on the same IBM CodeNet Java problems, how JUnit 5 branch coverage changes from one request to a workflow guided by JaCoCo missed-branch feedback.
+
+*Update, 15 Dec 2026:* the 20 IDs added from Phúc's table (M124–M143) were checked for this gap. Only M135 involves Claude (Claude Code in an audit of test correctness, not a with/without-feedback comparison). The two new core candidates do not use Claude: M136 BugWhisper uses GPT-4.1, CodeLlama, DeepSeek and Qwen (Table 7, p. 21, `NguyenMinhPhuc/SLR/papers/71_BugWhisperer.pdf`), and M125 kS-LLM evaluates C and Python programs. G1 therefore still holds; the limitation counts (x/123) have not been recounted on 143 IDs.
 
 **Registered RQ.** On 100 Java problems from IBM CodeNet, does prompting ChatGPT and Claude with JaCoCo uncovered-branch feedback yield higher branch coverage of JUnit 5 tests than a single-shot prompt without feedback?
 
