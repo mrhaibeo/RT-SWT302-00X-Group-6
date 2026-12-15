@@ -5,7 +5,7 @@ Merged on 15 Dec 2026 from the evidence tables of four members on `main`: one ro
 | Member | Source | File | Rows |
 |---|---|---|---|
 | Phạm Duy Hải (PDH) | IEEE Xplore | `PhamDuyHai/SLR/evidence-table.md` | 56 |
-| Duy Trần (DT) | Semantic Scholar | `DuyTran/SLR/evidence-table.md` | 64 (13 snowballing rows not extracted) |
+| Duy Trần (DT) | Semantic Scholar | `DuyTran/SLR/evidence-table.md` | 64  |
 | Nguyễn Thái Hải (NTH) | OpenAlex | `NguyenThaiHai/SLR/evidence-table.md` | 44 |
 | Nguyễn Minh Phúc (Phúc) | ACM Digital Library | `NguyenMinhPhuc/SLR/evidence-table.md` | 10 (his other ACM INCLUDE papers are not extracted yet) |
 
