@@ -1,62 +1,64 @@
 ## 5. Gaps and the RQ that fills them
 
+Pool: 100 records → 56 passed V1 → 54 included after full text (B84 excluded by IC-E; B24 pending full text, so not counted). Paper IDs are `B` + Excel row number (B14 = row 14, PDF `14_...pdf`). Only 10 of the 54 were read from the PDF (B3, B4, B5, B7, B12, B14, B25, B34, B42, B44); the rest rely on abstracts/NotebookLM.
+
 ### 5.1 Gap table
 
 | Limitation (short) | Papers stating it / evidence in this review | Remaining | Conclusion |
 |---|---|---|---|
-| Dataset & task transfer (from project classes to fixed Java solutions) | R001, R028, R038, R056, SB022, SB056; HITS, CANDOR, TestForge, Seed&Steer, Panta | Paired difference on 100 fixed IBM CodeNet Java solutions with JUnit 5 | **GAP-D** |
-| Model dependence & response to feedback (ChatGPT vs. Claude) | R001, R010, R064, SB055, SB056; R096, TestDecision pilot | Per-model paired gain over single-shot on the same Java solutions | **GAP-T** |
-| Extra attempts vs. coverage feedback information | R038, R064, SB015, R103; Panta secondary analysis (130 Java classes) | Gain over single-shot and what holds under matched iteration / budget | **GAP-C** |
-| Branch coverage limits vs. fault detection & cost | R004, R014, R078, R109, SB056; CoverUp, Inozemtseva & Holmes (2014) | Branch coverage share alongside valid test count, call count, and limits | **GAP-M** |
+| Dataset & task transfer (project classes → fixed competitive-programming Java solutions) | B3 (Defects4J, JUnit 4), B14 (project classes), B25, B44 (Defects4J/SF110/CMD); B8 (IBM CodeNet, but no branch coverage, no feedback) | Paired difference on 100 fixed IBM CodeNet Java solutions with JUnit 5 | **GAP-D** |
+| Model dependence & response to feedback (ChatGPT vs. Claude) | B3 (ChatGPT-3.5), B14 (DeepSeek and GPT), B44 (GPT); Claude appears only in B23, B50, B70 per NotebookLM (unverified) | Per-model paired gain over one-shot on the same Java solutions | **GAP-T** |
+| Feedback bundled with repair / program analysis / search, rarely isolated | B3, B14, B25, B71 bundle feedback with repair, genetic search or program analysis; B30 (Python) and B42 (patch coverage) separate it | Gain from uncovered-branch feedback alone vs. one-shot, in Java | **GAP-C** |
+| Branch coverage often not the measured outcome | B44 (JaCoCo without branch), B62 (line only), B80 (counts/time only); B48, B72 (line coverage, NotebookLM); 11 of 49 records with a NotebookLM branch entry are not "Có" | Branch coverage by JaCoCo as the single numeric outcome | **GAP-M** |
 
-**Papers that compare with and without coverage feedback / iteration in this review:**
+**Papers that compare with and without coverage feedback in this review:**
 
 | Paper | Scope / comparator | Notes |
 |---|---|---|
-| R038 (LLM-Test) | Full guided workflow vs. zero-shot baseline (7.1 pp branch coverage difference) | Bundles JaCoCo branch counts, PIT mutants, and error repair |
-| Panta (external secondary analysis) | Guided vs. single pass (+25.21 pp) and vs. basic iteration (−0.56 pp; advantage disappears/reverses in 38/111 cases) | 130 Java classes; shows comparator sensitivity |
-| TestDecision pilot | Guided vs. single-call and vs. blind iteration across 3 models | Shows small differences vs. blind iteration and syntax trade-offs |
-| R103 | LLM-Plain vs. CoverUp on GPT-4o-mini | Plain allows up to 5 error-repair rounds |
+| B14 | Full method vs. zero-shot GPT-5-mini baseline (Table 7), also EvoSuite, ChatUniTest, UTGen | Feedback bundled with a genetic algorithm; Java, JUnit 5, JaCoCo (PDF read) |
+| B42 (ChaCo) | Feedback loop vs. variant without feedback | Python; patch coverage, not branch (PDF read) |
+| B30 | Direct generation vs. blind iteration vs. coverage-feedback iteration | Python; abstract/snippet only, PDF not read |
+| B25 (TELPA) | Feedback with counterexample samples vs. baselines | Java + Python, branch coverage; feedback bundled with program analysis (PDF read) |
 
 **Papers that try multiple models / systems but do not isolate this exact paired comparison:**
-- R096: compares model families on Java under prompt strategies, without isolating missed-branch count feedback per model.
-- R064, SB015, SB056: involve broader pipelines, multiple components, or different datasets/settings.
+- B44: 4 LLMs × 5 prompt styles, but JUnit 4, no branch coverage and no coverage feedback loop.
+- B3, B71: near_rq P I C O, but on Defects4J or project benchmarks, with feedback combined with repair or path constraints.
 
 ### 5.2 Gap statements
 
 **GAP-D (element P, dataset & task):**
-Of the 44 included studies (and 28 branch-coverage records), 6 documented examples (R001, R028, R038, R056, SB022, SB056) note limits on sample size or task transfer, while benchmarks and baselines (HITS, CANDOR, TestForge, Seed&Steer, Panta) differ in dependencies, inputs, or guidance mechanisms.
+Of the 54 included studies, 3 (B3, B14, B71) match all of P, I, C, O, and all three use project-level benchmarks. The only included study on IBM CodeNet (B8) measures neither branch coverage nor coverage feedback.
 
 **GAP-T (element I/O per model, model dependence):**
-5 documented examples (R001, R010, R064, SB055, SB056) discuss dependence on model selection, R096/R103 compare multiple models, and the TestDecision pilot shows varying gains and validity trade-offs across models.
+Among the 10 PDF-read papers, none compares ChatGPT and Claude with coverage feedback. Claude shows up in 3 records (B23, B50, B70) by NotebookLM only, still to be verified.
 
-**GAP-C (element C, comparison & extra attempts):**
-Guided workflows (such as R038 and Panta) combine feedback with extra attempts or repair, and Panta's 130-class reanalysis shows that gains over single-pass generation do not always hold against basic iteration.
+**GAP-C (element C, comparison):**
+B3, B14, B25 and B71 present feedback inside larger pipelines. The two studies that isolate it (B30, B42) use Python or patch coverage, so the effect of uncovered-branch feedback alone on Java is not separated.
 
-**GAP-M (element O, measurement & cost):**
-5 documented examples (R004, R014, R078, R109, SB056) plus CoverUp and Inozemtseva & Holmes (2014) show branch coverage alone does not capture mutation/fault detection or generation/call effort.
+**GAP-M (element O, measurement):**
+B44, B62 and B80 do not report branch coverage as an outcome. 11 of 49 records with a NotebookLM branch entry also lack it, so branch coverage is not a consistent outcome.
 
 Check against the 5 conditions (gaps):
 
 | Condition | GAP-D | GAP-T | GAP-C | GAP-M |
 |---|---|---|---|---|
-| 1. Denominator and paper names | 6/44, named | 5/44, named | Named + Panta (130 classes) | 5/44, named |
+| 1. Denominator and paper names | 3/54, named | 0/10 PDF-read, 3 NotebookLM names | 4 bundled, 2 isolating, named | 3 PDF/table-read + NotebookLM 11/49 |
 | 2. One gap, one type | GAP-D, element P | GAP-T, model response | GAP-C, element C | GAP-M, element O |
-| 3. Evidence | Cited studies + benchmarks | Cited studies + pilot | Cited studies + Panta reanalysis | Cited studies + CoverUp / ICSE 2014 |
+| 3. Evidence | PDF + table | PDF + NotebookLM | PDF + abstract | PDF + NotebookLM |
 | 4. Claimed only within the literature found | ✓ | ✓ | ✓ | ✓ |
 | 5. No solution and no predicted result | ✓ | ✓ | ✓ | ✓ |
 
 ### 5.3 RQ that fills the gaps
 
-| Gap | RQ | Difference from the closest prior work (R038) |
+| Gap | RQ | Difference from the closest prior work (B14) |
 |---|---|---|
-| GAP-D, GAP-T, GAP-C, GAP-M | On 100 Java problems from IBM CodeNet, does prompting ChatGPT and Claude with JaCoCo uncovered-branch feedback yield higher branch coverage of JUnit 5 tests than a single-shot prompt without feedback? | Evaluates paired S vs. G (up to 2 JaCoCo branch-feedback rounds) per model on 100 fixed IBM CodeNet Java solutions with JUnit 5, reporting paired differences, counts, and effort/validity context |
+| GAP-D, GAP-T, GAP-C, GAP-M | On 100 Java problems from IBM CodeNet, does prompting ChatGPT and Claude with JaCoCo uncovered-branch feedback yield higher branch coverage of JUnit 5 tests than a one-shot prompt without feedback? | B14 combines LLM generation with a genetic algorithm on project classes. This study compares feedback vs. one-shot per model on 100 fixed CodeNet solutions and measures branch coverage only |
 
 O is measured as a number: branch coverage computed by JaCoCo on the reference Java solution.
 
 ### 5.4 Benefit statement
 
-We want to know whether up to two rounds of JaCoCo uncovered-branch feedback help ChatGPT and Claude reach higher JUnit 5 branch coverage than a single-shot prompt on 100 IBM CodeNet Java problems.
-- **Both models improve clearly:** adopt the guided workflow for both models when cost/gain criteria are met.
-- **Only one model improves:** apply the guided workflow selectively to the model that benefits.
-- **No difference / mixed results:** keep the single-shot prompt to save calls, and report per-problem gains/losses and confidence intervals.
+We want to know whether JaCoCo uncovered-branch feedback helps ChatGPT and Claude reach higher JUnit 5 branch coverage than a one-shot prompt on 100 IBM CodeNet Java problems.
+- **Both models improve clearly:** adopt the feedback workflow for both models when the extra calls are acceptable.
+- **Only one model improves:** use the feedback workflow only for that model.
+- **No difference / mixed results:** keep the one-shot prompt to save calls, and report per-problem gains/losses with confidence intervals.
