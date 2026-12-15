@@ -18,13 +18,13 @@ The 164 rows were merged by DOI (by title when a row has no DOI) into **113 pape
 
 ## Final decision for the proposal (bản chốt, 15 Dec 2026): four gaps → one gap
 
-**Chosen gap: G1, GAP-T (element I).** The gain from uncovered-branch feedback over a single prompt has been measured with one model at a time: no study reports it for two models side by side, and none uses a Claude model (within the literature found). The registered RQ is kept unchanged. Status: proposed for the group to confirm at the lecturer's review on Tuesday 15 Dec.
+**Chosen gap: G1, GAP-T (element I).** The gain from uncovered-branch feedback over a single prompt has been measured with one model at a time: no study reports it for two models side by side, and none reports it for a Claude model (within the literature found). Panta (M094) also runs its feedback loop with Claude 3.5 Haiku (RQ3), but compares it with a single pass only for Llama 3.3 70B. The registered RQ is kept unchanged. Status: proposed for the group to confirm at the lecturer's review on Tuesday 15 Dec.
 
 **The four gaps, one per type (the strongest line of each type in 5.1):**
 
 | Type | Gap | Papers (x / 81) | Filled by the registered RQ? | Main risk | Decision |
 |---|---|---|---|---|---|
-| GAP-T (I) | G1: the feedback gain is measured with one model at a time; no Claude | 21 / 81 (L1) | Yes, unchanged | TestART (ChatGPT-3.5) and LLM-Test (GPT-4) already measured the ChatGPT side, so the label is extension, not new | **Chosen** |
+| GAP-T (I) | G1: the feedback gain is measured with one model at a time; never for Claude | 21 / 81 (L1) | Yes, unchanged | TestART (ChatGPT-3.5) and LLM-Test (GPT-4) already measured the ChatGPT side, so the label is extension, not new | **Chosen** |
 | GAP-D (P) | G2: the comparison has not been made on standalone Java programs such as CodeNet | 44 / 81 (L2) | Yes, unchanged | MutGen's plain model already reaches about 93% branch coverage on small Java programs; the TestForge benchmark (SANER 2026) already generates JUnit tests on CodeNet (no feedback arm, to confirm) | Kept as the population of the study, not as the headline gap |
 | GAP-M (O) | G6: coverage does not show that tests detect faults | 19 / 81 (L6) | No: O would change to mutation score | Needs PIT runs on every problem | Threat to validity; mutation score only as a secondary measure if time allows |
 | GAP-C (C) | G8: comparisons are confounded by extra attempts or repair rounds | 8 / 81 (L8) | No: C would change to follow-ups without coverage information | Fewest papers and partly an inference | Optional control arm, only with the lecturer's approval |
@@ -34,7 +34,7 @@ The 164 rows were merged by DOI (by title when a row has no DOI) into **113 pape
 1. It is the only gap that every member reached from his own source (table below).
 2. It is strong: 21 of the 81 papers that state limitations give it, and all 23 papers in the line before merging are rated High or Medium.
 3. The registered RQ fills it as it stands, so the RQ does not have to change before the proposal.
-4. It survives the "already solved" check: the four Java studies that compare feedback with a single generation each use one model (TestART: ChatGPT-3.5; LLM-Test: GPT-4; Panta: Llama 3.3 70B; CogPath: Qwen3-Coder-30B), and none uses Claude.
+4. It survives the "already solved" check: the four Java studies that compare feedback with a single generation each measure the gain for one model (TestART: ChatGPT-3.5; LLM-Test: GPT-4; Panta: Llama 3.3 70B; CogPath: Qwen3-Coder-30B), and none measures it for Claude. Panta also runs Claude 3.5 Haiku with feedback (branch coverage 66.52%, Table 4, p.9), but without a single-pass baseline for that model.
 5. It depends less on open checks than G2, whose claim about the population still depends on TestForge and on the ceiling effect on small programs.
 6. Any outcome answers it: a gain for both models, for one model only, or for neither is a result.
 
@@ -48,7 +48,7 @@ The 164 rows were merged by DOI (by title when a row has no DOI) into **113 pape
 | Nguyễn Minh Phúc (ACM DL) | GAP-1 (P), GAP-2 (O), GAP-3 (C), GAP-4 (ChatGPT vs Claude); extension | His GAP-4: no paper compares ChatGPT and Claude under the same feedback set-up. His R043 (M114) compares four LLMs but without feedback and without branch coverage; the Claude papers he lists (R022, R049, R069) are not yet checked in the PDFs. |
 | Tâm (Google Scholar, arXiv) | GAP-D and GAP-T candidates; provisional extension | His closest papers use one model each (TestART: GPT-3.5; CoverUp: GPT-4o), and he leaves "compare ChatGPT and Claude with JaCoCo uncovered-branch feedback" as the open question. |
 
-**Gap statement for proposal §2 (two sentences).** Of the 81 papers in the merged table that state limitations, 21 say their results are tied to the one or few LLMs they used (for example HITS, p.10: "generalisation to other LLMs"; PALM, p.10: "Our study relies exclusively on a single LLM, GPT-4o mini"). The Java studies that compare test generation with and without coverage feedback each measure the gain for one model (TestART: ChatGPT-3.5; LLM-Test: GPT-4; Panta: Llama 3.3 70B; CogPath: Qwen3-Coder-30B), and none uses a Claude model (within the literature found).
+**Gap statement for proposal §2 (two sentences).** Of the 81 papers in the merged table that state limitations, 21 say their results are tied to the one or few LLMs they used (for example HITS, p.10: "generalisation to other LLMs"; PALM, p.10: "Our study relies exclusively on a single LLM, GPT-4o mini"). The Java studies that compare test generation with and without coverage feedback each measure the gain for one model (TestART: ChatGPT-3.5; LLM-Test: GPT-4; Panta: Llama 3.3 70B; CogPath: Qwen3-Coder-30B), and none measures it for a Claude model (within the literature found; Panta runs Claude 3.5 Haiku with feedback but without a no-feedback baseline).
 
 **RQ.** The registered RQ, unchanged. Report the gain separately for ChatGPT and for Claude, and the difference between the two gains.
 
@@ -57,8 +57,8 @@ The 164 rows were merged by DOI (by title when a row has no DOI) into **113 pape
 **Before the proposal is written**
 
 1. Copy the verbatim quote and page for the other L1 papers (4 of 23 done; locators in 5.1b).
-2. Phúc's M117 (TOSEM 2026) touches P, I, C and O: JaCoCo-missed branches inside a genetic-algorithm loop with DeepSeek and GPT-5-mini, against a raw zero-shot GPT-5-mini. Check whether it reports the feedback gain for more than one model; if it does, narrow G1 to "no study uses Claude".
-3. The counts in 5.1 come from the three-member set (M001–M113). The merged evidence table now also holds Phúc's 10 papers (5 new, M114–M118); their Hạn chế cells are his own remarks, so the counts do not change.
+2. Phúc's M117 (TOSEM 2026) touches P, I, C and O: JaCoCo-missed branches inside a genetic-algorithm loop with DeepSeek and GPT-5-mini, against a raw zero-shot GPT-5-mini. Check whether it reports the feedback gain for more than one model; if it does, narrow G1 to "no study measures the gain for Claude".
+3. The counts in 5.1 come from the three-member set (M001–M113). The merged evidence table now also holds Phúc's 10 papers (5 new, M114–M118) and Tâm's 20 papers (5 new, M119–M123); their Hạn chế cells are the members' own remarks or extraction notes, so the counts do not change. The PICO filter of the merged table (123 → 67 → 42 → 12 → 5 papers) and the 25 counter-evidence candidates are at the end of `rq-evidence-map.md`.
 
 ---
 
@@ -345,7 +345,7 @@ The rules from the guide's "Ghi gap cho hợp lệ và viết RQ cho từng gap"
 
 #### G1 — GAP-T (element I): the effect of coverage feedback has been measured with one model at a time
 
-**Gap statement.** Of the 81 papers in the merged table that state limitations, 21 say their results are tied to the one or few LLMs they used, or depend on the chosen LLM (L1: M012, M015, M023, M031, M035, M043/M099, M049, M056, M069, M073, M079, M080, M082/M094, M084, M089, M092, M098, M100, M109, M111, M112). In the nine papers that compare generation with and without coverage feedback, each Java study uses one model (TestART: ChatGPT-3.5; LLM-Test: GPT-4; Panta: Llama 3.3 70B; CogPath: Qwen3-Coder-30B), the only comparison reported across several models is a Python pilot with three open 7–8B models (TestDecision), and no study uses a Claude model (within the literature found).
+**Gap statement.** Of the 81 papers in the merged table that state limitations, 21 say their results are tied to the one or few LLMs they used, or depend on the chosen LLM (L1: M012, M015, M023, M031, M035, M043/M099, M049, M056, M069, M073, M079, M080, M082/M094, M084, M089, M092, M098, M100, M109, M111, M112). In the nine papers that compare generation with and without coverage feedback, each Java study uses one model (TestART: ChatGPT-3.5; LLM-Test: GPT-4; Panta: Llama 3.3 70B; CogPath: Qwen3-Coder-30B), the only comparison reported across several models is a Python pilot with three open 7–8B models (TestDecision), and no study measures the gain for a Claude model (within the literature found; Panta runs Claude 3.5 Haiku with feedback but compares with a single pass only for Llama).
 
 **Verbatim evidence (from Phạm Duy Hải's file):**
 - HITS, p.10: "The threats to the validity of HITS are the limited dataset and generalisation to other LLMs"
