@@ -1,61 +1,32 @@
-# PRISMA – Google Scholar · TranBinhTam
+# prisma-flow.md – Google Scholar, SP27-W5-05 (Trần Bình Tâm)
 
-**Trạng thái: PROVISIONAL – V62**
+Counts are based on `01_all_records.csv`, `02_after_screening_v1.xlsx` and `03_final_included.xlsx` (2026-12-15; provisional).
 
-## PHỄU CHÍNH (chốt trước, số không đổi)
+```
+PHỄU CHÍNH (số liệu hiện tại)
+[Paper từ Google Scholar (N = 200)]              ← search-log.md
+        ↓   số trước dedup chưa xác định
+[Sau dedup (N = 200)]                            ← số dòng source = search trong 01_all_records.csv
+        ↓
+[Loại V1 (N = 102)]                              ← EXCLUDE ở v1_decision (dòng search)
+        ↓
+[Chuyển full-text (N = 98)]                      ← dòng search trong 03
+        ↓
+[Loại V2 (N = 3), UNSURE = 84]
+        ↓
+[Included phễu chính (N = 11)]                   ← dòng INCLUDE, source = search
 
-```text
-[Paper từ Google Scholar (N = 200 bản ghi lưu)]
+NHÁNH SNOWBALLING (làm sau V2, 1 seed INCLUDE)
+Seed = R101 TestART (P I C O): DOI 10.1145/3844945
+[Snowballing (N = 32)]                           ← số dòng snowball-* trong 01
         ↓
-[Sau dedup (N = 200)]
+[Loại V1 (N = 4)] → [Chuyển full-text (N = 28)] → [Loại V2 (N = 2), UNSURE = 17]
         ↓
-[Loại V1 (N = 102)]
-        ↓
-[Chuyển sang full-text (N = 98)]
-        ↓
-[Loại V2 (N = 3)]
-[Chờ PL quyết định (N = 84)]
-        ↓
-[Final phễu chính (N = 11)]
+[Included từ snowballing (N = 9)]                ← dòng INCLUDE, source = snowball-*
+
+TỔNG: Current included = 11 + 9 = 20             ← số dòng INCLUDE trong 03
 ```
 
-= Số dòng INCLUDE, source = search.
+Kiểm: 200 − 102 = 98 · 98 − 3 − 84 = 11 | 32 − 4 = 28 · 28 − 2 − 17 = 9 · 11 + 9 = 20.
 
-## NHÁNH SNOWBALLING (làm sau V2, từ seed INCLUDE)
-
-Seed: R101 — TestART (P I C O). DOI: 10.1145/3844945.
-
-```text
-[Snowballing (N = 32)]
-        ↓
-[Loại V1 (N = 4)]
-        ↓
-[Chuyển sang full-text (N = 28)]
-        ↓
-[Loại V2 (N = 2)]
-[Chờ PL quyết định (N = 17)]
-        ↓
-[Included từ snowballing (N = 9)]
-```
-
-= Số dòng INCLUDE, source = snowball-*.
-
-## TỔNG
-
-**Final included hiện tại = 11 + 9 = 20**
-
-= Số dòng INCLUDE trong 03 của cả hai nhánh.
-
-## Kiểm tra số liệu
-
-- 200 − 102 = 98.
-- 98 − 3 − 84 = 11.
-- 32 − 4 = 28.
-- 28 − 2 − 17 = 9.
-- 11 + 9 = 20.
-- 200 + 32 = 232.
-- 232 − 106 − 5 − 101 = 20.
-
-Nguồn số liệu: báo cáo V62 trước đó, dựa trên 01_all_records.csv, 02_after_screening_v1.xlsx và 03_final_included.xlsx. Đã đối chiếu số lượng với CSV V62 khi đóng gói.
-
-Lưu ý: Số lượng trước dedup và số full-text thực tế đã đọc chưa được xác nhận đầy đủ. 101 bài chờ PL không được tính là EXCLUDE. Danh mục forward snowballing chưa đầy đủ.
+Lưu ý: 200 là số bản ghi giữ lại, chưa xác định số trước dedup. Số full-text thực tế đã đọc và mã loại theo từng nhánh chưa được xác minh. Còn 101 UNSURE; kết quả chưa chốt.
