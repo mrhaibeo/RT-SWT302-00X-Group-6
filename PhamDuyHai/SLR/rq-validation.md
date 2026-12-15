@@ -11,6 +11,7 @@ Source: the 56 papers that pass the PRISMA flow (`evidence-table.md`). "p." is t
   - **P** (dataset): Defects4J with JUnit 4 → **GAP-D**.
   - **I** (LLM): Llama only → **GAP-T**.
 - Both gaps are backed by the papers' own statements, so the **RQ is kept**. Novelty label: **new**.
+- **Team update (15 Dec 2026):** this label is for the 56 IEEE papers only. After merging, other members' sets contain TestART (M019, ChatGPT-3.5) and LLM-Test (M093, GPT-4), which already measure the ChatGPT side. The group label is therefore **extension**, and the chosen gap is **G1 (GAP-T)**; see `team-synthesis/rq-validation.md`.
 - A paper to address in the defence: **R027**. It runs GPT-4 Turbo and Claude 3.5 Sonnet on Java, but it does not compare with a single-shot prompt per model and does not say that uncovered branches are given to the LLM (see §3 and §5).
 
 ---

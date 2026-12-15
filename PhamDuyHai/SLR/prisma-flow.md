@@ -10,7 +10,8 @@ PHỄU CHÍNH (chốt trước, số không đổi)
         ↓
 [Loại V1 (N = 68): EC-O = 49, IC-P = 17, IC-I = 2] ← EXCLUDE ở v1_decision (dòng search)
         ↓
-[Full-text đọc (N = 61)]                          ← INCLUDE 44 + Unsure 17 = dòng search trong 03
+[Tìm full-text (N = 61)]                          ← INCLUDE 44 + Unsure 17 = dòng search trong 03
+        (4 không lấy được full-text, EC-A: R010, R057, R073, R101 → 57 đọc full-text)
         ↓
 [Loại V2 (N = 12): EC-A = 4, IC-P = 3, IC-E = 2, IC-I = 2, EC-O = 1]
         ↓
@@ -28,3 +29,5 @@ TỔNG: Final included = 49 + 7 = 56                ← số dòng INCLUDE trong
 ```
 
 Kiểm: 129 − 0 = 129 · 129 − 68 = 61 · 61 − 12 = 49 | 11 − 3 = 8 · 8 − 1 = 7 · 49 + 7 = 56
+
+Cập nhật 2026-12-15 (theo crosscheck của Trần Bình Tâm): đổi nhãn "Full-text đọc" thành "Tìm full-text" (full-text sought), vì 4 bài EC-A không lấy được full-text. Số liệu không đổi.

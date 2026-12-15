@@ -155,7 +155,7 @@ The full gap table, gap statements, benefit sentence and closest-paper alignment
 | C | Single-shot prompt without feedback | Same: Vanilla Prompt (p.6) | Same: single pass without feedback (p.8) |
 | O | Branch coverage | Same (Table II, p.7) | Same (Table 3, p.8) |
 
-- **Closest paper: R135 Panta.** Its baseline is a single pass without feedback (24.87% branch coverage), and Panta_cov adds only the locations of uncovered lines and branches (50.08%) (Table 3, p.8). It differs from the RQ in I (Llama 3.3 70B only) and P (Defects4J, JUnit 4). Two elements differ (I: GAP-T, P: GAP-D), both with evidence, so the RQ is labelled **new**; C and O are the same as R135. The RQ is kept.
+- **Closest paper: R135 Panta.** Its baseline is a single pass without feedback (24.87% branch coverage), and Panta_cov adds only the locations of uncovered lines and branches (50.08%) (Table 3, p.8). It differs from the RQ in I (Llama 3.3 70B only) and P (Defects4J, JUnit 4). Two elements differ (I: GAP-T, P: GAP-D), both with evidence, so the RQ is labelled **new**; C and O are the same as R135. The RQ is kept. (Team update 15 Dec 2026: this label holds for the 56 IEEE papers only; after merging, TestART and LLM-Test already measure the ChatGPT side, so the group label is **extension**, chosen gap **G1 (GAP-T)**; see `team-synthesis/rq-validation.md`.)
 
 ## Notes for the RQ (not part of the table)
 
