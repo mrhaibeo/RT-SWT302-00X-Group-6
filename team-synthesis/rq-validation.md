@@ -7,7 +7,7 @@
 | Member | Source | Included papers | Files used |
 |---|---|---|---|
 | Phạm Duy Hải | IEEE Xplore | 56 | `PhamDuyHai/SLR/evidence-table.md`, `rq-validation.md` |
-| Duy Trần | Semantic Scholar | 64 (51 read in full, 13 snowballing not extracted) | `DuyTran/SLR/evidence-table.md`; revised `rq-validation.md` and new `rq-check.md` of 15 Dec (commit 8773720) |
+| Duy Trần | Semantic Scholar | 64  | `DuyTran/SLR/evidence-table.md`; revised `rq-validation.md` and new `rq-check.md` of 15 Dec (commit 8773720) |
 | Nguyễn Thái Hải | OpenAlex | 44 | `NguyenThaiHai/SLR/evidence-table.md`, `rq-validation.md` |
 
 The 164 rows were merged by DOI (by title when a row has no DOI) into **113 papers**: 37 were found by two members and 7 by all three. Each member numbers papers differently (Panta is R135 for Phạm Duy Hải and R014 for Duy Trần), so this file uses merged IDs M001–M113; Appendix A maps them to each member's ID. **81 of the 113 papers state at least one limitation**, so N = 81 in every count below. The other 32 have N/A (22), a limitation section with no content (3), or were not extracted (7 of Duy Trần's snowballing papers).
