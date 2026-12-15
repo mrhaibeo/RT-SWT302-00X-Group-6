@@ -141,14 +141,18 @@ Under the existing broad tags, 24 records have P, 12 have I, 12 have C and 28 ha
 
 R038 reports 81.5% versus 74.4% branch coverage in [Table 2, printed p. 56](https://www.eduresearchjournal.com/index.php/ijitrs/article/download/642/616/3468#page=5). Its 7.1 percentage point difference includes several changes to generation. The provisional broad classification remains replication. A paired comparison across fixed implementations and model versions is the proposed extension, subject to group review.
 
+**Sensitivity to the study set.** Among the 38 studies rated High, the same three records have P, I and O. [The sensitivity analysis](rq-check.md#21-original-gap-hypothesis) shows why the four-tag conclusion rests on the interpretation of the R038 comparator.
+
+**Separate analysis of an external study.** Recomputing differences on [Panta’s 130 Java classes](rq-check.md#25-secondary-analysis-of-panta) gives a median of +1.43 points but a mean of −0.56 points for guided versus basic iteration. Guided iteration scored higher on 73 classes, tied on 9 and scored lower on 48. The 130 classes are observations in one external study. The individual review still contains 44 included studies.
+
 ## Notes for the RQ (not part of the table)
 
 - **R064.** In [arXiv v4, §4.6](https://arxiv.org/pdf/2403.16218v4#page=19), Fig. 17 shows individual ablations. The workbook's attribution of −1.6 points to Table 5 could not be verified in this version. It is excluded from the synthesis. R062 concerns training-data synthesis and requires a separate interpretation.
 - **SB015.** In [Table 1](https://arxiv.org/pdf/2604.01799v2#page=5) the guided-minus-blind differences are −0.03, +0.02 and +2.58 points for Qwen, CodeLlama and Llama respectively. The Qwen result alone would obscure variation across models.
 - **R103.** [Fig. 1 and the accompanying text](https://arxiv.org/pdf/2601.09695v2#page=4) allow up to five repair rounds for the plain method. Treat that comparison separately from single-shot prompting.
 - **Screening.** R004, R010, R023 and SB002 have possible C-tag changes. R062's I/C needs qualification. Keep the existing tags pending review and synchronise any agreed changes with [Round 2](03_final_included.csv).
-- **Counterevidence.** R007 (YATE) remains excluded. The [IEEE review](../../PhamDuyHai/SLR/evidence-table.md) lists Panta as R135 and CogPath as R049. CogPath is R065 (UNSURE) in this review. Reconcile studies by DOI and version before merging. No additional records enter the 44.
-- All observed results come from previous studies. The [paired analysis](rq-check.md#24-estimates-and-interpretation) is a proposal for the registered experiment.
+- **Counterevidence.** R007 (YATE) remains excluded. The [counterevidence notes](rq-check.md#23-counterevidence-and-limits-of-inference) document conflicting labels in its Tables 4 and 6 and distinguish the static branch prompts of R054 (UNSURE) from runtime feedback. The [IEEE review](../../PhamDuyHai/SLR/evidence-table.md) lists Panta as R135 and CogPath as R049. CogPath is R065 (UNSURE) in this review. Reconcile studies by DOI and version before merging. No additional records enter the 44.
+- The observed scores come from previous studies. The class counts and medians above are secondary calculations using published data. The [paired analysis](rq-check.md#24-estimates-and-interpretation) is a proposal for the registered experiment.
 
 ## Verification and discrepancy log (2026-12-14)
 

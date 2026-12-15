@@ -92,7 +92,7 @@ These counts use the **existing broad near_rq tags**, not a new exact-match codi
 | [SB056 — CANDOR](https://doi.org/10.1145/3803418) | P I O | [§§3.2, 4.2 and Table 1](https://arxiv.org/pdf/2506.02943v7#page=7) give 95.0% branch coverage on HumanEvalJava, 94.9% on LeetCode-Medium and 98.0% on LeetCode-Hard. | The planner receives uncovered lines. The GPT-3.5 Turbo comparator includes test fixing. Keep the original tags pending review of the intervention and call limit. |
 | [SB062 — ChatTester](https://doi.org/10.1145/3660783) | P C O | Table 10: zappos-json 5.2% vs 21.5% branch (ChatGPT vs ChatTester). | Java/JUnit 4, compiler feedback, not branch feedback. |
 
-Other counterevidence to retain outside the INCLUDE set: R007 YATE (excluded IC-T in Round 2; current notes Table 6, 51.06% branch with components vs 39.97% without coverage augmentation, P/I/O candidate; check publication and C again before lock); R021 FeedbackLLM (IC-T exclusion; I relevant, P/C/O not yet verified); R134 TestForge (publication status unresolved; distinguish feedback-driven preprint from the separate published benchmark). Lecturer-supplied TestART and LegaTest remain separate candidate materials: check DOI, paper identity, PICO and team dedup rather than add to the 44. No excluded or uncertain record is counted as INCLUDE.
+Other counterevidence to retain outside the INCLUDE set: R007 YATE (excluded IC-T in Round 2, see the [conflicting configuration labels](#23-counterevidence-and-limits-of-inference) before interpreting the ablation); R021 FeedbackLLM (IC-T exclusion; I relevant, P/C/O not yet verified); R134 TestForge (publication status unresolved; distinguish feedback-driven preprint from the separate published benchmark). Lecturer-supplied TestART and LegaTest remain separate candidate materials: check DOI, paper identity, PICO and team dedup rather than add to the 44. No excluded or uncertain record is counted as INCLUDE.
 
 ### 1.5 Conclusion about novelty — one of the lecturer's four outcomes
 
@@ -109,6 +109,17 @@ The original working hypothesis was that directing the generator to missed branc
 **How the evidence was selected.** On 15 December 2026, the individual review revisited the studies cited for dataset and model limitations, examined the closest comparisons in §1.4 and [searched for contrary evidence](search-log.md#9-updates). For each comparison the relevant checks were the unit under test, model version, information returned after execution, opportunity for another request and definition of coverage. A reported difference was retained with its original comparator. Percentages from different datasets were never pooled.
 
 The starting set is the 44 INCLUDE rows in [Round 2](03_final_included.csv). Filtering their existing tags successively gives 28 with O, 16 with P and O, three with P, I and O (R038, R103, SB056), and one with all four (R038). Restricting attention to that last row would miss SB015, which has a particularly informative control despite using Python. The external studies in §2.3 are kept separate from these counts.
+
+**Sensitivity to the evidence set.** We joined [the evidence index](evidence-index.csv) to Round 2 by record ID and counted rows whose space-separated `near_rq` tags contain every letter in each column heading. The restrictions below are diagnostic views of the same file. None changes eligibility.
+
+| Records retained for the check | Records | O | P and O | P, I and O | All four |
+|---|---:|---:|---:|---:|---:|
+| All INCLUDE | 44 | 28 | 16 | 3 | 1 |
+| Only records rated High in the individual extraction | 38 | 26 | 16 | 3 | 1 |
+| Database search only | 27 | 21 | 13 | 2 | 1 |
+| Temporarily set aside the three selected for independent checking (R038, R064, SB056) | 41 | 26 | 14 | 1 | 0 |
+
+The two three-tag candidates from the database are R038 and R103. Snowballing adds SB056. Excluding the six Medium ratings leaves the intersection of Java and branch coverage unchanged. The single four-tag result is sensitive to R038's comparison tag. Strictly requiring a documented one-call limit would leave that comparison unresolved. The fourth row illustrates this dependency and supplies no evidence of novelty. An individual High rating still requires independent verification.
 
 ### 2.2 Evidence for the gap statements
 
@@ -143,9 +154,13 @@ The five examples support estimating separate gains. [R096, Table V](https://www
 
 **GAP-C is an inference from study designs.** A zero-shot prompt specifies the absence of examples. A single-shot protocol limits generation to one request. R038 establishes the former for its baseline. [R103, Fig. 1](https://arxiv.org/pdf/2601.09695v2#page=4) permits error repair even for the plain method. The name of a baseline alone therefore cannot establish its call budget.
 
-Two particularly informative checks compare iterative methods. [SB015, Table 1](https://arxiv.org/pdf/2604.01799v2#page=5) gives guided-minus-blind differences of −0.03, +0.02 and +2.58 percentage points across three Python models. [Panta, Table 3](https://arxiv.org/pdf/2503.13580v2#page=8), an external Java comparison, gives −0.56 points overall against basic iteration. For classes with maximum cyclomatic complexity at most 20, the difference was +0.06 points (51.86 − 51.80, 104 classes). Above 20, it was −3.07 points (42.93 − 46.00, 26 classes). These descriptive contrasts motivate inspecting variation across programs. They do not establish a complexity threshold for CodeNet.
+**Two designs with iterative controls.** [SB015, Table 1](https://arxiv.org/pdf/2604.01799v2#page=5) reports enough data to calculate guided-minus-blind differences of −0.03, +0.02 and +2.58 percentage points across three Python models. [Panta, Table 3](https://arxiv.org/pdf/2503.13580v2#page=8) gives −0.56 points against basic iteration in Java. The [class-level reanalysis](#25-secondary-analysis-of-panta) tests how much this average conceals. The controls differ in prompt format, number of generated tests and stopping rules. Their differences should be interpreted separately.
 
-The [SANER TestForge benchmark](https://conf.researchr.org/details/saner-2026/saner-2026-papers/38/TestForge-A-Benchmarking-Framework-for-LLM-Based-Test-Case-Generation) already uses CodeNet for JUnit generation. It is distinct from [R134, the agent paper](https://arxiv.org/abs/2503.14713). [YATE, R007, Table 6](https://arxiv.org/pdf/2507.18316v1#page=8) reports a positive comparison after coverage augmentation. It remains excluded under the recorded decision. These checks narrow the contribution even though they add no rows to the denominator.
+**Related methods outside the 44.** The [SANER TestForge benchmark](https://conf.researchr.org/details/saner-2026/saner-2026-papers/38/TestForge-A-Benchmarking-Framework-for-LLM-Based-Test-Case-Generation) already uses CodeNet for JUnit generation. It is distinct from [R134, the agent paper](https://arxiv.org/abs/2503.14713). In [R054, Seed&Steer, §§3.3–3.4](https://arxiv.org/pdf/2507.17271#page=4), the model receives branch intentions derived by static parsing. Subsequent repairs respond to compilation or execution errors. [Table 3](https://arxiv.org/pdf/2507.17271#page=7) reports 68.09% branch coverage for Steer Only and 52.78% for VanillaLLM with GPT-4o. The 15.31-point difference concerns advance guidance about branch conditions. Applying that estimate to runtime JaCoCo counts would conflate two distinct inputs. R054 remains UNSURE.
+
+**A conflicting result requiring caution.** [R007, YATE, §3.6](https://arxiv.org/pdf/2507.18316#page=5) adds a second cycle with missed branches and repair. Removing augmentation also removes that opportunity. On [p. 8, Tables 4 and 6](https://arxiv.org/pdf/2507.18316#page=8), Table 6 is described as class-level and lists 51.06% total branch coverage for the full system versus 39.97% without augmentation. Table 4 assigns 51.06% to the method-level system and 44.27% to the class-level system. We cannot resolve that discrepancy from the displayed tables. We retain the design as counterevidence, omit its disputed numerical contrast from the main synthesis and preserve the recorded IC-T exclusion.
+
+The [R103 Table II](https://arxiv.org/pdf/2601.09695#page=6) and R007 Table 4 comparisons also share six project labels and have identical total branch percentages for both plain baselines (21.05% and 35.33%). This overlap cautions against counting those baseline results as independent replications. The matching values alone cannot establish that identical runs were reused.
 
 **GAP-M limits the claim.** [R004, §V.B](https://arxiv.org/pdf/2509.23812v2#page=11) explains the difficulty of distinguishing an incorrect oracle from a real failure. [R014, §9](https://doi.org/10.1111/exsy.70401), [R078, §7.5.3](https://arxiv.org/pdf/2508.00408v1#page=23) and [R109, printed p. 686](https://doi.org/10.48009/1_iis_2026_146) discuss coverage as a proxy. [SB056, §6.2](https://arxiv.org/pdf/2506.02943v7#page=20) extends that caution to mutation scores. A claim about detecting real defects would require independently verified faults and oracles.
 
@@ -159,7 +174,123 @@ The following analysis is proposed for review before the pilot. It preserves the
 4. **Estimate the gain.** For each problem and model, average the three repetitions separately for G and S. Compute `d = mean(G) − mean(S)` in percentage points. Give each problem equal weight. Report the mean, median, interquartile range, wins, ties, losses and number of complete pairs. Resample whole problem IDs with both arms and models together for a proposed 95% bootstrap interval for the mean. For the planned Wilcoxon signed-rank analysis, report the treatment of ties and zeros, check symmetry and include a paired effect size such as rank-biserial correlation. Treat each problem as the unit of analysis, with repetitions nested within it.
 5. **Compare the gains directly.** Estimate `d(ChatGPT) − d(Claude)` on the same problems with a paired interval. A significant result for one model and an inconclusive result for the other cannot establish a difference between them. Define the smallest useful gain and acceptable cost before inspecting results. Discuss precision when an interval includes both meaningful gains and losses.
 
+**Two safeguards for interpretation.** Record the initial result in G before any follow-up, then log additional branches reached by each retained test suite. Retaining earlier tests on a fixed deterministic program can make within-run coverage rise mechanically as the suite grows. A comparison of the last round with the first round in G therefore describes accumulation. Use the separately initiated S runs for the registered contrast. Specify in advance how G proceeds when no eligible test compiles and there is no valid coverage report. Keep a missing report distinct from a measured zero.
+
+For a problem with two instrumented branches, covering one additional branch changes the score by 50 points. For a problem with 100 branches, the same event changes it by one point. Equal problem weighting estimates the gain for the average sampled task. Pooling branch counts gives more influence to larger implementations. Preserve the former as primary and report the denominator distribution. A branch-weighted sensitivity estimate may be shown separately. The planned signed-rank test concerns paired ranks. The interval for the mean addresses the magnitude of the average change. A lack of statistical significance alone cannot establish equivalence.
+
 **Optional comparison requiring PL/GV approval.** To ask whether the information itself helps, add blind iteration B with the same previous-test context, round limit, token allowance, validation and stopping policy as G. Withhold coverage data from B. Use an arm-independent stopping rule and record actual expenditure. Report G − B separately from G − S. The former estimates the incremental value of the supplied branch counts under that policy. The latter answers the registered adoption question.
+
+### 2.5 Secondary analysis of Panta
+
+**Question.** How often does the advantage observed against a single pass persist when the comparator also generates tests iteratively? Gu, Nashid and Mesbah report project averages and complexity groups in [Table 3, p. 8](https://arxiv.org/pdf/2503.13580v2#page=8). We recomputed the contrasts on their released class rows. The class counts, medians, cross-tabulation and sensitivity checks below are calculations for this review. All calculations use the stored percentages before rounding the summaries. Panta is external evidence from the IEEE review. Its classes contribute no new OpenAlex records or CodeNet observations.
+
+#### Data and reconstruction
+
+The [replication package](https://github.com/PANTA-TestAutomation/Panta/tree/e8e0c679263b27b9e5bf590110827f4beadc52ce/evaluation) contains [coverage_statistics.csv](https://github.com/PANTA-TestAutomation/Panta/blob/e8e0c679263b27b9e5bf590110827f4beadc52ce/evaluation/data/coverage_statistics.csv) and [class_list.csv](https://github.com/PANTA-TestAutomation/Panta/blob/e8e0c679263b27b9e5bf590110827f4beadc52ce/evaluation/data/class_list.csv). All 130 project–class keys are unique and agree between files, including maximum complexity. All four branch columns contain values between 0 and 100. We retained reported zeroes without assigning a reason for them.
+
+The [authors’ parser](https://github.com/PANTA-TestAutomation/Panta/blob/e8e0c679263b27b9e5bf590110827f4beadc52ce/evaluation/result-html-parser.py#L108-L176) resolves an unusual column name. The field spelled `lane_basic_branch` stores final branch coverage for basic iteration. The baseline and basic iteration are two stages of the same recorded run. Coverage-guided iteration comes from a separate run. This asymmetry matters when interpreting the counts.
+
+| Table 3 condition | CSV field | What was measured | Recalculated mean | Paper |
+|---|---|---|---:|---:|
+| Baseline | `baseline_branch` | Last entry labelled `g_0` in the basic run | 24.8651% | 24.87% |
+| Panta_basic | `lane_basic_branch` | Final entry in the basic run | 50.6369% | 50.64% |
+| Panta_cov | `panta_coverage_branch` | Final entry in the run reporting uncovered locations | 50.0771% | 50.08% |
+| Panta | `panta_branch` | Full method including path selection | 60.8318% | 60.83% |
+
+#### The classes behind the averages
+
+Each class has two differences, calculated from the same Panta_cov score. Rows compare that score with the baseline. Columns compare it with Panta_basic. A tie means equality at the precision of the archived CSV. The guided-minus-single median of 21.315 points is shown as 21.32 in the synthesis.
+
+| Guided versus one pass | Above basic iteration | Equal to basic iteration | Below basic iteration | Total |
+|---|---:|---:|---:|---:|
+| Higher | 73 | 4 | 34 | 111 |
+| Equal | 0 | 5 | 8 | 13 |
+| Lower | 0 | 0 | 6 | 6 |
+| **Total** | **73** | **9** | **48** | **130** |
+
+Among the 111 classes where guided generation exceeded one pass, **38 (34.2%)** tied or fell below basic iteration. For 34 the direction reversed. This is a conditional count on a selected subset. It does not estimate the probability of improvement on a new program.
+
+Across all 130 classes, the 73 positive differences sum to +953.79 points and the 48 negative differences sum to −1,026.57 points. Dividing their net sum by 130 gives −0.5598 points. The median paired difference is +1.43 points. The mean asks how much coverage changes on average. The sign count asks how often one score exceeds another. Large losses can change the former without changing the latter.
+
+Even within [one project](https://github.com/PANTA-TestAutomation/Panta/blob/e8e0c679263b27b9e5bf590110827f4beadc52ce/evaluation/data/coverage_statistics.csv#L113-L124), Math-2f, the basic and guided scores were 0% and 79.55% for `RealMatrixFormat`, but 90.74% and 0% for `FieldLUDecomposition`. The coverage file cannot distinguish a missed input constraint from an invalid or failed generation. This motivates a separate record of compilation, execution and assertion outcomes in the CodeNet study.
+
+#### Sensitivity and interpretation
+
+| Check on guided minus basic iteration | Result | Interpretation |
+|---|---:|---|
+| Equal weight per class | −0.56 pp | Each class contributes one difference. |
+| Equal weight per project | −0.48 pp | Each of the 14 project means contributes equally, irrespective of class count. |
+| Omit one project at a time | −1.33 to +0.07 pp | Omitting Jsoup gives the lower endpoint and omitting Codec gives the upper endpoint. This range describes sensitivity to project composition. |
+| Maximum complexity at most 20 | 104 classes, +0.0675 pp | The printed means give +0.06 pp after subtraction. Taking differences before rounding explains the small discrepancy. |
+| Maximum complexity above 20 | 26 classes, −3.07 pp | The smaller group contains 9 positive, 4 tied and 13 negative differences. |
+
+The thresholds follow the paper. These exploratory checks supply neither confidence limits nor a validated rule for selecting CodeNet problems. [Sections 3–4, pp. 5–8](https://arxiv.org/pdf/2503.13580v2#page=6) describe JUnit 4.13.2, a complexity-dependent iteration limit, early stopping, repair and one run per class. Multiple classes share a project. Recorded differences can reflect generation variability, dependencies and differing opportunities for repair. Repeated sampling of the same class would be needed to assess stability across model runs.
+
+<details>
+<summary>Reproduce the calculations with Python 3 and the two linked CSV files</summary>
+
+Save the original files from the pinned revision in the working directory. The calculation reads the data locally and uses only the Python standard library.
+
+```python
+import csv
+from collections import Counter
+from decimal import Decimal as D
+from pathlib import Path
+from statistics import mean, median
+
+def rows(filename):
+    with Path(filename).open(encoding="utf-8-sig", newline="") as source:
+        return list(csv.DictReader(source))
+
+def key(row):
+    return row["project"], row["class"]
+
+data = rows("coverage_statistics.csv")
+ref = rows("class_list.csv")
+classes = {key(r): int(r["complexity"]) for r in ref}
+assert len(data) == len(ref) == len(classes) == len(set(map(key, data))) == 130
+assert all(classes[key(r)] == int(r["max_complexity"]) for r in data)
+
+def column(name):
+    values = [D(r[name]) for r in data]
+    assert all(0 <= value <= 100 for value in values)
+    return values
+
+s, b, g, f = map(column, ("baseline_branch", "lane_basic_branch",
+                         "panta_coverage_branch", "panta_branch"))
+print("Branch means", [round(mean(v), 4) for v in (s, b, g, f)])
+
+def sign(x):
+    return (x > 0) - (x < 0)
+
+def describe(label, values):
+    print(label, len(values), round(mean(values), 4), median(values),
+          Counter(map(sign, values)))
+
+single = [x - y for x, y in zip(g, s)]
+basic = [x - y for x, y in zip(g, b)]
+describe("Guided minus single", single)
+describe("Guided minus basic", basic)
+print("Cross-tab", Counter((sign(x), sign(y)) for x, y in zip(single, basic)))
+for direction in (1, -1):
+    subset = [x for x in basic if sign(x) == direction]
+    print("Direction, sum and mean", direction, sum(subset), mean(subset))
+
+projects = sorted({r["project"] for r in data})
+assert len(projects) == 14
+by_project = {p: [v for r, v in zip(data, basic) if r["project"] == p]
+              for p in projects}
+print("Equal projects", mean(mean(v) for v in by_project.values()))
+omitted = {p: (sum(basic) - sum(v)) / (len(basic) - len(v))
+           for p, v in by_project.items()}
+for p in (min(omitted, key=omitted.get), max(omitted, key=omitted.get)):
+    print("Omitting", p, omitted[p])
+for high in (False, True):
+    describe("Complexity > 20 = " + str(high),
+             [v for r, v in zip(data, basic) if (classes[key(r)] > 20) == high])
+```
+
+</details>
 
 ## 3. Final feasibility review (Step 3 — two gates, individual assessment for PL)
 

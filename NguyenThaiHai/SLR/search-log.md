@@ -388,3 +388,18 @@ Selected queries, in addition to title and DOI lookups for the cited studies, we
 | [Inozemtseva and Holmes, ICSE 2014](https://www.cs.ubc.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf#page=1), [JaCoCo counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html) and [report schema](https://github.com/jacoco/jacoco/blob/master/org.jacoco.report/src/org/jacoco/report/xml/report.dtd#L59-L78) | Methodological background only. The article predates the search window. The documentation defines the metric and the information available by source line. |
 
 The [revised synthesis](rq-validation.md#5-gaps-and-the-rq-that-fills-them) gives differences in percentage points calculated from the published percentages. The [analysis plan](rq-check.md#24-estimates-and-interpretation) is proposed work. Independent human verification and the pilot remain pending. No new inclusion, reviewer approval or experimental result is recorded.
+
+### 2026-12-15 – Secondary analysis and comparator checks
+
+**Question.** In previously reported Java experiments, does a coverage-guided workflow retain its advantage when the comparator can also make further attempts? This check extends the individual RBL-2 interpretation of the literature. It reuses public data and leaves the original search window and screening decisions intact.
+
+**Retrieval.** ChatGPT assisted with targeted searches, reading published methods and tables, and drafting. The searches included the following queries, plus exact title and identifier checks for R038, R064, R103, R007, R054, SB015 and the SANER TestForge paper.
+
+- `Panta ICSE LLM Test Generation via Iterative Hybrid Program Analysis Gu github Defects4J replication package Zenodo ablation`
+- `"coverage feedback" "branch coverage" "unit test generation" iterative "coverage-guided" matched budget iterative baseline without feedback Java coverage ablations LLM unit tests site:arxiv.org`
+- `"Seed&Steer" "Branch" unit test Java LLM test generation missed branch coverage budget JUnit author artifact download pdf`
+- `"TestForge" "Priyam Shah" IBM CodeNet github Testforge dashboard dataset Khadloya SANER files test data original paper Zenodo`
+
+**Data and checks.** The [Panta replication package](https://github.com/PANTA-TestAutomation/Panta/tree/e8e0c679263b27b9e5bf590110827f4beadc52ce) was selected because it contains one-pass, basic iterative and coverage-guided scores on the same Java classes. Python calculations matched the 130 keys in `coverage_statistics.csv` and `class_list.csv`, checked column definitions against the authors’ parser and reproduced the four overall branch means in [Table 3](https://arxiv.org/pdf/2503.13580v2#page=8) at the printed precision. The [reproduction notes and code](rq-check.md#25-secondary-analysis-of-panta) document all derived contrasts. No generation run was repeated.
+
+**Disposition.** The external Panta results inform GAP-C. R054 distinguishes static hints from measured feedback and stays UNSURE (IC-T?). R007 remains excluded (IC-T) and its inconsistent configuration labels are [flagged for verification](rq-check.md#23-counterevidence-and-limits-of-inference). R064 informs the distinction between generated functions and API calls. For CodeNet, the [SANER program](https://conf.researchr.org/details/saner-2026/saner-2026-papers/38/TestForge-A-Benchmarking-Framework-for-LLM-Based-Test-Case-Generation) establishes previous JUnit use. The group's exact sample remains unverified. No additional paper was admitted and the independent crosscheck remains open.
