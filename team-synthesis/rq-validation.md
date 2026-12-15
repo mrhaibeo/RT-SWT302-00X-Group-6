@@ -16,6 +16,52 @@ The 164 rows were merged by DOI (by title when a row has no DOI) into **113 pape
 
 ---
 
+## Final decision for the proposal (bản chốt, 15 Dec 2026): four gaps → one gap
+
+**Chosen gap: G1, GAP-T (element I).** The gain from uncovered-branch feedback over a single prompt has been measured with one model at a time: no study reports it for two models side by side, and none uses a Claude model (within the literature found). The registered RQ is kept unchanged. Status: proposed for the group to confirm at the lecturer's review on Tuesday 15 Dec.
+
+**The four gaps, one per type (the strongest line of each type in 5.1):**
+
+| Type | Gap | Papers (x / 81) | Filled by the registered RQ? | Main risk | Decision |
+|---|---|---|---|---|---|
+| GAP-T (I) | G1: the feedback gain is measured with one model at a time; no Claude | 21 / 81 (L1) | Yes, unchanged | TestART (ChatGPT-3.5) and LLM-Test (GPT-4) already measured the ChatGPT side, so the label is extension, not new | **Chosen** |
+| GAP-D (P) | G2: the comparison has not been made on standalone Java programs such as CodeNet | 44 / 81 (L2) | Yes, unchanged | MutGen's plain model already reaches about 93% branch coverage on small Java programs; the TestForge benchmark (SANER 2026) already generates JUnit tests on CodeNet (no feedback arm, to confirm) | Kept as the population of the study, not as the headline gap |
+| GAP-M (O) | G6: coverage does not show that tests detect faults | 19 / 81 (L6) | No: O would change to mutation score | Needs PIT runs on every problem | Threat to validity; mutation score only as a secondary measure if time allows |
+| GAP-C (C) | G8: comparisons are confounded by extra attempts or repair rounds | 8 / 81 (L8) | No: C would change to follow-ups without coverage information | Fewest papers and partly an inference | Optional control arm, only with the lecturer's approval |
+
+**Why G1 and not the others**
+
+1. It is the only gap that every member reached from his own source (table below).
+2. It is strong: 21 of the 81 papers that state limitations give it, and all 23 papers in the line before merging are rated High or Medium.
+3. The registered RQ fills it as it stands, so the RQ does not have to change before the proposal.
+4. It survives the "already solved" check: the four Java studies that compare feedback with a single generation each use one model (TestART: ChatGPT-3.5; LLM-Test: GPT-4; Panta: Llama 3.3 70B; CogPath: Qwen3-Coder-30B), and none uses Claude.
+5. It depends less on open checks than G2, whose claim about the population still depends on TestForge and on the ceiling effect on small programs.
+6. Any outcome answers it: a gain for both models, for one model only, or for neither is a result.
+
+**What each member found that supports G1**
+
+| Member (source) | Gaps proposed and label | Evidence for G1 in his own file |
+|---|---|---|
+| Phạm Duy Hải (IEEE Xplore) | GAP-T and GAP-D; new | 4 of 56 papers state that they tried only one or very few LLMs (HITS p.10, Claude prompt cost study p.8, PALM p.10, SymPrompt p.16). His 5 with/without coverage-feedback papers each run the comparison on one LLM. R027 runs GPT-4 Turbo and Claude 3.5 Sonnet but does not compare feedback with a single prompt per model. |
+| Nguyễn Thái Hải (OpenAlex) | GAP-D, GAP-T, GAP-C, GAP-M; replication with a controlled extension | 5 papers discuss dependence on the chosen model (R001, R010, R064, SB055, SB056). In the TestDecision pilot, guided minus blind iteration ranges from −0.03 to +2.58 points depending on the model. A model that starts near 95% has little room to gain, so gains must be compared per model. His Panta reanalysis (guided beats one pass on 111 of 130 classes) covers one model only. |
+| Duy Trần (Semantic Scholar) | GAP-D, GAP-T, GAP-C (weak), GAP-M; replication with a controlled extension | 5 papers state dependence on one model or setting (R005, R014, R027, R042, R045). Claude appears in several of his papers but is paired with a feedback loop only in Panta, whose with/without comparison uses Llama only. MutGen shows a plain model can already be near 93% on small programs. |
+| Nguyễn Minh Phúc (ACM DL) | GAP-1 (P), GAP-2 (O), GAP-3 (C), GAP-4 (ChatGPT vs Claude); extension | His GAP-4: no paper compares ChatGPT and Claude under the same feedback set-up. His R043 (M114) compares four LLMs but without feedback and without branch coverage; the Claude papers he lists (R022, R049, R069) are not yet checked in the PDFs. |
+| Tâm (Google Scholar, arXiv) | GAP-D and GAP-T candidates; provisional extension | His closest papers use one model each (TestART: GPT-3.5; CoverUp: GPT-4o), and he leaves "compare ChatGPT and Claude with JaCoCo uncovered-branch feedback" as the open question. |
+
+**Gap statement for proposal §2 (two sentences).** Of the 81 papers in the merged table that state limitations, 21 say their results are tied to the one or few LLMs they used (for example HITS, p.10: "generalisation to other LLMs"; PALM, p.10: "Our study relies exclusively on a single LLM, GPT-4o mini"). The Java studies that compare test generation with and without coverage feedback each measure the gain for one model (TestART: ChatGPT-3.5; LLM-Test: GPT-4; Panta: Llama 3.3 70B; CogPath: Qwen3-Coder-30B), and none uses a Claude model (within the literature found).
+
+**RQ.** The registered RQ, unchanged. Report the gain separately for ChatGPT and for Claude, and the difference between the two gains.
+
+**Label for the lecturer.** Extension of TestART and LLM-Test (a differentiated replication in Wohlin et al. 2024, §3.2): standalone CodeNet programs, Claude added, gains compared per model, JUnit 5.
+
+**Before the proposal is written**
+
+1. Copy the verbatim quote and page for the other L1 papers (4 of 23 done; locators in 5.1b).
+2. Phúc's M117 (TOSEM 2026) touches P, I, C and O: JaCoCo-missed branches inside a genetic-algorithm loop with DeepSeek and GPT-5-mini, against a raw zero-shot GPT-5-mini. Check whether it reports the feedback gain for more than one model; if it does, narrow G1 to "no study uses Claude".
+3. The counts in 5.1 come from the three-member set (M001–M113). The merged evidence table now also holds Phúc's 10 papers (5 new, M114–M118); their Hạn chế cells are his own remarks, so the counts do not change.
+
+---
+
 ## 5.0 Gap of the original RQ (việc 1)
 
 > **Read first.** The guide asks the group to write this sentence *before* merging and counting. No such sentence is in the repository. The sentence below was reconstructed from the RQ wording after the counts were made, so it is not blind. If the group wrote one earlier, put that one here instead and do not edit it.
