@@ -7,12 +7,12 @@
 | Member | Source | Included papers | Files used |
 |---|---|---|---|
 | Phạm Duy Hải | IEEE Xplore | 56 | `PhamDuyHai/SLR/evidence-table.md`, `rq-validation.md` |
-| Duy Trần | Semantic Scholar | 64 (51 read in full, 13 snowballing not extracted) | `DuyTran/SLR/evidence-table.md`, `rq-validation.md` |
+| Duy Trần | Semantic Scholar | 64 (51 read in full, 13 snowballing not extracted) | `DuyTran/SLR/evidence-table.md`; revised `rq-validation.md` and new `rq-check.md` of 15 Dec (commit 8773720) |
 | Nguyễn Thái Hải | OpenAlex | 44 | `NguyenThaiHai/SLR/evidence-table.md`, `rq-validation.md` |
 
 The 164 rows were merged by DOI (by title when a row has no DOI) into **113 papers**: 37 were found by two members and 7 by all three. Each member numbers papers differently (Panta is R135 for Phạm Duy Hải and R014 for Duy Trần), so this file uses merged IDs M001–M113; Appendix A maps them to each member's ID. **81 of the 113 papers state at least one limitation**, so N = 81 in every count below. The other 32 have N/A (22), a limitation section with no content (3), or were not extracted (7 of Duy Trần's snowballing papers).
 
-**Status.** Draft prepared with Claude on 15 Dec 2026 from the member files, for the PL to check before the group locks §5. The limitations are the members' own extractions; no PDF was re-read. Verbatim quotes are copied from Phạm Duy Hải's `rq-validation.md` where he gave them. Every other paper still needs its quote copied from the PDF (locators are in 5.1b). Revised the same day: two figures that could not be verified were removed (CoverUp Table 5; YATE Tables 4 and 6), following Nguyễn Thái Hải's `rq-check.md`.
+**Status.** Draft prepared with Claude on 15 Dec 2026 from the member files, for the PL to check before the group locks §5. The limitations are the members' own extractions; no PDF was re-read. Verbatim quotes are copied from Phạm Duy Hải's `rq-validation.md` where he gave them. Every other paper still needs its quote copied from the PDF (locators are in 5.1b). Revised the same day: two figures that could not be verified were removed (CoverUp Table 5; YATE Tables 4 and 6), following Nguyễn Thái Hải's `rq-check.md`. Updated again with Duy Trần's revised `rq-validation.md` and new `rq-check.md`: his limitation cells are unchanged (gate P4 still 25/64), so the counts in 5.1 stay the same; the new evidence he adds (MutGen's ceiling, STRUT, his novelty label, the number of feedback rounds) is used in 5.2–5.4.
 
 ---
 
@@ -274,7 +274,9 @@ Each strong line has a type in Table 5.1: L1, L10 and L11 are GAP-T; L2–L4 are
 | O | branch coverage (JaCoCo) | branch and line coverage | branch coverage (JaCoCo), mutation score | branch coverage (JaCoCo) | branch coverage (JaCoCo) |
 | Feedback vs no feedback | — | about +19% branch and line coverage (p.17) | 81.5% vs 74.4% (Table 2) | 50.08% vs 24.87% (Table 3, p.8) | 44.41% vs 14.90% (Table II, p.7) |
 
-No paper matches P. TestART matches C, O and, for ChatGPT only, I. LLM-Test, Panta and CogPath match C and O (for LLM-Test, C matches only if its zero-shot baseline is a single request).
+No paper matches P. TestART matches C, O and, for ChatGPT only, I. LLM-Test, Panta and CogPath match C and O. C holds as the authors describe their baselines: only CogPath describes a plain single prompt, Duy Trần notes that the baselines of TestART and Panta are not documented as exactly one request (rq-check §2.3), and LLM-Test does not state the number.
+
+**Individual labels.** Phạm Duy Hải: new (R135 matches C and O only). Nguyễn Thái Hải: replication, contextual with a controlled extension (R038 carries all four flags). Duy Trần: replication, contextual with a controlled extension (R011 TestART and R014 Panta carry all four flags). The group label below follows the two replication readings, because TestART and LLM-Test are outside Phạm Duy Hải's IEEE set.
 
 **Where the original RQ's gap falls (the guide's "Quyết định về gap" table):**
 
@@ -297,7 +299,7 @@ The rules from the guide's "Ghi gap cho hợp lệ và viết RQ cho từng gap"
 
 #### G1 — GAP-T (element I): the effect of coverage feedback has been measured with one model at a time
 
-**Gap statement.** Of the 81 papers in the merged table that state limitations, 21 say their results are tied to the one or few LLMs they used, or depend on the chosen LLM (L1: M012, M015, M023, M031, M035, M043/M099, M049, M056, M069, M073, M079, M080, M082/M094, M084, M089, M092, M098, M100, M109, M111, M112). In the eight papers that compare generation with and without coverage feedback, each Java study uses one model (TestART: ChatGPT-3.5; LLM-Test: GPT-4; Panta: Llama 3.3 70B; CogPath: Qwen3-Coder-30B), only a Python pilot compares several models (TestDecision, three open 7–8B models), and no study uses a Claude model (within the literature found).
+**Gap statement.** Of the 81 papers in the merged table that state limitations, 21 say their results are tied to the one or few LLMs they used, or depend on the chosen LLM (L1: M012, M015, M023, M031, M035, M043/M099, M049, M056, M069, M073, M079, M080, M082/M094, M084, M089, M092, M098, M100, M109, M111, M112). In the nine papers that compare generation with and without coverage feedback, each Java study uses one model (TestART: ChatGPT-3.5; LLM-Test: GPT-4; Panta: Llama 3.3 70B; CogPath: Qwen3-Coder-30B), the only comparison reported across several models is a Python pilot with three open 7–8B models (TestDecision), and no study uses a Claude model (within the literature found).
 
 **Verbatim evidence (from Phạm Duy Hải's file):**
 - HITS, p.10: "The threats to the validity of HITS are the limited dataset and generalisation to other LLMs"
@@ -305,6 +307,8 @@ The rules from the guide's "Ghi gap cho hợp lệ và viết RQ cho từng gap"
 - PALM, p.10: "Our study relies exclusively on a single LLM, GPT-4o mini"
 - SymPrompt, p.16: "This restricts the generalizability of our findings to other languages or models"
 - The other 19 papers: quote to copy (locators in 5.1b, L1).
+
+**The nine with/without coverage-feedback papers:** TestART (M019), LLM-Test (M093), Panta (M094) and CogPath (M082) on Java; CoverUp (M035), Fine-tuned Python generator (M026) and TestDecision (M086) on Python; Boosting (M077) on C++; STRUT (M063) on C, whose ablation models were not extracted (Duy Trần, R030). A Low-reliability paper (M014) runs a ChatGPT loop on uncovered statements and branches but has no baseline.
 
 **Why is this gap still open? (one line)** Most likely nobody has looked yet, rather than it was tried and failed: no with/without comparison in the merged table uses a Claude model or compares two models on Java, and none reports feedback doing worse than a single prompt (within the literature found).
 
@@ -336,6 +340,7 @@ The rules from the guide's "Ghi gap cho hợp lệ và viết RQ cho từng gap"
 **Check for "it was tried and did not work" (guide, case 3), for G1 and G2.** Every Java comparison of feedback against a single-pass or zero-shot baseline favours feedback: TestART about +19%, LLM-Test 81.5% vs 74.4%, Panta 50.08% vs 24.87%, CogPath 44.41% vs 14.90%. Mixed results appear only with other comparators:
 - Iteration without coverage information. Panta_basic scored 50.64% against Panta_cov's 50.08%. In the TestDecision pilot, guided minus blind iteration ranged from −0.03 to +2.58 points. A −1.6-point figure for CoverUp (Table 5) is not used: Nguyễn Thái Hải could not reproduce it in arXiv v4 (rq-check §1.4).
 - Plain prompting with error repair. In the Newer-LLM-versions study on GPT-4o-mini, CoverUp reached 25.11% and LLM-Plain 35.33% (Table II, p.6).
+- Ceiling on small Java programs. The only with/without-feedback comparison on standalone Java programs is MutGen (mutation feedback, Llama 3.3 70B). Its plain model already reached 92.8% and 92.7% branch coverage on HumanEval-Java and LeetCode-Java, against 95.8% and 94.8% with feedback (Table I, p.9; Duy Trần, rq-check §1.4). CANDOR, by the same authors, uses the same two datasets with JaCoCo uncovered lines but has no arm without feedback. On CodeNet-like programs the room for a gain may therefore be small (open item 10).
 - Outside the merged table: YATE (arXiv 2507.18316). The authors find that compilation repair matters more than coverage feedback. Its Tables 4 and 6 disagree on which configuration reached 51.06% branch coverage (Nguyễn Thái Hải, rq-check §2.3), so no YATE number is used here.
 
 Because the RQ uses a single-shot comparator, a null or negative result would still be a valid result. Record this one-line answer in §5 under the gap statements.
@@ -371,7 +376,7 @@ Because the RQ uses a single-shot comparator, a null or negative result would st
 
 1. **Quotes.** Copy the verbatim quote and page from the PDF for every paper in L1–L12 that has none above. Locators are in 5.1b. Condition 3 is not met until this is done.
 2. **TestART.** Re-read TestART (arXiv 2408.03095) to check that its prompt lists the uncovered branches (Duy Trần, §3). The answer decides whether the ChatGPT arm is an extension or a replication. Report the result to the lecturer with the TestART and LLM-Test overlap.
-3. **Duy Trần's gate P4 failed.** Only 25 of his 64 rows have limitations: 26 main-part rows say "not stated in the text read" and 13 snowballing rows were not extracted. The counts above are therefore lower bounds for his part.
+3. **Duy Trần's gate P4 failed.** Only 25 of his 64 rows have limitations: 26 main-part rows say "not stated in the text read" and 13 snowballing rows were not extracted. His revised files of 15 Dec confirm this (rq-check §1.2), and his quotes are still marked "to copy from PDF". The counts above are therefore lower bounds for his part.
 4. **Reliability.** Members rated some shared papers differently, for example UnitTenX (Low for Duy Trần, Medium for Nguyễn Thái Hải). The lower rating was used.
 5. **Author groups.** Only MutGen and CANDOR were checked. Check the author lists of the other papers in L1–L12 before the counts are final.
 6. **Papers found but not included.** Duy Trần's search found YATE (arXiv 2507.18316: Java, coverage-augmentation ablation on GPT-4o-mini), FeedbackLLM (arXiv 2605.01264: branch feedback against single-shot prompting, C and Python) and NeuroTestGen. Two different papers are called TestForge, and `team-synthesis/rq-evidence-map.md` cites both:
@@ -381,6 +386,10 @@ Because the RQ uses a single-shot comparator, a null or negative result would st
    Decide with the lecturer whether any of these papers should enter the merged table.
 7. **Section 5.0.** Replace it with the group's own sentence if one was written before counting.
 8. **Merged evidence table.** Build `team-synthesis/evidence-table-merged.md` from Appendix A (merged ID, DOI, which member found each paper).
+9. **Number of feedback rounds.** Nguyễn Thái Hải plans up to two follow-up requests in G (three calls), Duy Trần up to three (four calls). Duy Trần's budget of 2,400 calls assumes three calls in G, so it does not match his own design; with three follow-ups the budget is 3,000 calls. Fix one value before the pilot.
+10. **Ceiling and power.** MutGen's plain model is already near 93% branch coverage on small Java programs, and Duy Trần estimates that 100 paired problems detect a standardised paired effect of about 0.31 (two models at α = 0.025, power 0.8; rq-check §2.4). Use the pilot to measure baseline coverage on CodeNet, and decide before sampling whether to require a minimum number of branches per problem.
+11. **Panta's data.** Duy Trần found no repository for Panta, while Nguyễn Thái Hải reanalysed the authors' class-level CSV files (rq-check §2.5). Share the link so that both files agree.
+12. **STRUT.** Check which models its with/without-feedback ablation used. G1 assumes that it is not a multi-model comparison.
 
 ---
 
