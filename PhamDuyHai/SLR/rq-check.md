@@ -1,6 +1,18 @@
-# RBL-2 — RQ check
-Pending actual evidence extraction and crosscheck.
-| PICOS element | Supporting study ID | Locator | Supports/challenges | Implication for RQ |
-|---|---|---|---|---|
+# RBL-2 — RQ check (Phạm Duy Hải, source: IEEE Xplore)
 
-Identify novelty as extension; no claim of first-ever method without evidence.
+**RQ (SP27-W5-05):** *On 100 Java problems from IBM CodeNet, does prompting ChatGPT and Claude with JaCoCo uncovered-branch feedback yield higher branch coverage of JUnit 5 tests than a single-shot prompt without feedback?*
+
+Evidence comes from `evidence-table.md` (56 included papers). The locator is the page of the PDF in `papers/`. The full gap analysis is in `rq-validation.md`.
+
+| PICOS element | Supporting study ID | Locator | Supports / challenges | Implication for RQ |
+|---|---|---|---|---|
+| **P** – Java code under test, JUnit tests | R049, R135 | R049 p.5–6 (Defects4J, JUnit 4.13.2); R135 Table 1, p.6 (Defects4J, JUnit 4.13.2) | **Supports** Java + JUnit as a studied setting. **Challenges** nothing, but both use only Defects4J and JUnit 4 | Keep P. IBM CodeNet + JUnit 5 is a new setting (GAP-D) |
+| **P** – dataset limitation | R005, R012, R039, R046, R049, R071, R118, R130 | R005 p.11; R012 p.10; R039 p.17; R046 p.16; R049 p.9; R071 p.10; R118 p.10; R130 p.19 | **Supports** the need for another dataset: 8/56 papers state that their results may not generalise beyond their dataset | Basis for GAP-D |
+| **I** – coverage feedback to the LLM | R135, R139, R049 | R135 p.8 (Panta_cov: "locations of uncovered lines and branches"); R139 p.14 (prompt with lines/branches lacking coverage); R049 p.3 (missed branches from the JaCoCo report) | **Supports** that uncovered-branch feedback is a real, studied intervention | Keep I; the method itself is not new |
+| **I** – LLM (ChatGPT and Claude) | R135, R027, R012, R032, R037, R134 | R135 Table 3, p.8 (comparison on Llama 3.3 70B only); R027 Table I, p.4 (GPT-4 Turbo, Claude 3.5 Sonnet, but vs simple self-repair); R012 p.10; R032 p.8; R037 p.10; R134 p.16 | **Supports** GAP-T: the 5 papers that compare with and without coverage feedback each use one LLM. **Challenges (partly)**: R027 runs GPT and Claude on Java, but not against a single-shot prompt and not with uncovered-branch feedback | Keep ChatGPT and Claude (GAP-T); explain R027 in the defence |
+| **C** – single-shot prompt without feedback | R049, R135, R139 | R049 p.6 (Vanilla Prompt); R135 p.8 ("single test generation pass, without… feedback"); R139 p.14 ("CoverUp (ablated)") | **Supports** C as an accepted baseline | Keep C (same as the closest paper) |
+| **O** – branch coverage (JaCoCo) | R049, R135, R139 | R049 Table II, p.7 (44.41% vs 14.90%); R135 Table 3, p.8 (50.08% vs 24.87%); R139 Table 1, p.17 (49.2% vs 19.0%) | **Supports** O as measurable. **Supports** a direction: in all three, feedback > single-shot | Keep O; these three differences (median 29.51 pp, our calc.) are the basis for the threshold in the proposal |
+| **O** – challenge to the effect | R135 | R135 Table 3, p.8 (Panta_basic 50.64% vs Panta_cov 50.08%; difference not significant) | **Challenges**: on Llama, coverage information adds little beyond iteration | Report it as a threat; the RQ compares feedback (with iteration) vs single-shot |
+| **S** – study design: paired, repeated runs | R135, R139, R130 | R135 p.8 (ablation on the same 130 classes, paired t-test); R139 p.14 (temperature 0); R130 p.19 (repeated 3 times) | **Supports** a paired comparison on the same problems with repeated runs | Paired design (same 100 problems), K ≥ 3 runs, Wilcoxon signed-rank per model |
+
+**Novelty.** Compared with the closest paper R135, the RQ differs in two elements, P (dataset) and I (LLM), and both differences are backed by evidence (`rq-validation.md` §3). Under the course rule this gives the label **new**. Coverage feedback itself is **not** claimed as a new method: it already exists in R135, R139 and R049. The contribution is testing it on ChatGPT and Claude, with IBM CodeNet and JUnit 5. No "first-ever" claim is made; the gaps hold only within the literature found.
