@@ -28,5 +28,3 @@ TỔNG: Current included = 11 + 9 = 20             ← số dòng INCLUDE trong 
 ```
 
 Kiểm: 200 − 102 = 98 · 98 − 3 − 84 = 11 | 32 − 4 = 28 · 28 − 2 − 17 = 9 · 11 + 9 = 20.
-
-Lưu ý: 200 là số bản ghi giữ lại, chưa xác định số trước dedup. Số full-text thực tế đã đọc và mã loại theo từng nhánh chưa được xác minh. Còn 101 UNSURE; kết quả chưa chốt.
