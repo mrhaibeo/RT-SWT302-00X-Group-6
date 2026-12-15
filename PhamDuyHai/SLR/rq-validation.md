@@ -44,6 +44,8 @@ Source: the 56 papers that pass the PRISMA flow (`evidence-table.md`). "p." is t
 | C | Single pass without feedback (p.8) | Single-shot prompt without feedback | = |
 | O | Branch coverage, JaCoCo (Table 3, p.8) | Branch coverage, JaCoCo | = |
 
+**Interpretation note (added 15 Dec 2026 after Tâm's crosscheck).** The with/without-feedback gains in R135 and R139 measure a whole workflow, not the coverage information alone. In R135, Panta_cov (50.08%) is 0.56 pp below Panta_basic (50.64%), which iterates without coverage information, and the authors' paired t-test finds this difference not statistically significant (Table 3 and text, p.8); the 25.21 pp gain over the single pass (24.87%) therefore comes mostly from iteration and repair. R135's RQ3 runs GPT-4o Mini and Claude 3.5 Haiku only with full Panta, so there is no per-model ablation (p.7, p.9). In R139, CoverUp (ablated) removes the coverage information together with the import and get_info tools and the continued chat, so 49.2% vs 19.0% branch coverage (ablation defined on p.14; Table 1, p.17) is not an isolated feedback effect. R135 stays the closest paper; this qualification is also why the group proposal states that the comparison estimates the effect of the feedback workflow.
+
 **Reading the table:** two elements differ (P and I), both with evidence → label **new** → **keep the RQ**.
 
 ---

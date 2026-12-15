@@ -86,3 +86,15 @@
 - R135 Table 3 p.8: 24.87 → 50.08% (25.21 pp), Panta_basic 50.64%, full 60.83%; cov/basic −0.56 pp không có ý nghĩa thống kê theo báo cáo. Không quy hiệu quả của iteration/repair cho riêng feedback. R049 Table II p.7: 44.41 − 14.90 = 29.51 pp; R139 Table 1 p.17: 49.2 − 19.0 = 30.2 pp. Median 29.51 pp đúng số học, nhưng khác pipeline/dataset và R139 dùng Python/SlipCover, không phải JaCoCo; không dùng làm ước lượng nhân quả hoặc ngưỡng chung chưa biện minh. RQ Check dòng 14 cần tách công cụ đo và sửa cách diễn đạt feedback > single-shot thành so sánh workflow.
 - R033/R034/R036/R040/R045: đã đọc lại lý do loại trong Excel và đoạn PDF liên quan; rút nghi vấn trước nếu áp dụng đúng quy tắc được ghi trong hồ sơ. R118 cần sửa số lượng mô hình và xác nhận phạm vi oracle-only. R006 cần bổ sung kích thước thực nghiệm và rà Q2. R117 cần xác nhận unit-test scope.
 - Giới hạn: chưa có `ie_criteria_FINAL_EN.md` gốc và `team-synthesis/rq-validation.md`; chưa tái xác minh từng câu Reliability, từng số liệu/quote và mọi tiêu chí IC/EC. Không thay đổi quyết định nguồn, không sửa file nào ngoài crosscheck.md. Các verdict khớp bằng chứng chọn lọc chỉ có phạm vi ghi trong từng dòng. Tâm xác nhận trước khi nộp.
+
+## Phản hồi của tác giả (Phạm Duy Hải, 2026-12-15)
+
+| Record ID | Verdict của reviewer | Xử lý |
+|---|---|---|
+| R006 | Cần sửa | Đã bổ sung 106 test case / 23 test suite (p.1–2) vào evidence-table. Q2 giữ No vì không nêu số hàm/chương trình được test; Reliability giữ 2/4. Ba số 81.88 / 76.53 / 67.76 có trong Table III, p.5. |
+| R118 | Cần sửa mô tả; rà phạm vi | Đã sửa thành 3 NOG (ATLAS, IR, TOGA) + ChatGPT = 4 mô hình (p.2–3) trong evidence-table và v2_reason của 03. Phạm vi oracle-only: ie_criteria ghi "LLM chỉ sinh assertion vẫn đạt IC-P" → giữ INCLUDE. |
+| R117 | Cần rà IC-P | Giữ INCLUDE theo quy tắc đa nhiệm của ie_criteria: phần sinh test được đánh giá riêng (114 test, Test Generation Quality, p.4–5, Fig. 3). Không có branch coverage (đã ghi near_rq = —). |
+| R136 | EXCLUDE có cơ sở | v2_reason đã theo đúng thứ tự Round 2: IC-Y đạt (2020), IC-P đạt, IC-I là tiêu chí đầu tiên trượt. Không đổi. |
+| R135, R139 | Khớp, cần làm rõ diễn giải | Đã thêm ghi chú diễn giải vào rq-validation.md §3. |
+| R057 | Khớp nhật ký EC-A; cần thử lại | Ngày 15/12 link bản tác giả truy cập được; cần tải PDF và đọc full-text. Tới khi đọc xong vẫn giữ EC-A, số liệu chưa đổi (ghi ở search-log). |
+| search-log §5, §9 | — | Đã sửa số bản full-text của 56 bài (34 bản xuất bản, 20 arXiv, 2 bản tác giả; R081 không thuộc 56) và thêm ghi chú nhãn extension. |
