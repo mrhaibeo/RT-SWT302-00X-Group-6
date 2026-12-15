@@ -2,7 +2,7 @@
 
 **SWT302 · RBL-2 · 15 December 2026**
 
-**Decision proposed for group review — Keep the registered RQ.** Classify it as a **contextual replication with a controlled two-model extension**. Five studies meet all four broad screening criteria. The exact comparison for ChatGPT and Claude remains open in the evidence reviewed here.
+**Decision proposed for group review — Keep the registered RQ.** Novelty: **EXTENSION (contextual replication with a controlled two-model extension)**. See current update below. Six studies have four broad tags, one newly provisional. The exact comparison for ChatGPT and Claude remains open in the evidence reviewed here.
 
 > **Research question**
 >
@@ -14,7 +14,17 @@
 
 [Evidence base](#1-evidence-base) · [PICO screen](#2-pico-screen) · [Closest studies](#3-closest-studies) · [Counterevidence](#4-counterevidence) · [Gap decision](#5-gap-decision) · [Study plan](#6-study-plan) · [Review status](#7-review-status) · [Paper index](#appendix-a-paper-index)
 
-## 1. Evidence base
+## Current evidence update — 15 December 2026
+
+The five-member merge now contains **238 INCLUDE evidence rows, 95 overlaps and 143 working IDs** (M001–M143), superseding the earlier 194→123 count. Phúc has 55 entries, 54 INCLUDE and one PENDING (IntUT). Of the 54, 34 match earlier IDs and 20 receive new IDs. See [updated table](evidence-table-merged.md), [merge audit](phuc-merge-audit.md) and [team PRISMA](prisma-team.md). New rows include incomplete extraction; three PDF identity problems remain (P18, P42, P48).
+
+Current source-selected PICO tags: P=70, I=33, C=31, O=76; cumulative P→PO→PIO→PICO = 70→43→13→6. 27 have at least three tags; the two new candidates are M125 (kS-LLM, ICO, PDF identity unresolved) and M136 (Bug Whisperer, PICO, claims require independent checking). Six broad four-tag IDs: M019, M082, M093, M094, M117, M136. No exact match is established by these tags. New source tags for TELPA and other overlaps differ; keep both until adjudication.
+
+**Novelty label proposed: EXTENSION** (contextual replication with a controlled two-model extension; broad 4/4 course rule implies replication, ask mentor to confirm the label before lock). No claim to be first. The exact registered RQ remains unchanged. No pilot or group/mentor sign-off is claimed.
+
+The following detailed analysis is retained as an **archived 123-ID evidence snapshot**. Its 194/123 counts, 25 candidate IDs, 5 four-tag IDs, quality totals and limitation denominators describe the earlier version, not the current merge. The 23 model-transfer limitations remain a documented minimum from that snapshot; do not infer their prevalence among the 143. New 20 IDs require full extraction and independent crosscheck before redoing that analysis.
+
+## 1. Evidence base — archived snapshot
 
 The [review protocol](review-protocol.md) supplies the question and design. The [merged table](evidence-table-merged.md) supplies the study IDs, member IDs, screening codes and quality ratings. This review uses the [15 December repository snapshot](https://github.com/mrhaibeo/RT-SWT302-00X-Group-6/tree/e7d5422c82006a99269426c9813227bb0563520b). The outcome figures below come from the linked PDFs. They describe prior studies. Group 6 has no pilot results in this snapshot.
 
@@ -54,7 +64,7 @@ B08 and B71 are useful checks outside the merged set. No B record is added to th
 
 </details>
 
-## 2. PICO screen
+## 2. PICO screen — archived snapshot
 
 The [screening criteria, §7](ie_criteria.md) use broad tags. The [evidence map](rq-evidence-map.md) applies those tags cumulatively in the order P → O → I → C. The rightmost column below gives the stricter test for reproducing the registered question.
 
