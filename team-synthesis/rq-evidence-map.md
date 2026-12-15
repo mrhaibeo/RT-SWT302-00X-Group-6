@@ -11,7 +11,21 @@ Evidence strength varies; see individual crosscheck and evidence table. Novelty 
 
 ---
 
-## Filter by closeness to the RQ and counter-evidence candidates (15 Dec 2026)
+## Current filter — after Phúc update (15 Dec 2026)
+
+| Step | Criterion | Working IDs |
+|---|---|---:|
+| 0 | All merged | 143 |
+| 1 | P | 70 |
+| 2 | P + O | 43 |
+| 3 | P + O + I | 13 |
+| 4 | P + O + I + C | 6 |
+
+Standalone tag counts P=70, I=33, C=31, O=76. The 27 candidates consist of the previous 25 below plus M125 (kS-LLM, I C O, wrong PDF identity previously flagged) and M136 (Bug Whisperer, P I C O, baseline/feedback need verification). The six four-tag IDs are M019, M082, M093, M094, M117 and M136. These are source-reported broad tags only. Existing selected rows are preserved, Phúc alternative codes recorded in merge notes. No paper excluded based on these tags. See [merge audit](phuc-merge-audit.md).
+
+## Archived filter and counter-evidence candidates (original 123 IDs, 15 Dec 2026)
+
+The numbers and claims below describe the earlier snapshot only, not the expanded merge.
 
 Built from `evidence-table-merged.md`: 123 papers after merging the five members' tables. IDs M001–M123 are the IDs of that table; the P-numbers above come from the earlier draft. The filter uses the Gần RQ codes of the row marked ✓ in the merged table, as `ie_criteria.md` §7 defines them: P = unit test generation evaluated on Java, I = LLM test generation with a coverage feedback loop, C = comparison with a single prompt without feedback, O = branch coverage reported. It ranks papers and excludes none: under `ie_criteria.md` §7 and `review-protocol.md` §7, neither Gần RQ nor Tin cậy may be used to exclude a paper.
 
