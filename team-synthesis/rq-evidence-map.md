@@ -8,6 +8,7 @@
 | S | P08; proposed protocol | Control model/context; repeat 3 times, paired analysis. |
 
 Evidence strength varies; see individual crosscheck and evidence table. Novelty is an extension, not a claim to be first.
+
 ---
 
 ## Filter by closeness to the RQ and counter-evidence candidates (15 Dec 2026)
