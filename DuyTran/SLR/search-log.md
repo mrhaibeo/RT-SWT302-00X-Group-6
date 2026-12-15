@@ -2,7 +2,7 @@
 
 |Item|Value|
 |-|-|
-|Researcher|\[to fill: name of the member]|
+|Researcher| Trần Đỗ Thái Duy|
 |Source|Semantic Scholar (semanticscholar.org), the source assigned to this member|
 |RQ|On 100 Java problems from IBM CodeNet, does prompting ChatGPT and Claude with JaCoCo uncovered-branch feedback yield higher branch coverage of JUnit 5 tests than a single-shot prompt without feedback?|
 |IC/EC|`ie\_criteria\_FINAL.md` (FINAL), the same version for Round 1, Round 2 and snowballing|
