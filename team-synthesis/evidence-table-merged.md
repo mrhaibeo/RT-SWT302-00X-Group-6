@@ -7,7 +7,7 @@ Merged on 15 Dec 2026 from the evidence tables of five members on `main`: one ro
 | Phạm Duy Hải (PDH) | IEEE Xplore | `PhamDuyHai/SLR/evidence-table.md` | 56 |
 | Duy Trần (DT) | Semantic Scholar | `DuyTran/SLR/evidence-table.md` | 64  |
 | Nguyễn Thái Hải (NTH) | OpenAlex | `NguyenThaiHai/SLR/evidence-table.md` | 44 |
-| Nguyễn Minh Phúc (Phúc) | ACM Digital Library | `NguyenMinhPhuc/SLR/evidence-table.md` | 10 (his other ACM INCLUDE papers are not extracted yet) |
+| Nguyễn Minh Phúc (Phúc) | ACM Digital Library | `NguyenMinhPhuc/SLR/evidence-table.md` | 10  |
 | Tâm | Google Scholar, arXiv | `Tam/SLR/evidence-table.md` | 20 |
 
 **Result: 194 rows → 123 papers** (71 duplicate rows removed). 72 papers were found by one member, 36 by two, 12 by three, 1 by four (TestPilot) and 2 by all five (HITS, SymPrompt).
